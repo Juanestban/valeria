@@ -306,15 +306,15 @@
     "semantic_hash": "09df6ed41da8401976773dd54a6007a3"
   },
   "apps/web/messages/en.json": {
-    "mtime": 1795727085.6055045,
-    "seen": 1795727099.262475,
-    "ast_hash": "53911ea8cbc7b6b39088627dc0bd9d38",
+    "mtime": 1795728385.2363882,
+    "seen": 1795728394.047986,
+    "ast_hash": "a63d5bd05de09017ee7d8aae5bc3078b",
     "semantic_hash": ""
   },
   "apps/web/messages/es.json": {
-    "mtime": 1795727085.6052802,
-    "seen": 1795727099.2624772,
-    "ast_hash": "05a56cf3b1125e659caefa93fcdad5ec",
+    "mtime": 1795728385.2361393,
+    "seen": 1795728394.047988,
+    "ast_hash": "5829700a99df32da682de041c3be7016",
     "semantic_hash": ""
   },
   "apps/web/src/app/api/projects/[id]/chat/route.ts": {
@@ -366,10 +366,10 @@
     "semantic_hash": "c46aadfb0b56759d91b102e5101f96ca"
   },
   "apps/web/src/app/metrics/page.tsx": {
-    "mtime": 1795726531.4397824,
-    "seen": 1795726866.7258618,
-    "ast_hash": "e2586bd8fbaa7c14fd7cd19247f45b60",
-    "semantic_hash": "e2586bd8fbaa7c14fd7cd19247f45b60"
+    "mtime": 1795728385.2309625,
+    "seen": 1795728394.047999,
+    "ast_hash": "acf1b9dbb8379d227fa04d6b0938d460",
+    "semantic_hash": ""
   },
   "apps/web/src/app/new/NewForm.tsx": {
     "mtime": 1795727085.6006727,
