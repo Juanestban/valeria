@@ -128,7 +128,8 @@
     "start": "Empezar edición",
     "uploading": "Subiendo {pct} %",
     "needVideo": "Elige un video primero",
-    "error": "No pude subir el video: {msg}"
+    "error": "No pude subir el video: {msg}",
+    "choose": "Choose file"
   },
   "captions": {
     "pop": "Pop resaltado",
@@ -194,7 +195,16 @@
     "duration": "duración",
     "cuts": "cortes",
     "words": "palabras en captions",
-    "notReady": "Todavía no hay render. Vuelve al editor y pulsa Render final."
+    "notReady": "Todavía no hay render. Vuelve al editor y pulsa Render final.",
+    "checks": {
+      "duration": "Duration",
+      "limit": "within the {platform} limit",
+      "over": "over the {platform} limit",
+      "resolution": "Resolution",
+      "fps": "Frames per second",
+      "safe": "Captions in safe zone",
+      "size": "File size"
+    }
   },
   "metrics": {
     "title": "Métricas de Claude",
@@ -257,7 +267,13 @@
     "scenesD": "mflux · Flux Schnell y Kontext en MLX",
     "cutouts": "Recortes y upscale",
     "cutoutsD": "rembg / BiRefNet · Upscayl / Real-ESRGAN",
-    "soon": "Estos ajustes se guardarán en una próxima iteración."
+    "audioLang": "Audio language",
+    "audioLangD": "Detection works best with 10 s of speech or more",
+    "auto": "Detect automatically",
+    "silenceDb": "Silence threshold",
+    "silenceDbD": "Below this volume counts as silence",
+    "silenceMin": "Minimum silence to cut",
+    "silenceMinD": "Shorter pauses are kept so it doesn't sound robotic"
   },
   "common": {
     "back": "Volver",

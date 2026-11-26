@@ -23,6 +23,7 @@ export async function loadProjectFiles(id: string) {
   try { context = await readFile(path.join(dir, 'context.md'), 'utf8'); } catch { /* aún no existe */ }
   return {
     edl, words: transcript?.words ?? [], language: transcript?.language ?? null, context,
+    prevEdl: await readJson<Edl>(path.join(dir, 'edl.prev.json')),
     hasOutput: existsSync(path.join(dir, 'output.mp4')), hasProposal: existsSync(path.join(dir, 'edl.prev.json')),
   };
 }
@@ -31,3 +32,17 @@ export function requireProject(id: string) {
   if (!validId(id)) return null;
   return getProject(id) ?? null;
 }
+
+export type ProjectState = 'editing' | 'rendering' | 'ready' | 'failed';
+
+/** Estado resumido para tarjetas y filtros. */
+export function summarize(stages: { name: string; status: string; progress: number; detail: string }[]) {
+  const failed = stages.find((s) => s.status === 'error');
+  const render = stages.find((s) => s.name === 'render');
+  const current = failed ?? stages.find((s) => s.status === 'running') ?? stages.find((s) => s.status !== 'done') ?? stages[stages.length - 1];
+  const state: ProjectState = failed ? 'failed' : render?.status === 'done' ? 'ready' : render?.status === 'running' ? 'rendering' : 'editing';
+  return { state, current, renderProgress: render?.status === 'running' ? render.progress : null };
+}
+
+/** node:sqlite devuelve filas con prototipo nulo; React no las acepta como props de cliente. */
+export const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T;

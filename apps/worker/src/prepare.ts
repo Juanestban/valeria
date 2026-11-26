@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { toCaptions, transcribe } from '@remotion/install-whisper-cpp';
 import {
-  buildContext, enqueue, getProject, log, projectDir, setStage, updateProject,
+  buildContext, enqueue, getSettings, getProject, log, projectDir, setStage, updateProject,
   WHISPER_DIR, WHISPER_MODEL, WHISPER_VERSION, type Word,
 } from '@valeria/core';
 import { detectSilences, extractAudio, probe } from './media.ts';
@@ -21,6 +21,7 @@ export async function prepare(projectId: string) {
   const dir = projectDir(projectId);
   const src = path.join(dir, p.source_file);
   const opts = JSON.parse(p.options) as ProjectOptions;
+  const settings = getSettings();
 
   const meta = await probe(src);
   updateProject(projectId, { duration_ms: meta.durationMs, width: meta.width, height: meta.height, fps: meta.fps });
@@ -39,7 +40,7 @@ export async function prepare(projectId: string) {
     await extractAudio(src, wav);
     const out = await transcribe({
       inputPath: wav, whisperPath: WHISPER_DIR, whisperCppVersion: WHISPER_VERSION, model: WHISPER_MODEL,
-      tokenLevelTimestamps: true, splitOnWord: true, language: 'auto' as never, printOutput: false,
+      tokenLevelTimestamps: true, splitOnWord: true, language: settings.audioLanguage as never, printOutput: false,
       onProgress: (x) => setStage(projectId, 'transcribe', 'running', undefined, x),
     });
     language = out.result.language;
@@ -54,7 +55,7 @@ export async function prepare(projectId: string) {
   setStage(projectId, 'context', 'running', 'silencios con ffmpeg');
   const wav = path.join(dir, 'audio.wav');
   if (!existsSync(wav)) await extractAudio(src, wav);
-  const silences = await detectSilences(wav, meta.durationMs, opts.silenceDb ?? -35, opts.silenceMinMs ?? 400);
+  const silences = await detectSilences(wav, meta.durationMs, opts.silenceDb ?? settings.silenceDb, opts.silenceMinMs ?? settings.silenceMinMs);
   await writeFile(path.join(dir, 'silences.json'), JSON.stringify(silences));
   const md = buildContext({ title: p.title, prompt: p.prompt, platform: p.platform, language, ...meta, words, silences });
   await writeFile(path.join(dir, 'context.md'), md);

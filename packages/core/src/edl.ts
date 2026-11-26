@@ -101,3 +101,22 @@ export function parseEdl(json: unknown): Edl {
   if (!e.grade) fail('grade');
   return e;
 }
+
+/** Resumen legible de lo que cambió entre dos EDL (para "Te propongo esto"). */
+export function diffEdl(a: Edl, b: Edl): { sign: '+' | '-'; text: string }[] {
+  const out: { sign: '+' | '-'; text: string }[] = [];
+  for (const group of ['captions', 'grade'] as const) {
+    for (const k of Object.keys(b[group]) as (keyof Edl[typeof group])[]) {
+      if (a[group][k] !== b[group][k]) out.push({ sign: '-', text: `${group}.${String(k)}: ${a[group][k]}` }, { sign: '+', text: `${group}.${String(k)}: ${b[group][k]}` });
+    }
+  }
+  const key = (r: object) => JSON.stringify(r);
+  for (const list of ['keep', 'zooms', 'titles'] as const) {
+    const before = new Set((a[list] as object[]).map(key)), after = new Set((b[list] as object[]).map(key));
+    for (const r of a[list] as object[]) if (!after.has(key(r))) out.push({ sign: '-', text: `${list}: ${key(r)}` });
+    for (const r of b[list] as object[]) if (!before.has(key(r))) out.push({ sign: '+', text: `${list}: ${key(r)}` });
+  }
+  const da = outputDurationMs(a.keep), db = outputDurationMs(b.keep);
+  if (da !== db) out.push({ sign: '-', text: `duración: ${(da / 1000).toFixed(1)} s` }, { sign: '+', text: `duración: ${(db / 1000).toFixed(1)} s` });
+  return out;
+}

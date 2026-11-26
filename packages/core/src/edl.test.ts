@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { defaultEdl, keepFromSilences, outputDurationMs, parseEdl, remapWords, toOutputMs } from './edl.ts';
+import { defaultEdl, keepFromSilences, outputDurationMs, parseEdl, remapWords, toOutputMs , diffEdl } from './edl.ts';
 
 test('keepFromSilences quita silencios con margen', () => {
   const keep = keepFromSilences(10_000, [{ startMs: 2000, endMs: 4000 }, { startMs: 7000, endMs: 8000 }], 100);
@@ -36,4 +36,13 @@ test('parseEdl rechaza rangos rotos', () => {
   assert.throws(() => parseEdl({ ...ok, keep: [{ startMs: 3000, endMs: 1000 }] }));
   assert.throws(() => parseEdl({ ...ok, keep: [{ startMs: 0, endMs: 9000 }] }));
   assert.throws(() => parseEdl({ ...ok, platform: 'vimeo' }));
+});
+
+test('diffEdl lista cambios de captions, tramos y duración', () => {
+  const a = defaultEdl({ file: 'a.mp4', durationMs: 10_000, width: 1080, height: 1920, fps: 30 }, 'shorts', [{ startMs: 0, endMs: 10_000 }]);
+  const b = { ...a, captions: { ...a.captions, size: 90 }, keep: [{ startMs: 0, endMs: 4000 }, { startMs: 5000, endMs: 10_000 }] };
+  const d = diffEdl(a, b).map((x) => `${x.sign}${x.text}`);
+  assert.ok(d.includes('-captions.size: 78') && d.includes('+captions.size: 90'));
+  assert.ok(d.includes('+duración: 9.0 s'));
+  assert.equal(diffEdl(a, a).length, 0);
 });

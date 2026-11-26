@@ -2,12 +2,11 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { query, type Options } from '@anthropic-ai/claude-agent-sdk';
 import {
-  addMessage, defaultEdl, getMessages, getProject, keepFromSilences, log, outputDurationMs, parseEdl,
+  addMessage, defaultEdl, getSettings, getMessages, getProject, keepFromSilences, log, outputDurationMs, parseEdl,
   PLATFORMS, projectDir, recordUsage, setStage, updateProject, type Platform, type Range,
 } from '@valeria/core';
 import type { ProjectOptions } from './prepare.ts';
 
-export const EDITOR_MODEL = process.env.VALERIA_EDITOR_MODEL ?? 'claude-fable-5-2';
 
 // Prompt fijo y sin datos variables: así el prefijo se cachea entre ejecuciones (ADR 0002).
 const SYSTEM = `Eres Valeria, editora de video vertical (YouTube Shorts, Instagram Reels, TikTok).
@@ -66,6 +65,7 @@ export async function runEditor(projectId: string, userMessage?: string) {
   if (!p) throw new Error(`Proyecto ${projectId} no existe`);
   const dir = projectDir(projectId);
   const opts = JSON.parse(p.options) as ProjectOptions;
+  const EDITOR_MODEL = process.env.VALERIA_EDITOR_MODEL ?? getSettings().editorModel;
   const before = await ensureBaseEdl(projectId);
   const edlFile = path.join(dir, 'edl.json');
   const backup = JSON.stringify(before, null, 2);

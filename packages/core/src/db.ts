@@ -75,6 +75,7 @@ CREATE TABLE IF NOT EXISTS usage (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS usage_time ON usage (created_at);
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 `;
 
 let db: DatabaseSync | undefined;
@@ -186,4 +187,19 @@ export function usageBy(group: 'day' | 'stage' | 'model' | 'project', since = 0,
   const key = { day: "date(created_at/1000,'unixepoch','localtime')", stage: 'stage', model: 'model', project: 'project_id' }[group];
   const where = projectId ? 'WHERE created_at >= ? AND project_id = ?' : 'WHERE created_at >= ?';
   return getDb().prepare(`SELECT ${key} key, ${SUMS} FROM usage ${where} GROUP BY key ORDER BY key`).all(...(projectId ? [since, projectId] : [since])) as unknown as (UsageTotals & { key: string })[];
+}
+
+/** Ajustes de la app (clave → JSON). */
+export const SETTING_DEFAULTS = {
+  editorModel: 'claude-fable-5-2', simpleModel: 'claude-haiku-5-5', audioLanguage: 'auto',
+  platform: 'shorts', captionPreset: 'pop', silenceDb: -35, silenceMinMs: 400,
+};
+export type Settings = typeof SETTING_DEFAULTS;
+export function getSettings(): Settings {
+  const rows = getDb().prepare('SELECT key, value FROM settings').all() as unknown as { key: string; value: string }[];
+  return { ...SETTING_DEFAULTS, ...Object.fromEntries(rows.filter((r) => r.key in SETTING_DEFAULTS).map((r) => [r.key, JSON.parse(r.value)])) };
+}
+export function setSetting<K extends keyof Settings>(key: K, value: Settings[K]) {
+  if (!(key in SETTING_DEFAULTS) || typeof value !== typeof SETTING_DEFAULTS[key]) throw new Error(`Ajuste inválido: ${String(key)}`);
+  getDb().prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(key, JSON.stringify(value));
 }

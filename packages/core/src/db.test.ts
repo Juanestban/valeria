@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { claimJob, createProject, enqueue, finishJob, getDb, getStages, recordUsage, requeueStale, resetStages, setStage, usageBy, usageTotals } from './db.ts';
+import { claimJob, createProject, enqueue, finishJob, getDb, getStages, recordUsage, requeueStale, resetStages, setStage, usageBy, usageTotals, getSettings, setSetting } from './db.ts';
 
 getDb(':memory:');
 
@@ -36,4 +36,11 @@ test('usageTotals y usageBy agregan las llamadas', () => {
   const t = usageTotals();
   assert.equal(t.calls, 2); assert.equal(t.cacheRead, 150);
   assert.deepEqual(usageBy('stage').map((r) => r.key), ['plan', 'revise']);
+});
+
+test('ajustes con valores por defecto y validación de tipo', () => {
+  assert.equal(getSettings().editorModel, 'claude-fable-5-2');
+  setSetting('silenceDb', -40);
+  assert.equal(getSettings().silenceDb, -40);
+  assert.throws(() => setSetting('silenceDb', 'x' as never));
 });
