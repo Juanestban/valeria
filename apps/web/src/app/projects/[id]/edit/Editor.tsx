@@ -41,7 +41,7 @@ export function Editor({ id, initial, files: initialFiles }: { id: string; initi
   useEffect(() => {
     fetch(`/api/projects/${id}/edl`).then((r) => r.json()).then((f: Files) => { setFiles(f); setSent(false); });
   }, [id, lastMsg, plan.status]);
-  useEffect(() => { chatEnd.current?.scrollIntoView({ block: 'nearest' }); }, [messages.length, busy]);
+  useEffect(() => { const el = chatEnd.current; if (el) el.scrollTop = el.scrollHeight; }, [messages.length, busy]);
   useEffect(() => { if (render.status === 'done' && files.hasOutput) router.prefetch(`/projects/${id}/export`); }, [render.status, files.hasOutput, id, router]);
 
   const send = async (text: string) => {
@@ -117,7 +117,7 @@ export function Editor({ id, initial, files: initialFiles }: { id: string; initi
             <div aria-hidden="true" style={{ width: 28, height: 28, borderRadius: '50%', background: 'var(--accent)', color: 'var(--on-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 13 }}>V</div>
             <span style={{ fontWeight: 600 }}>{t('app.name')}</span><span className="mono" style={{ fontSize: 12, color: 'var(--muted-2)' }}>{t('editor.context')}</span>
           </div>
-          <div role="log" aria-live="polite" style={{ flexGrow: 1, overflowY: 'auto', padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div ref={chatEnd} role="log" aria-live="polite" style={{ flexGrow: 1, minHeight: 0, overflowY: 'auto', padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>
             {messages.filter((m) => m.content !== '↩︎').map((m) => (
               <div key={m.id} style={{ display: 'contents' }}>
                 <div className={`bubble${m.role === 'user' ? ' me' : ''}`}>{m.content}</div>
@@ -136,7 +136,6 @@ export function Editor({ id, initial, files: initialFiles }: { id: string; initi
             ))}
             {note && <span style={{ fontSize: 13, color: 'var(--ok)' }}>{note}</span>}
             {busy && <div className="bubble" style={{ color: 'var(--muted)' }}>{t('editor.thinking')}<span className="caret" style={{ color: 'var(--accent)' }}>▍</span></div>}
-            <div ref={chatEnd} />
           </div>
           <form onSubmit={(e) => { e.preventDefault(); send(msg); }} style={{ padding: '14px 18px', borderTop: '1px solid var(--line)', display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>

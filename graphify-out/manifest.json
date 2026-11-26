@@ -562,5 +562,11 @@
     "seen": 1795729460.540137,
     "ast_hash": "f5fb97574f4ba291ef140f91d1fada9a",
     "semantic_hash": "f5fb97574f4ba291ef140f91d1fada9a"
+  },
+  "apps/worker/src/graphics.test.ts": {
+    "mtime": 1795729488.8530452,
+    "seen": 1795729490.053859,
+    "ast_hash": "5b8a62212e6290eeb9eb8cd6e3995bf7",
+    "semantic_hash": ""
   }
 }
