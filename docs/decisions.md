@@ -91,4 +91,8 @@ Registro de las sesiones de diseño para retomar el contexto. Lo más reciente v
   - Verificado por chat: tarjeta "Harina de maíz" en el render final.
 - Encuadre `reframe.x` para videos 16:9, calculado automáticamente con la cara detectada por Vision de macOS (ADR 0016). No hay dependencias nuevas; si prefieres otro detector, se cambia.
 
+- Looks de color (film, teal-orange, vintage, bw) y viñeta, iguales en el preview y en el render.
+- El guard del agente ahora también limita Glob y Grep, con tests.
+- Descripción para publicar: el modelo simple (Haiku 5.5) genera `description.txt` después del render, con gancho, resumen y hashtags. Se registra en Métricas como etapa "describe".
+
 **Siguiente paso:** decidir el modelo editor, verificar en el navegador y empezar la fase 2 (transiciones, color y HyperFrames).

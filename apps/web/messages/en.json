@@ -244,7 +244,8 @@
     "stages": {
       "plan": "Edit plan",
       "revise": "Chat changes",
-      "simple": "Simple tasks"
+      "simple": "Simple tasks",
+      "describe": "Description"
     }
   },
   "settings": {

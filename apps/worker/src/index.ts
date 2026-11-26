@@ -1,5 +1,6 @@
 import { claimJob, finishJob, getDb, log, requeueStale, setStage, type StageName } from '@valeria/core';
 import { runEditor } from './agent.ts';
+import { describe } from './describe.ts';
 import { prepare } from './prepare.ts';
 import { render } from './render.ts';
 
@@ -20,7 +21,10 @@ setInterval(async () => {
     if (job.kind === 'prepare') await prepare(job.project_id);
     else if (job.kind === 'plan') await runEditor(job.project_id);
     else if (job.kind === 'revise') await runEditor(job.project_id, payload.message);
-    else if (job.kind === 'render') await render(job.project_id);
+    else if (job.kind === 'render') {
+      await render(job.project_id);
+      await describe(job.project_id).catch((e) => log(job.project_id, `descripción no generada: ${(e as Error).message}`, 'warn'));
+    }
     finishJob(job.id);
   } catch (e) {
     const msg = (e as Error).message;

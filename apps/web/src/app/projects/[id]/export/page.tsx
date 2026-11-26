@@ -1,4 +1,4 @@
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -53,7 +53,8 @@ async function Load({ params }: { params: Promise<{ id: string }> }) {
     [String(Math.max(0, fillersOut)), t('export.fillers')],
     [String(kept.length), t('export.words')],
   ];
-  const description = kept.map((w) => w.text.trim()).join(' ');
+  // Texto de Haiku (worker/describe.ts) si existe; si no, la transcripción del corte final.
+  const description = await readFile(path.join(projectDir(id), 'description.txt'), 'utf8').catch(() => kept.map((w) => w.text.trim()).join(' '));
   const src = `/api/projects/${id}/media/output.mp4`;
 
   return (

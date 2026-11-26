@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "apps/worker/src/agent.ts": {
-    "mtime": 1795728553.698182,
-    "seen": 1795728584.111339,
-    "ast_hash": "9a2ad76da594d8f2695318c611157928",
+    "mtime": 1795728618.7556455,
+    "seen": 1795728624.7080052,
+    "ast_hash": "7772605bd9a4c9a2f7a7e957c9489f26",
     "semantic_hash": ""
   },
   "apps/worker/src/media.test.ts": {
@@ -543,6 +543,18 @@
     "mtime": 1795728564.838705,
     "seen": 1795728584.111337,
     "ast_hash": "38ec3e16dddf644346a6497cf5054dfc",
+    "semantic_hash": ""
+  },
+  "apps/worker/src/guard.test.ts": {
+    "mtime": 1795728612.4104524,
+    "seen": 1795728624.708008,
+    "ast_hash": "d6d3bb9d8e1a62bbadc1521e7c694ac0",
+    "semantic_hash": ""
+  },
+  "apps/worker/src/guard.ts": {
+    "mtime": 1795728608.2906413,
+    "seen": 1795728624.708009,
+    "ast_hash": "ee0135de1e24a37fbd1a589656c4667b",
     "semantic_hash": ""
   }
 }
