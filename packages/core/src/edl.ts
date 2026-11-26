@@ -27,6 +27,8 @@ export interface Edl {
   /** Efecto de entrada al tramo keep[index] (index ≥ 1); no cambia la duración. */
   transitions: { index: number; kind: TransitionKind; durationMs: number }[];
   grade: { brightness: number; contrast: number; saturate: number; warmth: number };
+  /** Motion graphics de HyperFrames ya renderizados (WebM con alpha) en gfx-<name>.webm; fuente en gfx/<name>/index.html. */
+  graphics?: { atMs: number; name: string }[];
   /** Encuadre al recortar un video horizontal a 9:16: 0 = borde izquierdo, 0.5 = centro, 1 = borde derecho. */
   reframe?: { x: number };
 }
@@ -114,6 +116,7 @@ export function parseEdl(json: unknown): Edl {
   }
   if (!e.grade) fail('grade');
   if (e.reframe && !(e.reframe.x >= 0 && e.reframe.x <= 1)) fail('reframe.x');
+  for (const g of e.graphics ?? []) if (!(Number.isFinite(g.atMs) && /^[a-z0-9-]{1,40}$/.test(g.name))) fail(`graphics ${JSON.stringify(g)}`);
   return e;
 }
 

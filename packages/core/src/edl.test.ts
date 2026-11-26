@@ -55,3 +55,9 @@ test('parseEdl valida transiciones y acepta EDL sin ellas', () => {
   assert.throws(() => parseEdl({ ...two, transitions: [{ index: 0, kind: 'flash', durationMs: 200 }] }));
   assert.throws(() => parseEdl({ ...two, transitions: [{ index: 1, kind: 'spin', durationMs: 200 }] }));
 });
+
+test('parseEdl valida nombres de graphics (se usan como ruta de archivo)', () => {
+  const e = defaultEdl({ file: 'a.mp4', durationMs: 5000, width: 1080, height: 1920, fps: 30 }, 'shorts', [{ startMs: 0, endMs: 5000 }]);
+  assert.equal(parseEdl({ ...e, graphics: [{ atMs: 100, name: 'harina-card' }] }).graphics?.length, 1);
+  assert.throws(() => parseEdl({ ...e, graphics: [{ atMs: 100, name: '../x' }] }));
+});

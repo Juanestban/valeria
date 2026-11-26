@@ -86,7 +86,7 @@ function Captions({ edl, words }: { edl: Edl; words: Word[] }) {
   const upper = c.preset === 'pop' || c.preset === 'karaoke';
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: safe.bottom * height + 140, paddingRight: safe.right * 1080 * 0.5 }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 0.34em', maxWidth: 860, fontFamily: 'Geist, Inter, system-ui, sans-serif', fontWeight: c.preset === 'clasico' ? 600 : 800, fontSize: c.size, lineHeight: 1.1, textTransform: upper ? 'uppercase' : 'none', textAlign: 'center' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 0.45em', maxWidth: 860, fontFamily: 'Geist, Inter, system-ui, sans-serif', fontWeight: c.preset === 'clasico' ? 600 : 800, fontSize: c.size, lineHeight: 1.1, textTransform: upper ? 'uppercase' : 'none', textAlign: 'center' }}>
         {page.map((w, i) => {
           const active = nowMs >= w.startMs && nowMs < w.endMs + 80;
           const pop = c.preset === 'pop' ? spring({ frame: frame - msToFrames(w.startMs, fps), fps, config: { damping: 12, stiffness: 220 }, durationInFrames: 8 }) : 0;
@@ -138,6 +138,25 @@ function Title({ text, top, color }: { text: string; top: number; color: string 
   );
 }
 
+/** Capas HyperFrames (WebM con alpha) junto al video fuente: mismo directorio o misma ruta de media. */
+function Graphics({ edl, src }: { edl: Edl; src: string }) {
+  const { fps } = useVideoConfig();
+  return (
+    <>
+      {(edl.graphics ?? []).map((g) => {
+        const at = toOutputMs(edl.keep, g.atMs);
+        if (at === null) return null;
+        const file = src.replace(/[^/]*$/, `gfx-${g.name}.webm`);
+        return (
+          <Sequence key={g.name} name={`HyperFrames ${g.name}`} from={msToFrames(at, fps)} premountFor={fps}>
+            <Video src={/^(https?:|\/)/.test(file) ? file : staticFile(file)} muted style={{ width: '100%', height: '100%' }} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+}
+
 export const Edit: React.FC<EditProps> = ({ edl, words, src }) => {
   const g = edl.grade;
   const filter = `brightness(${g.brightness}) contrast(${g.contrast}) saturate(${g.saturate})`;
@@ -149,6 +168,7 @@ export const Edit: React.FC<EditProps> = ({ edl, words, src }) => {
           <AbsoluteFill style={{ background: g.warmth > 0 ? '#FF9A3C' : '#3C8CFF', mixBlendMode: 'soft-light', opacity: Math.min(1, Math.abs(g.warmth)) * 0.35 }} />
         )}
       </AbsoluteFill>
+      <Graphics edl={edl} src={src} />
       <Titles edl={edl} />
       <Captions edl={edl} words={words} />
     </AbsoluteFill>

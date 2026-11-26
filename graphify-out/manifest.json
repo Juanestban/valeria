@@ -6,9 +6,9 @@
     "semantic_hash": "face5506e6f7b46b0a210cf232b0fa00"
   },
   "docs/ROADMAP.md": {
-    "mtime": 1795727023.9306195,
-    "seen": 1795727025.1007512,
-    "ast_hash": "8bd063ec397976c29e5062bc64644711",
+    "mtime": 1795727140.0721304,
+    "seen": 1795727141.3712242,
+    "ast_hash": "f16396cce130a667169d32b58afd2f48",
     "semantic_hash": ""
   },
   "docs/adr/0001-local-agent-sdk-subscription.md": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "packages/core/src/edl.ts": {
-    "mtime": 1795726926.639731,
-    "seen": 1795727025.1007402,
-    "ast_hash": "a19dc8d791d29f9ebda16088a0097509",
+    "mtime": 1795727111.455331,
+    "seen": 1795727141.3712142,
+    "ast_hash": "3cb6fc5fbfefc5ee4b42740361e8766f",
     "semantic_hash": ""
   },
   "packages/core/src/index.ts": {
@@ -246,9 +246,9 @@
     "semantic_hash": "031f1ccbe893e46fef76b13e10797e08"
   },
   "apps/worker/src/agent.ts": {
-    "mtime": 1795726955.500597,
-    "seen": 1795727025.100729,
-    "ast_hash": "aae43957a7cc74800c035e76408bf54b",
+    "mtime": 1795727111.4555736,
+    "seen": 1795727141.3712032,
+    "ast_hash": "540010b0ed5515b0606afffb02450a9e",
     "semantic_hash": ""
   },
   "apps/worker/src/media.test.ts": {
@@ -288,9 +288,9 @@
     "semantic_hash": "22fa8b5f876610b13667df99da980ba2"
   },
   "packages/video/src/Edit.tsx": {
-    "mtime": 1795726943.2089565,
-    "seen": 1795727025.100744,
-    "ast_hash": "de4c8db947c50acf15f6f31229612290",
+    "mtime": 1795727111.4554665,
+    "seen": 1795727141.371217,
+    "ast_hash": "a89c8a967e2b0dad318ff2d02896bb16",
     "semantic_hash": ""
   },
   "packages/video/src/Root.tsx": {
@@ -498,9 +498,15 @@
     "semantic_hash": ""
   },
   "docs/adr/0014-transitions-as-entry-effects.md": {
-    "mtime": 1795727023.900427,
-    "seen": 1795727025.1007612,
-    "ast_hash": "d6afafd8454d4f5166024a6a4eb098a1",
+    "mtime": 1795727140.0723233,
+    "seen": 1795727141.371234,
+    "ast_hash": "e8918bc25e650f7d23049fa991421a17",
+    "semantic_hash": ""
+  },
+  "apps/worker/scripts/still-reframe.ts": {
+    "mtime": 1795727124.449271,
+    "seen": 1795727141.371202,
+    "ast_hash": "3eaa1972f55548f3b6ce534f3257d04d",
     "semantic_hash": ""
   }
 }

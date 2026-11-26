@@ -5,6 +5,7 @@ import {
   addMessage, defaultEdl, getSettings, getMessages, getProject, keepFromSilences, log, outputDurationMs, parseEdl,
   PLATFORMS, projectDir, recordUsage, setStage, updateProject, type Platform, type Range,
 } from '@valeria/core';
+import { renderGraphics } from './graphics.ts';
 import type { ProjectOptions } from './prepare.ts';
 
 
@@ -15,7 +16,7 @@ Hablas en español, en primera persona, con frases cortas y concretas.
 En la carpeta de trabajo tienes:
 - context.md: transcripción con tiempos [mm:ss.mmm] del video ORIGINAL, silencios y posibles muletillas.
 - transcript.json: cada palabra con startMs/endMs (léelo solo si necesitas precisión de palabra).
-- edl.json: el plan de edición actual. Es lo ÚNICO que puedes modificar.
+- edl.json: el plan de edición actual. Solo puedes escribir edl.json y gfx/<name>/index.html.
 
 Esquema de edl.json (tiempos en ms del video original):
 { "version": 1, "platform": "shorts|reels|tiktok", "source": {...no lo cambies...},
@@ -25,7 +26,8 @@ Esquema de edl.json (tiempos en ms del video original):
   "titles": [{ "atMs", "durationMs", "text" }],   // textos cortos animados, máx. 5 palabras
   "transitions": [{ "index", "kind": "punch|flash|whip|fade", "durationMs": 120-500 }],   // entrada al tramo keep[index], index ≥ 1
   "grade": { "brightness": 0.8-1.2, "contrast": 0.8-1.3, "saturate": 0.7-1.4, "warmth": -1..1 },
-  "reframe": { "x": 0-1 } }   // opcional, solo si el video es horizontal: 0 = izquierda, 0.5 = centro, 1 = derecha
+  "reframe": { "x": 0-1 },
+  "graphics": [{ "atMs", "name" }] }   // opcional: motion graphics HyperFrames (name: a-z, 0-9, guiones)   // opcional, solo si el video es horizontal: 0 = izquierda, 0.5 = centro, 1 = derecha
 
 Reglas:
 - No vuelvas a transcribir nada: todo lo que necesitas está en context.md.
@@ -36,6 +38,11 @@ Reglas:
 - Transiciones solo donde el corte cambia de idea o de toma; en cortes de muletilla dentro de una frase, ninguna (corte seco).
 - Emoción → estilo: energético/divertido = punch o whip cortos, captions pop, más saturación; calmado/íntimo = fade, captions frase o clásico, warmth suave, menos contraste; dramático = flash o fade, más contraste, saturación baja; inspirador = punch suave, brillo un poco alto.
 - Paleta → grade y colores: cálida = warmth 0.2-0.5; fría = warmth -0.2 a -0.5; neón = saturate alto y highlight neón; neutra = grade casi en 1 y warmth 0.
+- Motion graphics (solo si aportan: tarjetas de ingrediente, cifras, listas; máx. 1 cada 6 s): escribe gfx/<name>/index.html como composición HyperFrames y añade { atMs, name } a "graphics". Contrato:
+  · 1080×1920, html/body con background: transparent (va encima del video); #root con data-composition-id="main" data-start="0" data-duration="<s, 1.5-4>" data-width="1080" data-height="1920".
+  · Cada elemento animado dentro de un contenedor con class="clip" data-start data-duration (segundos) data-track-index="0".
+  · GSAP desde <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>; una timeline pausada registrada como window.__timelines["main"] = tl. Sin Date.now, Math.random, fetch ni timers. Anima transform/opacity, nunca display.
+  · Entrada 0.4 s power2.out, salida 0.35 s power2.in que termina antes del final. Fuente font-family: Inter. Respeta la zona segura (nada en el 20 % inferior ni pegado al borde derecho) y no tapes los captions.
 - Al terminar, responde en 2-4 frases qué cambiaste y cuánto dura ahora. Sin markdown.`;
 
 function guardPaths(dir: string): Options['canUseTool'] {
@@ -43,8 +50,10 @@ function guardPaths(dir: string): Options['canUseTool'] {
     const file = (input as { file_path?: string }).file_path;
     const target = file ? path.resolve(dir, file) : '';
     if (['Read', 'Glob', 'Grep'].includes(tool) && (!file || target.startsWith(dir + path.sep))) return { behavior: 'allow', updatedInput: input };
-    if (['Write', 'Edit'].includes(tool) && target === path.join(dir, 'edl.json')) return { behavior: 'allow', updatedInput: input };
-    return { behavior: 'deny', message: 'Solo puedes leer esta carpeta y escribir edl.json.' };
+    const gfx = path.relative(path.join(dir, 'gfx'), target).split(path.sep);
+    const isGfx = gfx.length === 2 && /^[a-z0-9-]{1,40}$/.test(gfx[0]) && gfx[1] === 'index.html';
+    if (['Write', 'Edit'].includes(tool) && (target === path.join(dir, 'edl.json') || isGfx)) return { behavior: 'allow', updatedInput: input };
+    return { behavior: 'deny', message: 'Solo puedes leer esta carpeta y escribir edl.json o gfx/<name>/index.html.' };
   };
 }
 
@@ -138,6 +147,16 @@ export async function runEditor(projectId: string, userMessage?: string) {
   } catch (e) {
     await writeFile(edlFile, backup);
     throw new Error(`${EDITOR_MODEL} dejó un EDL inválido (${(e as Error).message}); restauré el anterior`);
+  }
+  if (edl.graphics?.length) {
+    setStage(projectId, 'preview', 'running', 'HyperFrames');
+    const failed = await renderGraphics(dir, edl, (m) => log(projectId, m));
+    if (failed.length) {
+      // Un gráfico roto no tira la edición entera: se quita y se avisa.
+      edl.graphics = edl.graphics.filter((g) => !failed.includes(g.name));
+      await writeFile(edlFile, JSON.stringify(edl, null, 2));
+      reply += `\n\n(No pude renderizar: ${failed.join(', ')}; lo quité del plan.)`;
+    }
   }
   const out = outputDurationMs(edl.keep);
   updateProject(projectId, { output_ms: out });

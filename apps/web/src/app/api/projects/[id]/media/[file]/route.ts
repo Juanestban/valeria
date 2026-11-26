@@ -11,7 +11,7 @@ const TYPES: Record<string, string> = { '.mp4': 'video/mp4', '.mov': 'video/quic
 export async function GET(req: Request, ctx: RouteContext<'/api/projects/[id]/media/[file]'>) {
   const { id, file } = await ctx.params;
   const p = requireProject(id);
-  if (!p || (file !== p.source_file && file !== 'output.mp4')) return new Response(null, { status: 404 });
+  if (!p || (file !== p.source_file && file !== 'output.mp4' && !/^gfx-[a-z0-9-]{1,40}\.webm$/.test(file))) return new Response(null, { status: 404 });
   const full = path.join(projectDir(id), file);
   let size: number;
   try { size = (await stat(full)).size; } catch { return new Response(null, { status: 404 }); }

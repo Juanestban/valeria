@@ -85,4 +85,10 @@ Registro de las sesiones de diseño para retomar el contexto. Lo más reciente v
   - El agente recibe una guía de emoción y paleta a estilo.
   - `en.json` traducido completo. Cambiar de idioma en vivo queda pendiente: con cacheComponents, leer la cookie haría dinámico todo el layout.
 
+- HyperFrames integrado (ADR 0015):
+  - El agente escribe `gfx/<name>/index.html`; el worker lo renderiza a WebM con alpha usando `HYPERFRAMES_NO_TELEMETRY=1`.
+  - Remotion lo superpone.
+  - Verificado por chat: tarjeta "Harina de maíz" en el render final.
+- Encuadre `reframe.x` para videos 16:9. Falta el seguimiento de cara, que requiere elegir un detector local.
+
 **Siguiente paso:** decidir el modelo editor, verificar en el navegador y empezar la fase 2 (transiciones, color y HyperFrames).
