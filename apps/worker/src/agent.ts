@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { query } from '@anthropic-ai/claude-agent-sdk';
 import {
@@ -125,6 +125,9 @@ export async function runEditor(projectId: string, userMessage?: string) {
       }
     }
   } catch (e) {
+    // El agente pudo dejar edl.json a medias: volver al estado anterior y no dejar una "propuesta" rota.
+    await writeFile(edlFile, backup);
+    if (userMessage) await rm(path.join(dir, 'edl.prev.json'), { force: true });
     const m = (e as Error).message;
     // La suscripción puede no incluir el modelo: mensaje claro con la salida (Ajustes → Editora creativa).
     if (/usage credits/i.test(m)) {

@@ -558,10 +558,10 @@
     "semantic_hash": "ee0135de1e24a37fbd1a589656c4667b"
   },
   "apps/worker/src/describe.ts": {
-    "mtime": 1795728656.148779,
-    "seen": 1795729460.540137,
-    "ast_hash": "f5fb97574f4ba291ef140f91d1fada9a",
-    "semantic_hash": "f5fb97574f4ba291ef140f91d1fada9a"
+    "mtime": 1795730061.1150494,
+    "seen": 1795730063.154942,
+    "ast_hash": "28f222d9e8a23bd10b030db873fc26a4",
+    "semantic_hash": ""
   },
   "apps/worker/src/graphics.test.ts": {
     "mtime": 1795729488.8530452,
