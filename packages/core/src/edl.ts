@@ -32,7 +32,7 @@ export interface Edl {
   /** Motion graphics de HyperFrames ya renderizados (WebM con alpha) en gfx-<name>.webm; fuente en gfx/<name>/index.html. */
   graphics?: { atMs: number; name: string; durationMs?: number }[];
   /** Encuadre al recortar un video horizontal a 9:16: 0 = borde izquierdo, 0.5 = centro, 1 = borde derecho. */
-  reframe?: { x: number };
+  reframe?: { x: number; track?: { atMs: number; x: number }[] }; // track: encuadre por tiempo del original (cara detectada)
 }
 
 export const PLATFORMS: Record<Platform, { label: string; maxMs: number; safe: { top: number; bottom: number; right: number } }> = {
@@ -90,6 +90,13 @@ export function reframeFor(fx: number, w: number, h: number): number {
   return Math.min(1, Math.max(0, (fx * W - 540) / (W - 1080)));
 }
 
+/** Encuadre de un tramo que empieza en `atMs`: el punto del track más cercano en el tiempo, o el x general. */
+export function reframeAt(r: NonNullable<Edl['reframe']>, atMs: number): number {
+  let best = r.x, dist = Infinity;
+  for (const p of r.track ?? []) if (Math.abs(p.atMs - atMs) < dist) { dist = Math.abs(p.atMs - atMs); best = p.x; }
+  return best;
+}
+
 export function defaultEdl(source: Edl['source'], platform: Platform, keep: Range[]): Edl {
   return {
     version: 1,
@@ -130,6 +137,7 @@ export function parseEdl(json: unknown): Edl {
   if (e.grade.look && !LOOKS.includes(e.grade.look)) fail(`grade.look ${e.grade.look}`);
   if (e.grade.vignette !== undefined && !(e.grade.vignette >= 0 && e.grade.vignette <= 1)) fail('grade.vignette');
   if (e.reframe && !(e.reframe.x >= 0 && e.reframe.x <= 1)) fail('reframe.x');
+  for (const p of e.reframe?.track ?? []) if (!(p.x >= 0 && p.x <= 1 && Number.isFinite(p.atMs))) fail('reframe.track');
   for (const g of e.graphics ?? []) if (!(Number.isFinite(g.atMs) && /^[a-z0-9-]{1,40}$/.test(g.name))) fail(`graphics ${JSON.stringify(g)}`);
   return e;
 }

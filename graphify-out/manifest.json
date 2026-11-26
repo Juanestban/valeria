@@ -174,10 +174,10 @@
     "semantic_hash": "91e804c8cdf4d269201d858114393afd"
   },
   "packages/core/src/edl.ts": {
-    "mtime": 1795728553.6978557,
-    "seen": 1795729460.540148,
-    "ast_hash": "fde41e4997ec158ea222798b3d99aa29",
-    "semantic_hash": "fde41e4997ec158ea222798b3d99aa29"
+    "mtime": 1795730185.9088194,
+    "seen": 1795730195.141814,
+    "ast_hash": "01163e9bc143371719e6286fa845973d",
+    "semantic_hash": ""
   },
   "packages/core/src/index.ts": {
     "mtime": 1795725121.0265899,
@@ -246,9 +246,9 @@
     "semantic_hash": "6f62c9effb525fcd1663622cd824c742"
   },
   "apps/worker/src/agent.ts": {
-    "mtime": 1795730079.8886476,
-    "seen": 1795730081.7847722,
-    "ast_hash": "cd6bbcbd49802bc5ffecf447aa7542f7",
+    "mtime": 1795730185.9092522,
+    "seen": 1795730195.1418,
+    "ast_hash": "be8322b77ff868530098fcda7d9985ae",
     "semantic_hash": ""
   },
   "apps/worker/src/media.test.ts": {
@@ -270,10 +270,10 @@
     "semantic_hash": "cc7ea6fa87bfdc3bec4b2388e99b31be"
   },
   "apps/worker/src/render.ts": {
-    "mtime": 1795729070.802361,
-    "seen": 1795729460.540142,
-    "ast_hash": "3649327f8f9aa28086062615cd5fcf1c",
-    "semantic_hash": "3649327f8f9aa28086062615cd5fcf1c"
+    "mtime": 1795730185.9085207,
+    "seen": 1795730195.141807,
+    "ast_hash": "0c75d98dea39d947ac65842bdc657c35",
+    "semantic_hash": ""
   },
   "packages/core/src/context.test.ts": {
     "mtime": 1795725120.9521923,
@@ -390,9 +390,9 @@
     "semantic_hash": "2b52788c4dde8135f0e7046bca010dd8"
   },
   "apps/web/src/app/projects/[id]/edit/Editor.tsx": {
-    "mtime": 1795730048.0702226,
-    "seen": 1795730054.763105,
-    "ast_hash": "ed3517ee224afef44c500efd6518efd3",
+    "mtime": 1795730185.9094396,
+    "seen": 1795730195.141784,
+    "ast_hash": "75119c31a76e7e0d02ab1e07d5018623",
     "semantic_hash": ""
   },
   "apps/web/src/app/projects/[id]/edit/page.tsx": {
@@ -510,10 +510,10 @@
     "semantic_hash": "27930ecebb05ae04c51c8bf42d49cac5"
   },
   "apps/worker/src/graphics.ts": {
-    "mtime": 1795728213.7931046,
-    "seen": 1795729460.540138,
-    "ast_hash": "d3af0f62e44c92ad32e378dc5dbfec6b",
-    "semantic_hash": "d3af0f62e44c92ad32e378dc5dbfec6b"
+    "mtime": 1795730185.909101,
+    "seen": 1795730195.141803,
+    "ast_hash": "64cf29ed4a3ddd450e9c5604c3c0ce8d",
+    "semantic_hash": ""
   },
   "docs/adr/0015-hyperframes-overlays.md": {
     "mtime": 1795728236.1304998,

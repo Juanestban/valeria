@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { defaultEdl, keepFromSilences, outputDurationMs, parseEdl, reframeFor, remapWords, toOutputMs, diffEdl } from './edl.ts';
+import { defaultEdl, keepFromSilences, outputDurationMs, parseEdl, reframeAt, reframeFor, remapWords, toOutputMs, diffEdl } from './edl.ts';
 
 test('keepFromSilences quita silencios con margen', () => {
   const keep = keepFromSilences(10_000, [{ startMs: 2000, endMs: 4000 }, { startMs: 7000, endMs: 8000 }], 100);
@@ -76,4 +76,11 @@ test('reframeFor centra la cara al recortar 16:9 a 9:16', () => {
   assert.equal(reframeFor(0.7, 1080, 1920), 0.5); // vertical: no se mueve
   const p = reframeFor(0.25, 1920, 1080), W = 1920 * 1920 / 1080;
   assert.ok(Math.abs(p * (W - 1080) + 540 - 0.25 * W) < 1e-6); // la cara queda en el centro de la ventana
+});
+
+test('reframeAt usa el punto del track más cercano al inicio del tramo', () => {
+  const r = { x: 0.5, track: [{ atMs: 0, x: 0.1 }, { atMs: 5000, x: 0.9 }] };
+  assert.equal(reframeAt(r, 1000), 0.1);
+  assert.equal(reframeAt(r, 4200), 0.9);
+  assert.equal(reframeAt({ x: 0.3 }, 1000), 0.3);
 });

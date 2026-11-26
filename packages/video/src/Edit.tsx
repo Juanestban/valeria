@@ -1,5 +1,5 @@
 import { Video } from '@remotion/media';
-import { remapWords, toOutputMs, PLATFORMS, type Edl, type Look, type TransitionKind, type Word } from '@valeria/core/edl';
+import { reframeAt, remapWords, toOutputMs, PLATFORMS, type Edl, type Look, type TransitionKind, type Word } from '@valeria/core/edl';
 import { AbsoluteFill, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 export interface EditProps extends Record<string, unknown> {
@@ -45,7 +45,7 @@ function Clips({ edl, src: raw }: { edl: Edl; src: string }) {
         const node = (
           <Sequence key={i} name={`Tramo ${i + 1}`} from={from} durationInFrames={len} premountFor={fps}>
             <Entry kind={tr?.kind} frames={Math.min(len, msToFrames(tr?.durationMs ?? 0, fps))}>
-              <Video src={src} trimBefore={start} objectFit="cover" style={{ width: '100%', height: '100%', objectPosition: `${(edl.reframe?.x ?? 0.5) * 100}% 50%` }} />
+              <Video src={src} trimBefore={start} objectFit="cover" style={{ width: '100%', height: '100%', objectPosition: `${(edl.reframe ? reframeAt(edl.reframe, r.startMs) : 0.5) * 100}% 50%` }} />
             </Entry>
           </Sequence>
         );

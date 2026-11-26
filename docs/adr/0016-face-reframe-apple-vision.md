@@ -16,5 +16,5 @@ Al recortar un video 16:9 a 9:16 con `object-fit: cover`, el recorte cae al cent
 
 ## Consecuencias
 - Solo funciona en macOS. Es coherente con "todo local en esta Mac" (ADR 0001).
-- El encuadre es uno solo para todo el video. Si alguien camina por el cuadro, el siguiente paso es un `reframe` por tramo o con keyframes.
+- **Por corte** (añadido el mismo día): `faces.json` guarda un track `{atMs, x}` en tiempo del original. Si la cara se mueve más de 0.12 del ancho, el EDL base lleva `reframe.track` y cada tramo usa el punto más cercano a su inicio (`reframeAt`). No se mueve dentro de un tramo, así no hay temblores, y el encuadre sigue siendo válido aunque el agente cambie los cortes. Se verificó con una cara que pasa de la izquierda a la derecha.
 - Verificado con un cuadro 16:9 sintético, con la cara en x≈0.23: `reframe.x=0.109` deja la cara centrada en el render final.

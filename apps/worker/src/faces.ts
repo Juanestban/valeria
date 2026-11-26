@@ -18,9 +18,9 @@ async function ensureBin() {
 /**
  * Centro horizontal típico de la cara (mediana, 0..1 del ancho) muestreando hasta 40 cuadros.
  * null si no hay caras o el detector no está disponible.
- * shortcut: un solo encuadre para todo el video; seguir la cara por tramo si alguien se mueve mucho.
+ * También devuelve la posición por cuadro muestreado (track) para reencuadrar en cada corte.
  */
-export async function faceCenter(video: string, durationMs: number): Promise<{ x: number; samples: number } | null> {
+export async function faceCenter(video: string, durationMs: number): Promise<{ x: number; samples: number; track: { atMs: number; x: number }[] } | null> {
   await ensureBin();
   const tmp = await mkdtemp(path.join(os.tmpdir(), 'valeria-faces-'));
   try {
@@ -29,8 +29,11 @@ export async function faceCenter(video: string, durationMs: number): Promise<{ x
     const files = (await readdir(tmp)).sort().map((f) => path.join(tmp, f));
     if (!files.length) return null;
     const { stdout } = await run(BIN, files, { timeout: 120_000 });
-    const xs = stdout.trim().split('\n').map((l) => (JSON.parse(l) as { x: number | null }).x).filter((x): x is number => x !== null).sort((a, b) => a - b);
-    return xs.length ? { x: xs[Math.floor(xs.length / 2)], samples: xs.length } : null;
+    // Una línea por imagen, en el mismo orden: el cuadro i corresponde a ~i/fps segundos del original.
+    const track = stdout.trim().split('\n').map((l, i) => ({ atMs: Math.round((i / fps) * 1000), x: (JSON.parse(l) as { x: number | null }).x }))
+      .filter((p): p is { atMs: number; x: number } => p.x !== null);
+    const xs = track.map((p) => p.x).sort((a, b) => a - b);
+    return xs.length ? { x: xs[Math.floor(xs.length / 2)], samples: xs.length, track } : null;
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }

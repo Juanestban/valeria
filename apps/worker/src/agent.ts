@@ -27,7 +27,7 @@ Esquema de edl.json (tiempos en ms del video original):
   "titles": [{ "atMs", "durationMs", "text" }],   // textos cortos animados, máx. 5 palabras
   "transitions": [{ "index", "kind": "punch|flash|whip|fade", "durationMs": 120-500 }],   // entrada al tramo keep[index], index ≥ 1
   "grade": { "brightness": 0.8-1.2, "contrast": 0.8-1.3, "saturate": 0.7-1.4, "warmth": -1..1, "look": "none|film|teal-orange|vintage|bw", "vignette": 0-0.6 },
-  "reframe": { "x": 0-1 },
+  "reframe": { "x": 0-1, "track"?: [{ "atMs", "x" }] },   // track viene de la detección de caras; no lo inventes
   "graphics": [{ "atMs", "name" }] }   // opcional: motion graphics HyperFrames (name: a-z, 0-9, guiones)   // opcional, solo si el video es horizontal: 0 = izquierda, 0.5 = centro, 1 = derecha
 
 Reglas:
@@ -60,8 +60,14 @@ export async function ensureBaseEdl(projectId: string) {
   const keep = opts.cutSilences === false ? [{ startMs: 0, endMs: dur }] : keepFromSilences(dur, silences);
   const edl = defaultEdl({ file: p.source_file, durationMs: dur, width: p.width!, height: p.height!, fps: p.fps! }, p.platform as Platform, keep);
   if (opts.captionPreset) edl.captions.preset = opts.captionPreset as never;
-  const face = await readFile(path.join(dir, 'faces.json'), 'utf8').then((s) => JSON.parse(s) as { x: number } | null, () => null);
-  if (face) edl.reframe = { x: Number(reframeFor(face.x, p.width!, p.height!).toFixed(3)) };
+  const face = await readFile(path.join(dir, 'faces.json'), 'utf8').then((s) => JSON.parse(s) as { x: number; track?: { atMs: number; x: number }[] } | null, () => null);
+  if (face) {
+    const fit = (x: number) => Number(reframeFor(x, p.width!, p.height!).toFixed(3));
+    const xs = (face.track ?? []).map((t) => t.x);
+    // Solo hay track si la cara se mueve de verdad; si no, un encuadre fijo evita saltos entre cortes.
+    const moves = xs.length > 1 && Math.max(...xs) - Math.min(...xs) > 0.12;
+    edl.reframe = { x: fit(face.x), ...(moves ? { track: face.track!.map((t) => ({ atMs: t.atMs, x: fit(t.x) })) } : {}) };
+  }
   await writeFile(file, JSON.stringify(edl, null, 2));
   return edl;
 }

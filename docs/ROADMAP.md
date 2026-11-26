@@ -28,7 +28,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 - [x] Motion graphics con HyperFrames insertados por Remotion (WebM con alpha escrito por el agente, ADR 0015)
 - [x] Transiciones (efectos de entrada punch/flash/whip/fade, ADR 0014)
 - [x] Emociones y paleta → gradación (looks film/teal-orange/vintage/bw + viñeta), colores de captions, ritmo, todo en el prompt del agente. LUT .cube descartada por ahora: el Player no la puede mostrar.
-- [x] Reencuadre 16:9 → 9:16 con detección de cara (Vision de macOS, ADR 0016); un encuadre por video
+- [x] Reencuadre 16:9 → 9:16 con detección de cara (Vision de macOS, ADR 0016); encuadre por corte
 
 ## Fase 3 — Generativo local (gratis)
 - [ ] mflux (Flux Schnell / Kontext) para escenarios y objetos

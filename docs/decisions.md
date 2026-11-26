@@ -102,6 +102,7 @@ Registro de las sesiones de diseño para retomar el contexto. Lo más reciente v
   - Ya no hay textos fijos de "Fable 5.2" en la UI.
   - `deleteProject` en core (la prueba de humo limpia su proyecto).
   - `pnpm typecheck` cubre la web y `next build` pasa.
+- Subida de video en streaming a disco: cuerpo crudo y metadatos en el header `x-valeria-meta`. Se probaron 500 MB sin que creciera la memoria.
 - Medido y descartado: cachear el bundle de Remotion, porque empaquetar ya tarda ~1,2 s con la caché de webpack.
 
 **Decisiones pendientes del usuario (al retomar):**
@@ -109,4 +110,4 @@ Registro de las sesiones de diseño para retomar el contexto. Lo más reciente v
 2. Borrar proyectos desde la UI: el core ya tiene `deleteProject`. Falta aprobar el diseño del botón y la confirmación.
 3. Cambio de idioma en vivo: o se acepta que el layout sea dinámico (cookie dentro de Suspense) o se usa una ruta `/en`.
 4. Fase 3 (mflux, rembg, Real-ESRGAN): son varios GB de modelos; confirmar antes de descargar.
-5. Seguimiento de cara por tramo (hoy hay un encuadre por video) solo si hace falta.
+5. (Resuelto en la misma sesión: el seguimiento de cara ahora es por corte.)
