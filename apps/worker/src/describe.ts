@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { query } from '@anthropic-ai/claude-agent-sdk';
 import { getProject, getSettings, log, parseEdl, PLATFORMS, projectDir, recordUsage, remapWords, type Platform, type Word } from '@valeria/core';
@@ -12,6 +12,8 @@ export async function describe(projectId: string) {
   const p = getProject(projectId)!;
   const dir = projectDir(projectId);
   const model = getSettings().simpleModel;
+  const mtime = (f: string) => stat(path.join(dir, f)).then((x) => x.mtimeMs, () => -1);
+  if ((await mtime('description.txt')) > (await mtime('edl.json'))) return; // el corte no cambió: no gastar otra llamada
   const edl = parseEdl(JSON.parse(await readFile(path.join(dir, 'edl.json'), 'utf8')));
   const { words } = JSON.parse(await readFile(path.join(dir, 'transcript.json'), 'utf8')) as { words: Word[] };
   const text = remapWords(edl.keep, words).map((w) => w.text.trim()).join(' ');

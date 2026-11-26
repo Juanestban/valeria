@@ -390,10 +390,10 @@
     "semantic_hash": "2b52788c4dde8135f0e7046bca010dd8"
   },
   "apps/web/src/app/projects/[id]/edit/Editor.tsx": {
-    "mtime": 1795728359.505351,
-    "seen": 1795729460.540123,
-    "ast_hash": "eb721bc5b42fc50d78865a06a24fa80d",
-    "semantic_hash": "eb721bc5b42fc50d78865a06a24fa80d"
+    "mtime": 1795730048.0702226,
+    "seen": 1795730054.763105,
+    "ast_hash": "ed3517ee224afef44c500efd6518efd3",
+    "semantic_hash": ""
   },
   "apps/web/src/app/projects/[id]/edit/page.tsx": {
     "mtime": 1795726356.9878345,
