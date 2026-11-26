@@ -1,11 +1,12 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { query, type Options } from '@anthropic-ai/claude-agent-sdk';
+import { query } from '@anthropic-ai/claude-agent-sdk';
 import {
   addMessage, defaultEdl, getSettings, getMessages, getProject, keepFromSilences, log, outputDurationMs, parseEdl,
   PLATFORMS, projectDir, recordUsage, reframeFor, setStage, updateProject, type Platform, type Range,
 } from '@valeria/core';
 import { renderGraphics } from './graphics.ts';
+import { guardPaths } from './guard.ts';
 import type { ProjectOptions } from './prepare.ts';
 
 
@@ -46,17 +47,6 @@ Reglas:
   · Entrada 0.4 s power2.out, salida 0.35 s power2.in que termina antes del final. Fuente font-family: Inter. Respeta la zona segura (nada en el 20 % inferior ni pegado al borde derecho) y no tapes los captions.
 - Al terminar, responde en 2-4 frases qué cambiaste y cuánto dura ahora. Sin markdown.`;
 
-function guardPaths(dir: string): Options['canUseTool'] {
-  return async (tool, input) => {
-    const file = (input as { file_path?: string }).file_path;
-    const target = file ? path.resolve(dir, file) : '';
-    if (['Read', 'Glob', 'Grep'].includes(tool) && (!file || target.startsWith(dir + path.sep))) return { behavior: 'allow', updatedInput: input };
-    const gfx = path.relative(path.join(dir, 'gfx'), target).split(path.sep);
-    const isGfx = gfx.length === 2 && /^[a-z0-9-]{1,40}$/.test(gfx[0]) && gfx[1] === 'index.html';
-    if (['Write', 'Edit'].includes(tool) && (target === path.join(dir, 'edl.json') || isGfx)) return { behavior: 'allow', updatedInput: input };
-    return { behavior: 'deny', message: 'Solo puedes leer esta carpeta y escribir edl.json o gfx/<name>/index.html.' };
-  };
-}
 
 /** Crea el EDL base (silencios ya cortados, sin LLM) si aún no existe. */
 export async function ensureBaseEdl(projectId: string) {

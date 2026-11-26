@@ -6,9 +6,9 @@
     "semantic_hash": "face5506e6f7b46b0a210cf232b0fa00"
   },
   "docs/ROADMAP.md": {
-    "mtime": 1795728531.6496649,
-    "seen": 1795728532.941751,
-    "ast_hash": "4fcff49645884321a740e54a518c091d",
+    "mtime": 1795728582.9466155,
+    "seen": 1795728584.1113632,
+    "ast_hash": "96afcc6714781b38b70832f3795d8e86",
     "semantic_hash": ""
   },
   "docs/adr/0001-local-agent-sdk-subscription.md": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "packages/core/src/edl.ts": {
-    "mtime": 1795728465.4578948,
-    "seen": 1795728532.941739,
-    "ast_hash": "71d22ebf9203db92f6a8db051826713c",
+    "mtime": 1795728553.6978557,
+    "seen": 1795728584.111352,
+    "ast_hash": "fde41e4997ec158ea222798b3d99aa29",
     "semantic_hash": ""
   },
   "packages/core/src/index.ts": {
@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "apps/worker/src/agent.ts": {
-    "mtime": 1795728485.4491136,
-    "seen": 1795728532.941726,
-    "ast_hash": "92de25e1811117693ddcb56e1cc07d43",
+    "mtime": 1795728553.698182,
+    "seen": 1795728584.111339,
+    "ast_hash": "9a2ad76da594d8f2695318c611157928",
     "semantic_hash": ""
   },
   "apps/worker/src/media.test.ts": {
@@ -288,9 +288,9 @@
     "semantic_hash": "22fa8b5f876610b13667df99da980ba2"
   },
   "packages/video/src/Edit.tsx": {
-    "mtime": 1795728304.0796704,
-    "seen": 1795728305.6763468,
-    "ast_hash": "601235d5a6479630f78f1912801ae4cb",
+    "mtime": 1795728553.698036,
+    "seen": 1795728584.111356,
+    "ast_hash": "813384f8ca29fd256148fa8845e78f57",
     "semantic_hash": ""
   },
   "packages/video/src/Root.tsx": {
@@ -498,9 +498,9 @@
     "semantic_hash": ""
   },
   "docs/adr/0014-transitions-as-entry-effects.md": {
-    "mtime": 1795727140.0723233,
-    "seen": 1795727141.371234,
-    "ast_hash": "e8918bc25e650f7d23049fa991421a17",
+    "mtime": 1795728582.946737,
+    "seen": 1795728584.111373,
+    "ast_hash": "2300437f05a725d62c95a78c29eb7cc7",
     "semantic_hash": ""
   },
   "apps/worker/scripts/still-reframe.ts": {
@@ -537,6 +537,12 @@
     "mtime": 1795728531.6348789,
     "seen": 1795728532.9417632,
     "ast_hash": "d110dc208c660700d680c3e4d0c0aab0",
+    "semantic_hash": ""
+  },
+  "apps/worker/scripts/still-looks.ts": {
+    "mtime": 1795728564.838705,
+    "seen": 1795728584.111337,
+    "ast_hash": "38ec3e16dddf644346a6497cf5054dfc",
     "semantic_hash": ""
   }
 }

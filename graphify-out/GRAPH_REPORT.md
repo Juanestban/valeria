@@ -1,23 +1,23 @@
 # Graph Report - valeria  (2026-11-26)
 
 ## Corpus Check
-- 89 files · ~25,865 words
+- 90 files · ~26,319 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .ico 1, .css 1)
 
 ## Summary
-- 577 nodes · 1187 edges · 26 communities (24 shown, 2 thin omitted)
+- 582 nodes · 1198 edges · 25 communities (23 shown, 2 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 36 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e0402c8b`
+- Built from commit: `d68c02c9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- db.ts
-- ref_react
+- edl.ts
+- NewForm.tsx
 - core/src/index.ts
 - db.ts
 - metrics/page.tsx
@@ -35,11 +35,10 @@
 - video/tsconfig.json
 - ADR 0007 vertical platform presets
 - 0012 — SQLite nativo de Node y toolchain fijada
-- context.ts
+- db.ts
 - app/page.tsx
 - 0014 — Transiciones como efectos de entrada, sin solapar tramos
 - Valeria
-- faces.ts
 - 0016 — Encuadre 9:16 con Vision de macOS
 - faces.swift
 
@@ -77,19 +76,19 @@
 - **Editor model selection (Fable credits, settings, env override)** — docs_decisions_fable_usage_credits_finding, docs_adr_0013_render_browser_settings_proposals_settings_table, docs_adr_0013_render_browser_settings_proposals_valeria_editor_model_env, docs_roadmap_agente_valeria_edl [INFERRED 0.85]
 - **Chat revision proposal flow (revise → edl.prev.json → diffEdl → Aplicar/Descartar)** — docs_decisions_worker_pipeline, docs_adr_0013_render_browser_settings_proposals_proposal_edl_prev, docs_adr_0013_render_browser_settings_proposals_diffedl, docs_decisions_editor_agent_cantusetool [INFERRED 0.85]
 
-## Communities (26 total, 2 thin omitted)
+## Communities (25 total, 2 thin omitted)
 
-### Community 0 - "db.ts"
-Cohesion: 0.10
-Nodes (46): GET(), TYPES, EXT, POST(), POST(), ensureBaseEdl(), guardPaths(), runEditor() (+38 more)
+### Community 0 - "edl.ts"
+Cohesion: 0.07
+Nodes (48): EXT, POST(), ensureBaseEdl(), guardPaths(), runEditor(), ADR-0002, BIN, ensureBin() (+40 more)
 
-### Community 1 - "ref_react"
-Cohesion: 0.08
-Nodes (36): nextConfig, mono, RootLayout(), sans, Metrics(), Page(), Range, RANGES (+28 more)
+### Community 1 - "NewForm.tsx"
+Cohesion: 0.33
+Nodes (7): CAPTIONS, EMOTIONS, NewForm(), PALETTES, pct(), Form(), Page()
 
 ### Community 2 - "core/src/index.ts"
-Cohesion: 0.14
-Nodes (24): POST(), GET(), POST(), GET(), POST(), JOB, POST(), Load() (+16 more)
+Cohesion: 0.12
+Nodes (32): POST(), GET(), POST(), GET(), GET(), TYPES, POST(), JOB (+24 more)
 
 ### Community 3 - "db.ts"
 Cohesion: 0.06
@@ -97,11 +96,11 @@ Nodes (39): Valeria (local vertical video editing agent), ADR 0001 local agent s
 
 ### Community 4 - "metrics/page.tsx"
 Cohesion: 0.10
-Nodes (41): Editor(), Files, pct(), SUGGEST, Timeline(), CopyButton(), Load(), norm() (+33 more)
+Nodes (38): Editor(), Files, pct(), SUGGEST, Timeline(), fmtDur(), IconSend(), ADR-0003 (+30 more)
 
 ### Community 5 - "worker/package.json"
 Cohesion: 0.05
-Nodes (42): eslintConfig, dependencies, next, next-intl, react, react-dom, remotion, @remotion/media (+34 more)
+Nodes (43): eslintConfig, dependencies, next, next-intl, react, react-dom, remotion, @remotion/media (+35 more)
 
 ### Community 6 - "compilerOptions"
 Cohesion: 0.06
@@ -116,8 +115,8 @@ Cohesion: 0.06
 Nodes (33): dependencies, hyperframes, react, react-dom, remotion, @remotion/captions, @remotion/cli, @remotion/media (+25 more)
 
 ### Community 9 - "edit/page.tsx"
-Cohesion: 0.07
-Nodes (27): dependencies, @anthropic-ai/claude-agent-sdk, @remotion/bundler, @remotion/install-whisper-cpp, @remotion/renderer, @valeria/core, @valeria/video, devDependencies (+19 more)
+Cohesion: 0.06
+Nodes (32): dependencies, @anthropic-ai/claude-agent-sdk, @remotion/bundler, @remotion/install-whisper-cpp, @remotion/renderer, @valeria/core, @valeria/video, devDependencies (+24 more)
 
 ### Community 10 - "app/page.tsx"
 Cohesion: 0.10
@@ -151,25 +150,21 @@ Nodes (3): extends, include, ../../tsconfig.base.json
 Cohesion: 1.00
 Nodes (3): ADR 0007 vertical platform presets, Vertical platform presets (Shorts, Reels, TikTok; 1080x1920 30fps), Per-platform safe zone for captions/overlays
 
-### Community 19 - "context.ts"
-Cohesion: 0.17
-Nodes (14): BIG, detectSilences(), extractAudio(), parseSilences(), probe(), run, ADR-0003, buildContext() (+6 more)
+### Community 19 - "db.ts"
+Cohesion: 0.16
+Nodes (21): POST(), LogRow, Snapshot, claimJob(), createProject(), deleteProject(), finishJob(), getDb() (+13 more)
 
 ### Community 20 - "app/page.tsx"
-Cohesion: 0.10
-Nodes (31): Page(), Projects(), Opt, Row(), SettingsForm(), Active(), LINKS, NavLinks() (+23 more)
+Cohesion: 0.06
+Nodes (54): nextConfig, mono, RootLayout(), sans, Metrics(), Page(), Range, RANGES (+46 more)
 
 ### Community 21 - "0014 — Transiciones como efectos de entrada, sin solapar tramos"
-Cohesion: 0.33
-Nodes (5): 0014 — Transiciones como efectos de entrada, sin solapar tramos, Anexo — reencuadre manual, Consecuencias, Contexto, Decisión
+Cohesion: 0.29
+Nodes (6): 0014 — Transiciones como efectos de entrada, sin solapar tramos, Anexo — looks de color, Anexo — reencuadre manual, Consecuencias, Contexto, Decisión
 
 ### Community 22 - "Valeria"
 Cohesion: 0.50
 Nodes (3): Arrancar, Comprobar, Valeria
-
-### Community 23 - "faces.ts"
-Cohesion: 0.17
-Nodes (11): BIN, ensureBin(), faceCenter(), run, SRC, TOOL, CLI, mtime() (+3 more)
 
 ### Community 24 - "0016 — Encuadre 9:16 con Vision de macOS"
 Cohesion: 0.40
@@ -177,23 +172,23 @@ Nodes (4): 0016 — Encuadre 9:16 con Vision de macOS, Consecuencias, Contexto, 
 
 ## Knowledge Gaps
 - **60 isolated node(s):** `@remotion/media`, `@remotion/player`, `@valeria/core`, `@valeria/video`, `react` (+55 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 244 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 246 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Render con chromeMode chrome-for-testing` connect `compilerOptions` to `db.ts`?**
+- **Why does `Render con chromeMode chrome-for-testing` connect `compilerOptions` to `edl.ts`?**
   _High betweenness centrality (0.085) - this node is a cross-community bridge._
 - **What connects `@remotion/media`, `@remotion/player`, `@valeria/core` to the rest of the system?**
   _60 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `db.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.09603729603729604 - nodes in this community are weakly interconnected._
-- **Why does `next-intl` connect `ref_react` to `metrics/page.tsx`, `core/src/index.ts`, `app/page.tsx`, `worker/package.json`?**
+- **Should `edl.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.07276995305164319 - nodes in this community are weakly interconnected._
+- **Why does `next-intl` connect `app/page.tsx` to `NewForm.tsx`, `core/src/index.ts`, `metrics/page.tsx`, `worker/package.json`?**
   _High betweenness centrality (0.058) - this node is a cross-community bridge._
-- **Should `ref_react` be split into smaller, more focused modules?**
-  _Cohesion score 0.08067375886524823 - nodes in this community are weakly interconnected._
 - **Should `core/src/index.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.1408199643493761 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11524822695035461 - nodes in this community are weakly interconnected._
 - **Should `db.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05612244897959184 - nodes in this community are weakly interconnected._
+- **Should `metrics/page.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
