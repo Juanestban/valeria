@@ -1,9 +1,9 @@
 // Prueba de humo sin LLM: prepare (whisper + silencios + context.md) → EDL base → render.
-// Uso: pnpm --filter @valeria/worker smoke <video.mp4>
+// Uso: pnpm --filter @valeria/worker smoke <video.mp4> [--keep]  (sin --keep borra el proyecto al terminar)
 import { copyFile, mkdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
-import { createProject, getDb, projectDir } from '@valeria/core';
+import { createProject, deleteProject, getDb, projectDir } from '@valeria/core';
 import { prepare } from '../src/prepare.ts';
 import { ensureBaseEdl } from '../src/agent.ts';
 import { render } from '../src/render.ts';
@@ -20,3 +20,4 @@ const edl = await ensureBaseEdl(id);
 console.log('keep', edl.keep);
 await render(id);
 console.log('OK', projectDir(id));
+if (!process.argv.includes('--keep')) deleteProject(id);

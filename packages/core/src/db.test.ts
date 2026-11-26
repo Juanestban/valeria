@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { claimJob, createProject, enqueue, finishJob, getDb, getStages, recordUsage, requeueStale, resetStages, setStage, usageBy, usageTotals, getSettings, setSetting } from './db.ts';
+import { claimJob, createProject, enqueue, finishJob, getDb, getStages, recordUsage, requeueStale, resetStages, setStage, usageBy, usageTotals, getSettings, setSetting, deleteProject, getProject } from './db.ts';
 
 getDb(':memory:');
 
@@ -43,4 +43,13 @@ test('ajustes con valores por defecto y validación de tipo', () => {
   setSetting('silenceDb', -40);
   assert.equal(getSettings().silenceDb, -40);
   assert.throws(() => setSetting('silenceDb', 'x' as never));
+});
+
+test('deleteProject borra en cascada pero conserva el uso', () => {
+  createProject({ id: 'del1', title: 'x', platform: 'shorts', prompt: '', options: {}, sourceFile: 'a.mp4' });
+  recordUsage({ projectId: 'del1', stage: 'plan', model: 'm', inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheWriteTokens: 0, costUsd: 0, durationMs: 1 });
+  deleteProject('del1');
+  assert.equal(getProject('del1'), undefined);
+  assert.equal(getStages('del1').length, 0);
+  assert.equal((getDb().prepare("SELECT count(*) n FROM usage WHERE project_id='del1'").get() as { n: number }).n, 1);
 });

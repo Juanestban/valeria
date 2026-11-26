@@ -1,7 +1,7 @@
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { DB_PATH } from './paths.ts';
+import { DB_PATH, projectDir } from './paths.ts';
 
 export const STAGES = ['upload', 'transcribe', 'context', 'plan', 'preview', 'render'] as const;
 export type StageName = (typeof STAGES)[number];
@@ -104,6 +104,12 @@ export function createProject(p: { id: string; title: string; platform: string; 
     .run(p.id, p.title, p.platform, p.prompt, JSON.stringify(p.options), p.sourceFile, now, now);
   const ins = d.prepare('INSERT INTO stages (project_id,name) VALUES (?,?)');
   for (const s of STAGES) ins.run(p.id, s);
+}
+
+/** Borra el proyecto y su carpeta. Etapas, jobs, logs y mensajes caen en cascada; `usage` se conserva para Métricas. */
+export function deleteProject(id: string) {
+  getDb().prepare('DELETE FROM projects WHERE id = ?').run(id);
+  rmSync(projectDir(id), { recursive: true, force: true });
 }
 
 export const getProject = (id: string) => getDb().prepare('SELECT * FROM projects WHERE id = ?').get(id) as ProjectRow | undefined;
