@@ -25,7 +25,7 @@ Esquema de edl.json (tiempos en ms del video original):
   "zooms": [{ "atMs", "durationMs", "scale": 1.05-1.3 }],
   "titles": [{ "atMs", "durationMs", "text" }],   // textos cortos animados, máx. 5 palabras
   "transitions": [{ "index", "kind": "punch|flash|whip|fade", "durationMs": 120-500 }],   // entrada al tramo keep[index], index ≥ 1
-  "grade": { "brightness": 0.8-1.2, "contrast": 0.8-1.3, "saturate": 0.7-1.4, "warmth": -1..1 },
+  "grade": { "brightness": 0.8-1.2, "contrast": 0.8-1.3, "saturate": 0.7-1.4, "warmth": -1..1, "look": "none|film|teal-orange|vintage|bw", "vignette": 0-0.6 },
   "reframe": { "x": 0-1 },
   "graphics": [{ "atMs", "name" }] }   // opcional: motion graphics HyperFrames (name: a-z, 0-9, guiones)   // opcional, solo si el video es horizontal: 0 = izquierda, 0.5 = centro, 1 = derecha
 
@@ -37,6 +37,7 @@ Reglas:
 - Zooms en momentos clave (ingredientes, cifras, remates); no más de uno cada 4 s.
 - Transiciones solo donde el corte cambia de idea o de toma; en cortes de muletilla dentro de una frase, ninguna (corte seco).
 - Emoción → estilo: energético/divertido = punch o whip cortos, captions pop, más saturación; calmado/íntimo = fade, captions frase o clásico, warmth suave, menos contraste; dramático = flash o fade, más contraste, saturación baja; inspirador = punch suave, brillo un poco alto.
+- Looks: film para algo cálido y cinematográfico; teal-orange para energía y viajes; vintage para nostalgia o recetas de la abuela; bw solo si lo piden. vignette 0.2-0.4 da foco en planos íntimos.
 - Paleta → grade y colores: cálida = warmth 0.2-0.5; fría = warmth -0.2 a -0.5; neón = saturate alto y highlight neón; neutra = grade casi en 1 y warmth 0.
 - Motion graphics (solo si aportan: tarjetas de ingrediente, cifras, listas; máx. 1 cada 6 s): escribe gfx/<name>/index.html como composición HyperFrames y añade { atMs, name } a "graphics". Contrato:
   · 1080×1920, html/body con background: transparent (va encima del video); #root con data-composition-id="main" data-start="0" data-duration="<s, 1.5-4>" data-width="1080" data-height="1920".

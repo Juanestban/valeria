@@ -1,5 +1,5 @@
 import { Video } from '@remotion/media';
-import { remapWords, toOutputMs, PLATFORMS, type Edl, type TransitionKind, type Word } from '@valeria/core/edl';
+import { remapWords, toOutputMs, PLATFORMS, type Edl, type Look, type TransitionKind, type Word } from '@valeria/core/edl';
 import { AbsoluteFill, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 export interface EditProps extends Record<string, unknown> {
@@ -157,9 +157,22 @@ function Graphics({ edl, src }: { edl: Edl; src: string }) {
   );
 }
 
+const LOOK_FX: Record<Look, { filter: string; veils: { bg: string; blend: React.CSSProperties['mixBlendMode']; opacity: number }[] }> = {
+  none: { filter: '', veils: [] },
+  film: { filter: 'contrast(1.06) saturate(0.88) sepia(0.12)', veils: [{ bg: '#1B2A33', blend: 'lighten', opacity: 0.18 }] },
+  'teal-orange': {
+    filter: 'contrast(1.08) saturate(1.1)',
+    veils: [{ bg: 'linear-gradient(180deg, #0F6E78, #0F6E78)', blend: 'soft-light', opacity: 0.35 }, { bg: '#FF8A3D', blend: 'overlay', opacity: 0.12 }],
+  },
+  vintage: { filter: 'sepia(0.35) saturate(0.8) contrast(0.95)', veils: [{ bg: '#FFE9C7', blend: 'soft-light', opacity: 0.25 }] },
+  bw: { filter: 'grayscale(1) contrast(1.12)', veils: [] },
+};
+
 export const Edit: React.FC<EditProps> = ({ edl, words, src }) => {
   const g = edl.grade;
-  const filter = `brightness(${g.brightness}) contrast(${g.contrast}) saturate(${g.saturate})`;
+  // shortcut: looks aproximados con filtros CSS y velos (igual en Player y render); LUT .cube real requeriría WebGL.
+  const look = LOOK_FX[g.look ?? 'none'];
+  const filter = `brightness(${g.brightness}) contrast(${g.contrast}) saturate(${g.saturate}) ${look.filter}`;
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <AbsoluteFill style={{ filter }}>
@@ -167,6 +180,8 @@ export const Edit: React.FC<EditProps> = ({ edl, words, src }) => {
         {g.warmth !== 0 && (
           <AbsoluteFill style={{ background: g.warmth > 0 ? '#FF9A3C' : '#3C8CFF', mixBlendMode: 'soft-light', opacity: Math.min(1, Math.abs(g.warmth)) * 0.35 }} />
         )}
+        {look.veils.map((v, i) => <AbsoluteFill key={i} style={{ background: v.bg, mixBlendMode: v.blend, opacity: v.opacity }} />)}
+        {(g.vignette ?? 0) > 0 && <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, transparent 45%, #000 100%)', opacity: g.vignette }} />}
       </AbsoluteFill>
       <Graphics edl={edl} src={src} />
       <Titles edl={edl} />

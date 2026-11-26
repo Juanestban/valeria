@@ -5,6 +5,8 @@ export type Platform = 'shorts' | 'reels' | 'tiktok';
 export type CaptionPreset = 'pop' | 'frase' | 'clasico' | 'karaoke';
 export type TransitionKind = 'punch' | 'flash' | 'whip' | 'fade';
 export const TRANSITIONS: TransitionKind[] = ['punch', 'flash', 'whip', 'fade'];
+export type Look = 'none' | 'film' | 'teal-orange' | 'vintage' | 'bw';
+export const LOOKS: Look[] = ['none', 'film', 'teal-orange', 'vintage', 'bw'];
 
 export interface Range { startMs: number; endMs: number }
 
@@ -26,7 +28,7 @@ export interface Edl {
   titles: { atMs: number; durationMs: number; text: string }[];
   /** Efecto de entrada al tramo keep[index] (index ≥ 1); no cambia la duración. */
   transitions: { index: number; kind: TransitionKind; durationMs: number }[];
-  grade: { brightness: number; contrast: number; saturate: number; warmth: number };
+  grade: { brightness: number; contrast: number; saturate: number; warmth: number; look?: Look; vignette?: number };
   /** Motion graphics de HyperFrames ya renderizados (WebM con alpha) en gfx-<name>.webm; fuente en gfx/<name>/index.html. */
   graphics?: { atMs: number; name: string }[];
   /** Encuadre al recortar un video horizontal a 9:16: 0 = borde izquierdo, 0.5 = centro, 1 = borde derecho. */
@@ -125,6 +127,8 @@ export function parseEdl(json: unknown): Edl {
     if (!(t.durationMs > 0 && t.durationMs <= 1000)) fail('transitions.durationMs');
   }
   if (!e.grade) fail('grade');
+  if (e.grade.look && !LOOKS.includes(e.grade.look)) fail(`grade.look ${e.grade.look}`);
+  if (e.grade.vignette !== undefined && !(e.grade.vignette >= 0 && e.grade.vignette <= 1)) fail('grade.vignette');
   if (e.reframe && !(e.reframe.x >= 0 && e.reframe.x <= 1)) fail('reframe.x');
   for (const g of e.graphics ?? []) if (!(Number.isFinite(g.atMs) && /^[a-z0-9-]{1,40}$/.test(g.name))) fail(`graphics ${JSON.stringify(g)}`);
   return e;
