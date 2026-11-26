@@ -1,0 +1,103 @@
+// EDL: el plan de edición que escribe Fable y que Remotion ejecuta (ADR 0002).
+// Todos los tiempos en milisegundos del video ORIGINAL salvo que se diga lo contrario.
+
+export type Platform = 'shorts' | 'reels' | 'tiktok';
+export type CaptionPreset = 'pop' | 'frase' | 'clasico' | 'karaoke';
+
+export interface Range { startMs: number; endMs: number }
+
+export interface Word { text: string; startMs: number; endMs: number }
+
+export interface Edl {
+  version: 1;
+  platform: Platform;
+  source: { file: string; durationMs: number; width: number; height: number; fps: number };
+  keep: Range[];
+  captions: {
+    preset: CaptionPreset;
+    size: number; // px a 1080 de ancho
+    color: string;
+    highlight: string;
+    wordsPerPage: number;
+  };
+  zooms: { atMs: number; durationMs: number; scale: number }[];
+  titles: { atMs: number; durationMs: number; text: string }[];
+  grade: { brightness: number; contrast: number; saturate: number; warmth: number };
+}
+
+export const PLATFORMS: Record<Platform, { label: string; maxMs: number; safe: { top: number; bottom: number; right: number } }> = {
+  // shortcut: zonas seguras aproximadas (fracción de la altura/ancho); medir contra la UI real de cada app.
+  shorts: { label: 'YouTube Shorts', maxMs: 180_000, safe: { top: 0.08, bottom: 0.18, right: 0.14 } },
+  reels: { label: 'Instagram Reels', maxMs: 180_000, safe: { top: 0.1, bottom: 0.22, right: 0.12 } },
+  tiktok: { label: 'TikTok', maxMs: 600_000, safe: { top: 0.08, bottom: 0.2, right: 0.16 } },
+};
+
+/** Lo que queda al quitar los silencios, con un margen para no cortar sílabas. */
+export function keepFromSilences(durationMs: number, silences: Range[], padMs = 120, minKeepMs = 200): Range[] {
+  const keep: Range[] = [];
+  let cursor = 0;
+  for (const s of [...silences].sort((a, b) => a.startMs - b.startMs)) {
+    const end = Math.min(durationMs, s.startMs + padMs);
+    if (end - cursor >= minKeepMs) keep.push({ startMs: cursor, endMs: end });
+    cursor = Math.max(cursor, s.endMs - padMs);
+  }
+  if (durationMs - cursor >= minKeepMs) keep.push({ startMs: cursor, endMs: durationMs });
+  return keep;
+}
+
+export const outputDurationMs = (keep: Range[]) => keep.reduce((t, r) => t + (r.endMs - r.startMs), 0);
+
+/** Tiempo del original → tiempo del video editado; null si ese instante se cortó. */
+export function toOutputMs(keep: Range[], sourceMs: number): number | null {
+  let offset = 0;
+  for (const r of keep) {
+    if (sourceMs < r.startMs) return null;
+    if (sourceMs < r.endMs) return offset + (sourceMs - r.startMs);
+    offset += r.endMs - r.startMs;
+  }
+  return null;
+}
+
+/** Palabras que sobreviven a los cortes, con tiempos ya en el video editado. */
+export function remapWords(keep: Range[], words: Word[]): Word[] {
+  const out: Word[] = [];
+  for (const w of words) {
+    const start = toOutputMs(keep, w.startMs);
+    if (start === null) continue;
+    const end = toOutputMs(keep, Math.max(w.startMs, w.endMs - 1));
+    out.push({ text: w.text, startMs: start, endMs: (end ?? start) + 1 });
+  }
+  return out;
+}
+
+export function defaultEdl(source: Edl['source'], platform: Platform, keep: Range[]): Edl {
+  return {
+    version: 1,
+    platform,
+    source,
+    keep,
+    captions: { preset: 'pop', size: 78, color: '#FFFFFF', highlight: '#D4FF3F', wordsPerPage: 3 },
+    zooms: [],
+    titles: [],
+    grade: { brightness: 1, contrast: 1, saturate: 1, warmth: 0 },
+  };
+}
+
+/** Validación en la frontera: el EDL viene de un modelo, no confiar en su forma. */
+export function parseEdl(json: unknown): Edl {
+  const e = json as Edl;
+  const fail = (m: string): never => { throw new Error(`EDL inválido: ${m}`); };
+  if (!e || e.version !== 1) fail('version');
+  if (!(e.platform in PLATFORMS)) fail('platform');
+  if (!Array.isArray(e.keep) || e.keep.length === 0) fail('keep vacío');
+  let last = -1;
+  for (const r of e.keep) {
+    if (!(Number.isFinite(r.startMs) && Number.isFinite(r.endMs) && r.endMs > r.startMs && r.startMs >= last)) fail(`rango ${JSON.stringify(r)}`);
+    if (r.endMs > e.source.durationMs + 1) fail('rango fuera del video');
+    last = r.endMs;
+  }
+  if (!['pop', 'frase', 'clasico', 'karaoke'].includes(e.captions?.preset)) fail('captions.preset');
+  for (const k of ['zooms', 'titles'] as const) if (!Array.isArray(e[k])) fail(k);
+  if (!e.grade) fail('grade');
+  return e;
+}

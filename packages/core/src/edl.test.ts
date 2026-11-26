@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { defaultEdl, keepFromSilences, outputDurationMs, parseEdl, remapWords, toOutputMs } from './edl.ts';
+
+test('keepFromSilences quita silencios con margen', () => {
+  const keep = keepFromSilences(10_000, [{ startMs: 2000, endMs: 4000 }, { startMs: 7000, endMs: 8000 }], 100);
+  assert.deepEqual(keep, [
+    { startMs: 0, endMs: 2100 },
+    { startMs: 3900, endMs: 7100 },
+    { startMs: 7900, endMs: 10_000 },
+  ]);
+  assert.equal(outputDurationMs(keep), 2100 + 3200 + 2100);
+});
+
+test('keepFromSilences: silencio al inicio y al final', () => {
+  const keep = keepFromSilences(5000, [{ startMs: 0, endMs: 1000 }, { startMs: 4500, endMs: 5000 }], 0);
+  assert.deepEqual(keep, [{ startMs: 1000, endMs: 4500 }]);
+});
+
+test('toOutputMs y remapWords', () => {
+  const keep = [{ startMs: 0, endMs: 1000 }, { startMs: 3000, endMs: 4000 }];
+  assert.equal(toOutputMs(keep, 500), 500);
+  assert.equal(toOutputMs(keep, 2000), null);
+  assert.equal(toOutputMs(keep, 3500), 1500);
+  const words = remapWords(keep, [
+    { text: 'hola', startMs: 100, endMs: 400 },
+    { text: 'cortada', startMs: 1500, endMs: 1800 },
+    { text: 'mundo', startMs: 3100, endMs: 3600 },
+  ]);
+  assert.deepEqual(words.map((w) => [w.text, w.startMs, w.endMs]), [['hola', 100, 400], ['mundo', 1100, 1600]]);
+});
+
+test('parseEdl rechaza rangos rotos', () => {
+  const ok = defaultEdl({ file: 'a.mp4', durationMs: 5000, width: 1080, height: 1920, fps: 30 }, 'shorts', [{ startMs: 0, endMs: 5000 }]);
+  assert.equal(parseEdl(ok).platform, 'shorts');
+  assert.throws(() => parseEdl({ ...ok, keep: [{ startMs: 3000, endMs: 1000 }] }));
+  assert.throws(() => parseEdl({ ...ok, keep: [{ startMs: 0, endMs: 9000 }] }));
+  assert.throws(() => parseEdl({ ...ok, platform: 'vimeo' }));
+});
