@@ -13,3 +13,4 @@ graphify-out/.graphify_python
 graphify-out/.graphify_root
 graphify-out/20*/
 graphify-out/*.pending.json
+tools/faces/faces

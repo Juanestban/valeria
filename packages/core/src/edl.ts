@@ -78,6 +78,16 @@ export function remapWords(keep: Range[], words: Word[]): Word[] {
   return out;
 }
 
+/**
+ * objectPosition x (0..1) que centra en 9:16 un punto `fx` (fracción del ancho) de un video w×h con object-fit: cover.
+ * Con cover a 1080×1920 la ventana visible mide 1080 de un ancho escalado W; left = p·(W−1080).
+ */
+export function reframeFor(fx: number, w: number, h: number): number {
+  const W = (w * 1920) / h;
+  if (W <= 1080) return 0.5; // ya es vertical o más estrecho: no hay nada que mover
+  return Math.min(1, Math.max(0, (fx * W - 540) / (W - 1080)));
+}
+
 export function defaultEdl(source: Edl['source'], platform: Platform, keep: Range[]): Edl {
   return {
     version: 1,

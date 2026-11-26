@@ -89,6 +89,6 @@ Registro de las sesiones de diseño para retomar el contexto. Lo más reciente v
   - El agente escribe `gfx/<name>/index.html`; el worker lo renderiza a WebM con alpha usando `HYPERFRAMES_NO_TELEMETRY=1`.
   - Remotion lo superpone.
   - Verificado por chat: tarjeta "Harina de maíz" en el render final.
-- Encuadre `reframe.x` para videos 16:9. Falta el seguimiento de cara, que requiere elegir un detector local.
+- Encuadre `reframe.x` para videos 16:9, calculado automáticamente con la cara detectada por Vision de macOS (ADR 0016). No hay dependencias nuevas; si prefieres otro detector, se cambia.
 
 **Siguiente paso:** decidir el modelo editor, verificar en el navegador y empezar la fase 2 (transiciones, color y HyperFrames).

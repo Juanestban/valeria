@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { defaultEdl, keepFromSilences, outputDurationMs, parseEdl, remapWords, toOutputMs , diffEdl } from './edl.ts';
+import { defaultEdl, keepFromSilences, outputDurationMs, parseEdl, reframeFor, remapWords, toOutputMs, diffEdl } from './edl.ts';
 
 test('keepFromSilences quita silencios con margen', () => {
   const keep = keepFromSilences(10_000, [{ startMs: 2000, endMs: 4000 }, { startMs: 7000, endMs: 8000 }], 100);
@@ -68,4 +68,12 @@ test('diffEdl muestra graphics y reframe', () => {
   const d = diffEdl(a, b).map((x) => x.sign + x.text);
   assert.ok(d.includes('+graphics: {"atMs":100,"name":"card"}'));
   assert.ok(d.includes('+reframe.x: 0.2'));
+});
+
+test('reframeFor centra la cara al recortar 16:9 a 9:16', () => {
+  assert.equal(reframeFor(0.5, 1920, 1080), 0.5);
+  assert.equal(reframeFor(0, 1920, 1080), 0); // cara pegada al borde: se satura
+  assert.equal(reframeFor(0.7, 1080, 1920), 0.5); // vertical: no se mueve
+  const p = reframeFor(0.25, 1920, 1080), W = 1920 * 1920 / 1080;
+  assert.ok(Math.abs(p * (W - 1080) + 540 - 0.25 * W) < 1e-6); // la cara queda en el centro de la ventana
 });

@@ -6,6 +6,7 @@ import {
   buildContext, enqueue, getSettings, getProject, log, projectDir, setStage, updateProject,
   WHISPER_DIR, WHISPER_MODEL, WHISPER_VERSION, type Word,
 } from '@valeria/core';
+import { faceCenter } from './faces.ts';
 import { detectSilences, extractAudio, probe } from './media.ts';
 
 export interface ProjectOptions {
@@ -57,6 +58,16 @@ export async function prepare(projectId: string) {
   if (!existsSync(wav)) await extractAudio(src, wav);
   const silences = await detectSilences(wav, meta.durationMs, opts.silenceDb ?? settings.silenceDb, opts.silenceMinMs ?? settings.silenceMinMs);
   await writeFile(path.join(dir, 'silences.json'), JSON.stringify(silences));
+  if (meta.width > meta.height && opts.crop916 !== false) {
+    // Video horizontal: buscar la cara para encuadrar el recorte 9:16 (Vision de macOS, local).
+    try {
+      const face = await faceCenter(src, meta.durationMs);
+      await writeFile(path.join(dir, 'faces.json'), JSON.stringify(face));
+      log(projectId, face ? `cara en x=${face.x.toFixed(2)} (${face.samples} cuadros)` : 'sin caras: recorte al centro');
+    } catch (e) {
+      log(projectId, `detector de caras no disponible: ${(e as Error).message.split('\n')[0]}`, 'warn');
+    }
+  }
   const md = buildContext({ title: p.title, prompt: p.prompt, platform: p.platform, language, ...meta, words, silences });
   await writeFile(path.join(dir, 'context.md'), md);
   setStage(projectId, 'context', 'done', `${silences.length} silencios · context.md`, 1);

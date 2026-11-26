@@ -3,7 +3,7 @@ import path from 'node:path';
 import { query, type Options } from '@anthropic-ai/claude-agent-sdk';
 import {
   addMessage, defaultEdl, getSettings, getMessages, getProject, keepFromSilences, log, outputDurationMs, parseEdl,
-  PLATFORMS, projectDir, recordUsage, setStage, updateProject, type Platform, type Range,
+  PLATFORMS, projectDir, recordUsage, reframeFor, setStage, updateProject, type Platform, type Range,
 } from '@valeria/core';
 import { renderGraphics } from './graphics.ts';
 import type { ProjectOptions } from './prepare.ts';
@@ -69,6 +69,8 @@ export async function ensureBaseEdl(projectId: string) {
   const keep = opts.cutSilences === false ? [{ startMs: 0, endMs: dur }] : keepFromSilences(dur, silences);
   const edl = defaultEdl({ file: p.source_file, durationMs: dur, width: p.width!, height: p.height!, fps: p.fps! }, p.platform as Platform, keep);
   if (opts.captionPreset) edl.captions.preset = opts.captionPreset as never;
+  const face = await readFile(path.join(dir, 'faces.json'), 'utf8').then((s) => JSON.parse(s) as { x: number } | null, () => null);
+  if (face) edl.reframe = { x: Number(reframeFor(face.x, p.width!, p.height!).toFixed(3)) };
   await writeFile(file, JSON.stringify(edl, null, 2));
   return edl;
 }
