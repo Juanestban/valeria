@@ -28,7 +28,7 @@ async function Metrics({ searchParams }: { searchParams: Promise<{ r?: string }>
     { label: t('kpi.tokens'), value: fmtTokens(all), note: `${fmtTokens(tot.input + tot.output)} ${t('fresh').toLowerCase()}` },
     { label: t('kpi.cache'), value: `${all ? Math.round((tot.cacheRead / all) * 100) : 0} %`, note: fmtTokens(tot.cacheRead) },
     { label: t('kpi.calls'), value: String(tot.calls), note: secs(tot.ms) },
-    { label: t('kpi.api'), value: usd(tot.cost), note: 'claude-fable-5-2 · $8 / $40 MTok' },
+    { label: t('kpi.api'), value: usd(tot.cost), note: usageBy('model', since).map((m) => m.key.replace(/^claude-/, '')).join(' · ') },
   ];
 
   return (
