@@ -1,17 +1,17 @@
 # Graph Report - valeria  (2026-11-26)
 
 ## Corpus Check
-- 94 files · ~27,681 words
+- 94 files · ~28,037 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .ico 1, .css 1)
 
 ## Summary
-- 591 nodes · 1271 edges · 22 communities (20 shown, 2 thin omitted)
+- 592 nodes · 1275 edges · 22 communities (20 shown, 2 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a02aa844`
+- Built from commit: `b9a448e9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -77,12 +77,12 @@
 ## Communities (22 total, 2 thin omitted)
 
 ### Community 0 - "export/page.tsx"
-Cohesion: 0.17
-Nodes (19): Metrics(), Page(), Range, RANGES, secs(), total(), usd(), LEVEL (+11 more)
+Cohesion: 0.07
+Nodes (42): nextConfig, mono, RootLayout(), sans, Metrics(), Page(), Range, RANGES (+34 more)
 
 ### Community 1 - "db.ts"
-Cohesion: 0.09
-Nodes (48): EXT, POST(), POST(), ensureBaseEdl(), runEditor(), ADR-0002, describe(), guardPaths() (+40 more)
+Cohesion: 0.10
+Nodes (46): EXT, POST(), POST(), ensureBaseEdl(), runEditor(), ADR-0002, describe(), guardPaths() (+38 more)
 
 ### Community 2 - "Valeria mandatory rules"
 Cohesion: 0.06
@@ -97,12 +97,12 @@ Cohesion: 0.05
 Nodes (43): eslintConfig, dependencies, next, next-intl, react, react-dom, remotion, @remotion/media (+35 more)
 
 ### Community 5 - "worker/package.json"
-Cohesion: 0.06
-Nodes (48): nextConfig, mono, RootLayout(), sans, CAPTIONS, EMOTIONS, NewForm(), PALETTES (+40 more)
+Cohesion: 0.09
+Nodes (32): Page(), Projects(), Load(), Page(), Opt, Row(), SettingsForm(), LINKS (+24 more)
 
 ### Community 6 - "compilerOptions"
-Cohesion: 0.07
-Nodes (50): Editor(), Files, pct(), SUGGEST, Timeline(), CopyButton(), Load(), norm() (+42 more)
+Cohesion: 0.08
+Nodes (47): Editor(), Files, pct(), SUGGEST, Timeline(), fmtDur(), IconSend(), ADR-0003 (+39 more)
 
 ### Community 7 - "core/src/index.ts"
 Cohesion: 0.16
@@ -113,12 +113,12 @@ Cohesion: 0.06
 Nodes (33): dependencies, hyperframes, react, react-dom, remotion, @remotion/captions, @remotion/cli, @remotion/media (+25 more)
 
 ### Community 9 - "edit/page.tsx"
-Cohesion: 0.10
-Nodes (22): Load(), Page(), BIN, ensureBin(), faceCenter(), run, SRC, TOOL (+14 more)
+Cohesion: 0.11
+Nodes (20): BIN, ensureBin(), faceCenter(), run, SRC, TOOL, CLI, mtime() (+12 more)
 
 ### Community 10 - "app/page.tsx"
 Cohesion: 0.08
-Nodes (24): dependencies, @anthropic-ai/claude-agent-sdk, @remotion/bundler, @remotion/install-whisper-cpp, @remotion/renderer, @valeria/core, @valeria/video, devDependencies (+16 more)
+Nodes (25): dependencies, @anthropic-ai/claude-agent-sdk, @remotion/bundler, @remotion/install-whisper-cpp, @remotion/renderer, @valeria/core, @valeria/video, devDependencies (+17 more)
 
 ### Community 11 - "compilerOptions"
 Cohesion: 0.10
@@ -164,17 +164,17 @@ Nodes (3): ADR 0007 vertical platform presets, Vertical platform presets (Shorts
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next-intl` connect `worker/package.json` to `export/page.tsx`, `edit/page.tsx`, `metrics/page.tsx`, `compilerOptions`?**
+- **Why does `next-intl` connect `export/page.tsx` to `metrics/page.tsx`, `worker/package.json`, `compilerOptions`?**
   _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **What connects `@remotion/media`, `@remotion/player`, `@valeria/core` to the rest of the system?**
   _62 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `db.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.0945273631840796 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `worker/package.json` to `export/page.tsx`, `metrics/page.tsx`, `compilerOptions`, `core/src/index.ts`, `edit/page.tsx`?**
+- **Should `export/page.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.07142857142857142 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `export/page.tsx` to `metrics/page.tsx`, `worker/package.json`, `compilerOptions`, `core/src/index.ts`?**
   _High betweenness centrality (0.044) - this node is a cross-community bridge._
-- **Should `Valeria mandatory rules` be split into smaller, more focused modules?**
-  _Cohesion score 0.05612244897959184 - nodes in this community are weakly interconnected._
+- **Should `db.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.09903846153846153 - nodes in this community are weakly interconnected._
 - **Why does `@anthropic-ai/claude-agent-sdk` connect `db.ts` to `app/page.tsx`?**
   _High betweenness centrality (0.022) - this node is a cross-community bridge._
-- **Should `db.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.0666049953746531 - nodes in this community are weakly interconnected._
+- **Should `Valeria mandatory rules` be split into smaller, more focused modules?**
+  _Cohesion score 0.05612244897959184 - nodes in this community are weakly interconnected._

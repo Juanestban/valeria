@@ -12,12 +12,15 @@ const input = process.argv[2];
 if (!input) throw new Error('Falta la ruta del video');
 const id = `smoke-${randomUUID().slice(0, 8)}`;
 await mkdir(projectDir(id), { recursive: true });
-await copyFile(input, path.join(projectDir(id), 'source.mp4'));
-createProject({ id, title: 'Smoke', platform: 'shorts', prompt: 'prueba', options: {}, sourceFile: 'source.mp4' });
-await prepare(id);
-getDb().prepare("DELETE FROM jobs WHERE project_id=? AND kind='plan'").run(id); // sin Fable en la prueba
-const edl = await ensureBaseEdl(id);
-console.log('keep', edl.keep);
-await render(id);
-console.log('OK', projectDir(id));
-if (!process.argv.includes('--keep')) deleteProject(id);
+try {
+  await copyFile(path.resolve(input), path.join(projectDir(id), 'source.mp4'));
+  createProject({ id, title: 'Smoke', platform: 'shorts', prompt: 'prueba', options: {}, sourceFile: 'source.mp4' });
+  await prepare(id);
+  getDb().prepare("DELETE FROM jobs WHERE project_id=? AND kind='plan'").run(id); // sin LLM en la prueba
+  const edl = await ensureBaseEdl(id);
+  console.log('keep', edl.keep);
+  await render(id);
+  console.log('OK', projectDir(id));
+} finally {
+  if (!process.argv.includes('--keep')) deleteProject(id); // también si falló: no dejar proyectos a medias
+}
