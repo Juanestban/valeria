@@ -8,7 +8,8 @@
     "start": "tsx src/index.ts",
     "setup:whisper": "tsx src/setup-whisper.ts",
     "typecheck": "tsc --noEmit",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "test": "node --test --experimental-strip-types src/*.test.ts"
   },
   "devDependencies": {
     "tsx": "4.23.15"
