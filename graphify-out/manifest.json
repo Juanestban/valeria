@@ -1,0 +1,86 @@
+{
+  "CLAUDE.md": {
+    "mtime": 1795722234.1956398,
+    "seen": 1795722416.136086,
+    "ast_hash": "face5506e6f7b46b0a210cf232b0fa00",
+    "semantic_hash": "face5506e6f7b46b0a210cf232b0fa00"
+  },
+  "docs/ROADMAP.md": {
+    "mtime": 1795722234.294679,
+    "seen": 1795722416.13609,
+    "ast_hash": "6ccd06a2d91360494c6153799f4af9d2",
+    "semantic_hash": "6ccd06a2d91360494c6153799f4af9d2"
+  },
+  "docs/adr/0001-local-agent-sdk-subscription.md": {
+    "mtime": 1795722276.3082592,
+    "seen": 1795722416.136092,
+    "ast_hash": "bb9dc471faa81a1c993b4a49194650a1",
+    "semantic_hash": "bb9dc471faa81a1c993b4a49194650a1"
+  },
+  "docs/adr/0002-fable-editor-edl.md": {
+    "mtime": 1795722276.31017,
+    "seen": 1795722416.136093,
+    "ast_hash": "6c686f0a20e31076db82f790ae707612",
+    "semantic_hash": "6c686f0a20e31076db82f790ae707612"
+  },
+  "docs/adr/0003-transcribe-once-context-file.md": {
+    "mtime": 1795722276.311967,
+    "seen": 1795722416.1360939,
+    "ast_hash": "e2e98c12073247da35e4accd62a4b1c4",
+    "semantic_hash": "e2e98c12073247da35e4accd62a4b1c4"
+  },
+  "docs/adr/0004-remotion-hyperframes.md": {
+    "mtime": 1795722276.3139822,
+    "seen": 1795722416.1360939,
+    "ast_hash": "88b4e761aef8591b56c125313d287793",
+    "semantic_hash": "88b4e761aef8591b56c125313d287793"
+  },
+  "docs/adr/0005-worker-sqlite-queue.md": {
+    "mtime": 1795722276.315925,
+    "seen": 1795722416.136095,
+    "ast_hash": "42ac364201adc448f65182b0047d8e10",
+    "semantic_hash": "42ac364201adc448f65182b0047d8e10"
+  },
+  "docs/adr/0006-pnpm-monorepo.md": {
+    "mtime": 1795722276.317678,
+    "seen": 1795722416.136096,
+    "ast_hash": "c3b63d9453a685fff88c65560970b7b6",
+    "semantic_hash": "c3b63d9453a685fff88c65560970b7b6"
+  },
+  "docs/adr/0007-vertical-platform-presets.md": {
+    "mtime": 1795722276.3194268,
+    "seen": 1795722416.136096,
+    "ast_hash": "ce3e61abe3ddec6bc822672bd6d1d057",
+    "semantic_hash": "ce3e61abe3ddec6bc822672bd6d1d057"
+  },
+  "docs/adr/0008-free-local-generative.md": {
+    "mtime": 1795722276.3211823,
+    "seen": 1795722416.136097,
+    "ast_hash": "24bdd101df6e04c8c9801469e8da4ccc",
+    "semantic_hash": "24bdd101df6e04c8c9801469e8da4ccc"
+  },
+  "docs/adr/0009-i18n.md": {
+    "mtime": 1795722276.3226194,
+    "seen": 1795722416.1360981,
+    "ast_hash": "e9365116463458ed2d43f0d1291f7420",
+    "semantic_hash": "e9365116463458ed2d43f0d1291f7420"
+  },
+  "docs/adr/0010-music-deferred.md": {
+    "mtime": 1795722276.3245308,
+    "seen": 1795722416.1360981,
+    "ast_hash": "bf2f08977328e00a659fbf6edfd98d66",
+    "semantic_hash": "bf2f08977328e00a659fbf6edfd98d66"
+  },
+  "docs/adr/0011-design-process.md": {
+    "mtime": 1795722276.326309,
+    "seen": 1795722416.136099,
+    "ast_hash": "693b223a311a89ad8711fb6297b230c6",
+    "semantic_hash": "693b223a311a89ad8711fb6297b230c6"
+  },
+  "docs/decisions.md": {
+    "mtime": 1795722276.2595317,
+    "seen": 1795722416.1361,
+    "ast_hash": "79f8d44119cbaca3809fdb53df93ddd5",
+    "semantic_hash": "79f8d44119cbaca3809fdb53df93ddd5"
+  }
+}
