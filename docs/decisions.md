@@ -58,4 +58,26 @@ Registro de las sesiones de diseño para retomar el contexto. Lo más reciente v
 
 - Ajuste pedido al aprobar: los `<select>` usan `appearance: none` y un chevron propio a 14 px del borde derecho (el nativo quedaba pegado al borde). Aplicar igual en la app real.
 
-**Siguiente paso:** scaffold del monorepo y fase 1.
+### Paso 3 — fase 1 (sesión de trabajo continuo, 2026-11-26 hasta las 18:00)
+- Monorepo y toolchain (ADR 0012): `node:sqlite`, whisper.cpp 1.7.6 + `large-v3-turbo` en `tools/whisper`, Remotion 4.0.547 y HyperFrames 0.9.100.
+- Worker:
+  - `prepare` (ffprobe, whisper una sola vez, silencios con ffmpeg, `context.md`) → `plan` (agente) → `revise` (chat) → `render`.
+  - Prueba de humo sin LLM verificada: `pnpm --filter @valeria/worker smoke <video>` produce un `output.mp4` de 1080×1920 con captions pop.
+- Agente editor:
+  - Corre con el Agent SDK, `cwd` en la carpeta del proyecto, herramientas Read/Write/Edit/Glob/Grep y `canUseTool`, que solo permite escribir `edl.json`.
+  - El EDL se valida con `parseEdl`; si viene roto, se restaura el anterior.
+  - El uso se registra por modelo en la tabla `usage`.
+- Render con `chrome-for-testing`: en esta Mac, el headless shell no dispara rAF (ADR 0013).
+- Web:
+  - 7 vistas según el diseño aprobado.
+  - SSE para el progreso.
+  - Editor con Remotion Player, chat con propuesta aplicar/descartar (`edl.prev.json` + `diffEdl`), pestañas y línea de tiempo.
+  - Ajustes persistidos en SQLite (ADR 0013).
+- **Hallazgo — falta decisión del usuario:** la suscripción respondió `Fable 5.2 requires usage credits`. Opciones:
+  - (a) activar créditos de uso en claude.ai/settings/usage para seguir con Fable 5.2 (decisión original);
+  - (b) usar `claude-opus-5-5` como editora (Ajustes → Editora creativa).
+
+  El valor por defecto sigue siendo Fable 5.2 hasta que el usuario decida.
+- Pendiente de verificar en un navegador real: el Editor, Nuevo y Ajustes (el headless de esta Mac no revela los límites de Suspense con componentes cliente).
+
+**Siguiente paso:** decidir el modelo editor, verificar en el navegador y empezar la fase 2 (transiciones, color y HyperFrames).

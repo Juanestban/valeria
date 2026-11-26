@@ -86,7 +86,7 @@ export async function runEditor(projectId: string, userMessage?: string) {
 
   const t0 = Date.now();
   let reply = '';
-  for await (const msg of query({
+  const run = query({
     prompt,
     options: {
       model: EDITOR_MODEL,
@@ -98,22 +98,32 @@ export async function runEditor(projectId: string, userMessage?: string) {
       effort: userMessage ? 'medium' : 'high',
       maxTurns: 30,
     },
-  })) {
-    if (msg.type === 'assistant') {
-      for (const b of msg.message.content) if (b.type === 'tool_use') log(projectId, `${EDITOR_MODEL} · ${b.name} ${(b.input as { file_path?: string }).file_path?.split('/').pop() ?? ''}`);
-    }
-    if (msg.type === 'result') {
-      for (const [model, u] of Object.entries(msg.modelUsage)) {
-        recordUsage({
-          projectId, stage: userMessage ? 'revise' : 'plan', model,
-          inputTokens: u.inputTokens, outputTokens: u.outputTokens,
-          cacheReadTokens: u.cacheReadInputTokens, cacheWriteTokens: u.cacheCreationInputTokens,
-          costUsd: u.costUSD, durationMs: Date.now() - t0,
-        });
+  });
+  try {
+    for await (const msg of run) {
+      if (msg.type === 'assistant') {
+        for (const b of msg.message.content) if (b.type === 'tool_use') log(projectId, `${EDITOR_MODEL} · ${b.name} ${(b.input as { file_path?: string }).file_path?.split('/').pop() ?? ''}`);
       }
-      if (msg.subtype !== 'success') throw new Error(`El agente terminó con ${msg.subtype}`);
-      reply = msg.result.trim();
+      if (msg.type === 'result') {
+        for (const [model, u] of Object.entries(msg.modelUsage)) {
+          recordUsage({
+            projectId, stage: userMessage ? 'revise' : 'plan', model,
+            inputTokens: u.inputTokens, outputTokens: u.outputTokens,
+            cacheReadTokens: u.cacheReadInputTokens, cacheWriteTokens: u.cacheCreationInputTokens,
+            costUsd: u.costUSD, durationMs: Date.now() - t0,
+          });
+        }
+        if (msg.subtype !== 'success') throw new Error(`El agente terminó con ${msg.subtype}`);
+        reply = msg.result.trim();
+      }
     }
+  } catch (e) {
+    const m = (e as Error).message;
+    // La suscripción puede no incluir el modelo: mensaje claro con la salida (Ajustes → Editora creativa).
+    if (/usage credits|not available|model/i.test(m) && /credit|access|available/i.test(m)) {
+      throw new Error(`${EDITOR_MODEL} no está disponible con tu plan (${m.split('.')[0]}). Cambia la editora en Ajustes o activa créditos de uso en claude.ai/settings/usage.`);
+    }
+    throw e;
   }
 
   // El EDL viene de un modelo: validar; si está roto, volver a la versión anterior.

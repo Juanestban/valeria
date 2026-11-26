@@ -9,20 +9,20 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 - [x] Artifact de diseño con las 7 vistas + demo de tema → **aprobado 2026-11-26** ([canvas](https://claude.ai/artifact/2QyD16VuThtH1rLSsoFmLT), fuentes en `docs/design/`)
 
 ## Fase 1 — MVP (corte de silencios + captions)
-- [ ] Scaffold monorepo pnpm (`apps/web`, `apps/worker`, `packages/video`, `packages/core`)
-- [ ] Instalar Remotion y HyperFrames (global + fijado) y whisper.cpp en `tools/whisper`
-- [ ] SQLite: proyectos, jobs/etapas, uso de Claude
-- [ ] Subida de video + prompt + preset de plataforma
-- [ ] Transcripción única → `transcript.json` + `context.md`
-- [ ] Detección de silencios (ffmpeg) → cortes en el EDL
+- [x] Scaffold monorepo pnpm (`apps/web`, `apps/worker`, `packages/video`, `packages/core`)
+- [x] Instalar Remotion y HyperFrames (global + fijado) y whisper.cpp en `tools/whisper`
+- [x] SQLite: proyectos, jobs/etapas, uso de Claude
+- [x] Subida de video + prompt + preset de plataforma
+- [x] Transcripción única → `transcript.json` + `context.md`
+- [x] Detección de silencios (ffmpeg) → cortes en el EDL
 - [ ] Agente Valeria (Agent SDK, Fable 5.2) que escribe/modifica el EDL
-- [ ] Captions palabra resaltada con pop (+ presets)
-- [ ] Preview con Remotion Player + chat de iteración
-- [ ] Render final MP4 con zona segura por plataforma
-- [ ] Vista de progreso por etapas (SSE)
-- [ ] Vista de métricas de consumo de Claude
-- [ ] Modo oscuro (default) + transición circular de tema
-- [ ] i18n `es` (+ `en` preparado)
+- [x] Captions palabra resaltada con pop (+ presets)
+- [x] Preview con Remotion Player + chat de iteración
+- [x] Render final MP4 con zona segura por plataforma
+- [x] Vista de progreso por etapas (SSE)
+- [x] Vista de métricas de consumo de Claude
+- [x] Modo oscuro (default) + transición circular de tema
+- [x] i18n `es` (+ `en` preparado)
 
 ## Fase 2 — Movimiento y color
 - [ ] Motion graphics con HyperFrames insertados por Remotion
