@@ -1,0 +1,17 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-11-26T19:00:00Z"},"title":"Valeria — Diseño de vistas","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1440,"h":1000,"title":"1 · Proyectos","expand":"fill","is_interactive":true},
+"Nuevo.dc.html":{"x":1520,"y":0,"w":1440,"h":1180,"title":"2 · Nuevo proyecto","expand":"fill","is_interactive":true},
+"Editor.dc.html":{"x":3040,"y":0,"w":1440,"h":1040,"title":"3 · Editor","expand":"fill","is_interactive":true},
+"Progreso.dc.html":{"x":4560,"y":0,"w":1440,"h":980,"title":"4 · Progreso por etapas","expand":"fill","is_interactive":true},
+"Exportar.dc.html":{"x":0,"y":1580,"w":1440,"h":980,"title":"5 · Exportar","expand":"fill","is_interactive":true},
+"Metricas.dc.html":{"x":1520,"y":1580,"w":1440,"h":1180,"title":"6 · Métricas de Claude","expand":"fill","is_interactive":true},
+"Ajustes.dc.html":{"x":3040,"y":1580,"w":1440,"h":1120,"title":"7 · Ajustes","expand":"fill","is_interactive":true},
+"Tema.dc.html":{"x":4560,"y":1580,"w":1440,"h":900,"title":"Cambio de tema (claro / oscuro)","expand":"fill","is_interactive":true}
+},
+"order":["Main.dc.html","Nuevo.dc.html","Editor.dc.html","Progreso.dc.html","Exportar.dc.html","Metricas.dc.html","Ajustes.dc.html","Tema.dc.html"],
+"notes":{
+"row1":{"x":0,"y":-260,"text":"Valeria — flujo principal","kind":"title1","maxW":6000},
+"row2":{"x":0,"y":1320,"text":"Entrega, métricas, ajustes y tema","kind":"title1","maxW":6000}
+},
+"designSystems":[]}

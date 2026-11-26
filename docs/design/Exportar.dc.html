@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Valeria · Exportar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0E10;color:#ECEDEF;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#D4FF3F}a:hover{color:#E6FF8A}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:#A0A6AE;text-decoration:none;font-size:14px;font-weight:500;transition:background .15s,color .15s}
+.nav:hover{background:#17191D;color:#ECEDEF}
+.nav.on{background:#1C1F24;color:#ECEDEF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #2A2E35;background:#1C1F24;color:#ECEDEF;font:500 14px 'Geist',sans-serif;cursor:pointer;text-decoration:none;transition:transform .12s,background .15s}
+.btn:hover{background:#24282E;color:#ECEDEF;transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.pri{background:#D4FF3F;border-color:#D4FF3F;color:#0D0E10}
+.btn.pri:hover{background:#E1FF6E;color:#0D0E10}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid #2A2E35;background:#15171B;color:#ECEDEF;cursor:pointer}
+.seg{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid transparent;background:transparent;color:#A0A6AE;font:500 14px 'Geist',sans-serif;cursor:pointer}
+.seg:hover{color:#ECEDEF}
+.seg.on{background:#1C1F24;border-color:#3A3F47;color:#ECEDEF}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.lbl{font-size:12px;color:#8A9099;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.panel{background:#15171B;border:1px solid #22252B;border-radius:16px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #0D0E10">
+<nav aria-label="Principal" style="flex: 1 1 220px; box-sizing: border-box; padding: 20px 14px; border-right: 1px solid #1C1F24; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 8px 20px">
+<div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9px; background: #D4FF3F; color: #0D0E10; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px">V</div>
+<div style="display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 15px">Valeria</span><span class="mono" style="font-size: 11px; color: #8A9099">editora · Fable 5.2</span></div>
+</div>
+<a class="nav on" href="Main.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>Proyectos</a>
+<a class="nav" href="Nuevo.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Nuevo video</a>
+<a class="nav" href="Metricas.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Métricas</a>
+<a class="nav" href="Ajustes.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Ajustes</a>
+<div style="flex-grow: 1; min-height: 24px"></div>
+<div style="display: flex; gap: 8px; padding-top: 12px">
+<a class="icon-btn" href="Tema.dc.html" aria-label="Cambiar a tema claro"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></a>
+<button class="btn" style="flex-grow: 1" aria-label="Idioma: español">ES <span style="color: #6B717A">/ EN</span></button>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<a href="Main.dc.html" style="color: #8A9099; text-decoration: none; font-size: 14px">Proyectos / Pasta en 60 segundos</a>
+<h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em">Listo para publicar</h1>
+</div>
+<a class="btn" href="Editor.dc.html">Volver a editar</a>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<section aria-label="Video final" style="flex: 1 1 300px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="position: relative; width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #3A2A1E; border: 1px solid #2A2E35">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #9A6A3E 0%, #3A2A1E 65%)"></div>
+<div style="position: absolute; left: 8%; right: 18%; bottom: 26%; text-align: center; font-weight: 800; font-size: 28px; line-height: 1.1; text-transform: uppercase; color: #FFFFFF; text-shadow: 0 3px 12px rgba(0,0,0,.7)">y a <span style="color: #D4FF3F">comer</span></div>
+<button class="icon-btn" aria-label="Reproducir video final" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(236,237,239,.92); color: #0D0E10; border: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg></button>
+</div>
+<span class="mono" style="font-size: 12px; color: #8A9099">pasta-shorts.mp4 · 0:55 · 1080×1920 · 30 fps · 38 MB</span>
+</section>
+
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section aria-label="Plataforma" class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div role="radiogroup" aria-label="Plataforma de destino" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 12px; background: #121417; border: 1px solid #22252B; align-self: flex-start">
+<sc-for list="{{platforms}}" as="p" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{p.checked}}" class="{{p.cls}}" onClick="{{p.pick}}">{{p.name}}</button>
+</sc-for>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #1F2227">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 15px">
+<span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{c.bg}}; color: #0D0E10; font-size: 13px; font-weight: 700">{{c.icon}}</span>{{c.name}}</span>
+<span class="mono" style="font-size: 13px; color: {{c.fg}}">{{c.value}}</span>
+</li>
+</sc-for>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button class="btn pri"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"></path></svg>Descargar MP4</button>
+<button class="btn">Abrir carpeta</button>
+<button class="btn">Copiar texto para la descripción</button>
+</div>
+</section>
+
+<section aria-label="Resumen de la edición" class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<span class="lbl">Qué hice</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 24px">2:47 → 0:55</span><span style="font-size: 13px; color: #8A9099">duración</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 24px">15</span><span style="font-size: 13px; color: #8A9099">cortes</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 24px">9</span><span style="font-size: 13px; color: #8A9099">muletillas fuera</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 24px">142</span><span style="font-size: 13px; color: #8A9099">palabras en captions</span></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C5C9CE">Usé captions pop con la paleta cálida, 3 títulos animados con HyperFrames y zooms en los ingredientes. Dos iteraciones por chat.</p>
+</section>
+
+<section aria-label="Otras plataformas" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-radius: 16px; border: 1px dashed #3A3F47">
+<span style="font-size: 14px; color: #C5C9CE">¿También para otra plataforma? Ajusto la zona segura y lo renderizo de nuevo.</span>
+<div style="display: flex; gap: 8px"><button class="btn">+ Reels</button><button class="btn">+ TikTok</button></div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { pf:'shorts' }; }
+  renderVals() {
+    const pf = this.state.pf;
+    const PF = [['shorts','YouTube Shorts'],['reels','Instagram Reels'],['tiktok','TikTok']];
+    const ok = (name,value) => ({ name, value, icon:'✓', bg:'#5EE6A0', fg:'#A0A6AE' });
+    const warn = (name,value) => ({ name, value, icon:'!', bg:'#F5B84A', fg:'#F5B84A' });
+    const C = {
+      shorts: [ ok('Duración','0:55 de 3:00 máx.'), ok('Formato','1080×1920 · 9:16'), ok('Zona segura','captions fuera de la UI'), ok('Audio','−14 LUFS'), ok('Peso','38 MB') ],
+      reels:  [ ok('Duración','0:55 de 3:00 máx.'), ok('Formato','1080×1920 · 9:16'), warn('Zona segura','2 captions rozan el pie · re-render'), ok('Audio','−14 LUFS'), ok('Peso','38 MB') ],
+      tiktok: [ ok('Duración','0:55 de 10:00 máx.'), ok('Formato','1080×1920 · 9:16'), warn('Zona segura','título bajo los botones · re-render'), ok('Audio','−14 LUFS'), ok('Peso','38 MB') ]
+    };
+    return {
+      platforms: PF.map(([id,name]) => ({ name, checked:String(pf===id), cls: pf===id ? 'seg on' : 'seg', pick: () => this.setState({ pf:id }) })),
+      checks: C[pf]
+    };
+  }
+}
+</script>
+</body>
+</html>

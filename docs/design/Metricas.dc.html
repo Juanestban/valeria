@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Valeria · Métricas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0E10;color:#ECEDEF;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#D4FF3F}a:hover{color:#E6FF8A}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:#A0A6AE;text-decoration:none;font-size:14px;font-weight:500;transition:background .15s,color .15s}
+.nav:hover{background:#17191D;color:#ECEDEF}
+.nav.on{background:#1C1F24;color:#ECEDEF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #2A2E35;background:#1C1F24;color:#ECEDEF;font:500 14px 'Geist',sans-serif;cursor:pointer;text-decoration:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid #2A2E35;background:#15171B;color:#ECEDEF;cursor:pointer}
+.seg{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid transparent;background:transparent;color:#A0A6AE;font:500 13px 'Geist',sans-serif;cursor:pointer}
+.seg:hover{color:#ECEDEF}
+.seg.on{background:#1C1F24;border-color:#3A3F47;color:#ECEDEF}
+.lbl{font-size:12px;color:#8A9099;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.panel{background:#15171B;border:1px solid #22252B;border-radius:16px}
+.bar{transition:height .35s}
+.col:hover .tip{opacity:1}
+.tip{opacity:0;transition:opacity .15s}
+th{font-weight:500;color:#8A9099;font-size:12px;text-align:left;padding:10px 12px;border-bottom:1px solid #22252B;white-space:nowrap}
+td{padding:12px;border-bottom:1px solid #1C1F24;font-size:14px;white-space:nowrap}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #0D0E10">
+<nav aria-label="Principal" style="flex: 1 1 220px; box-sizing: border-box; padding: 20px 14px; border-right: 1px solid #1C1F24; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 8px 20px">
+<div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9px; background: #D4FF3F; color: #0D0E10; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px">V</div>
+<div style="display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 15px">Valeria</span><span class="mono" style="font-size: 11px; color: #8A9099">editora · Fable 5.2</span></div>
+</div>
+<a class="nav" href="Main.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>Proyectos</a>
+<a class="nav" href="Nuevo.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Nuevo video</a>
+<a class="nav on" href="Metricas.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Métricas</a>
+<a class="nav" href="Ajustes.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Ajustes</a>
+<div style="flex-grow: 1; min-height: 24px"></div>
+<div style="display: flex; gap: 8px; padding-top: 12px">
+<a class="icon-btn" href="Tema.dc.html" aria-label="Cambiar a tema claro"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></a>
+<button class="btn" style="flex-grow: 1" aria-label="Idioma: español">ES <span style="color: #6B717A">/ EN</span></button>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em">Métricas de Claude</h1>
+<p style="margin: 0; color: #A0A6AE; font-size: 15px">Cada llamada queda registrada en SQLite: modelo, etapa, tokens y tiempo.</p>
+</div>
+<div role="radiogroup" aria-label="Rango" style="display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: #121417; border: 1px solid #22252B">
+<sc-for list="{{ranges}}" as="r" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{r.checked}}" class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #A0A6AE">{{k.label}}</span>
+<span class="mono" style="font-size: 28px; font-weight: 500; letter-spacing: -0.01em">{{k.value}}</span>
+<span style="font-size: 12px; color: #8A9099">{{k.note}}</span>
+</div>
+</sc-for>
+</div>
+
+<section aria-label="Tokens por día" class="panel" style="padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Tokens por día</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #C5C9CE">
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #D4FF3F"></span>Fable 5.2</span>
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #6E8A1F"></span>Fable desde caché</span>
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #6CB6FF"></span>Haiku 5.5</span>
+</div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="mono" aria-hidden="true" style="display: flex; flex-direction: column; justify-content: space-between; height: 220px; font-size: 11px; color: #8A9099; text-align: right; padding-bottom: 22px"><span>{{yMax}}</span><span>{{yMid}}</span><span>0</span></div>
+<div style="flex-grow: 1; position: relative">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 6px; border-top: 1px dashed #23262C"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 104px; border-top: 1px dashed #23262C"></div>
+<div role="img" aria-label="{{chartLabel}}" style="display: flex; align-items: flex-end; gap: 10px; height: 220px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="7">
+<div class="col" style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; position: relative">
+<span class="tip mono" style="position: absolute; top: {{b.tipTop}}; font-size: 11px; color: #ECEDEF; background: #2A2E35; padding: 2px 6px; border-radius: 4px; white-space: nowrap">{{b.total}}</span>
+<div style="width: 100%; max-width: 44px; display: flex; flex-direction: column; gap: 2px">
+<div class="bar" style="height: {{b.h3}}; background: #6CB6FF; border-radius: 4px 4px 0 0"></div>
+<div class="bar" style="height: {{b.h1}}; background: #D4FF3F"></div>
+<div class="bar" style="height: {{b.h2}}; background: #6E8A1F; border-radius: 0 0 2px 2px"></div>
+</div>
+<span class="mono" style="font-size: 11px; color: #8A9099; height: 16px">{{b.d}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-label="Por etapa" class="panel" style="flex: 1 1 320px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Por etapa</h2>
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{s.name}}</span><span class="mono" style="color: #A0A6AE">{{s.pct}}</span></div>
+<div style="height: 8px; border-radius: 4px; background: #1C1F24; overflow: hidden"><div style="height: 100%; width: {{s.pct}}; background: {{s.c}}; border-radius: 4px"></div></div>
+<span class="mono" style="font-size: 11px; color: #8A9099">{{s.detail}}</span>
+</div>
+</sc-for>
+</section>
+
+<section aria-label="Por proyecto" class="panel" style="flex: 999 1 520px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Por proyecto</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse">
+<thead><tr><th>Proyecto</th><th>Iteraciones</th><th>Tokens</th><th>Caché</th><th>Equiv. API</th><th>Tiempo</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<tr><td>{{r.p}}</td><td class="mono">{{r.i}}</td><td class="mono">{{r.t}}</td><td class="mono">{{r.c}}</td><td class="mono">{{r.u}}</td><td class="mono">{{r.m}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+<p style="margin: 0; padding: 14px 18px; border-radius: 12px; background: #121417; border: 1px solid #22252B; font-size: 13px; line-height: 1.6; color: #A0A6AE">Con tu suscripción no pagas por token: el equivalente en API es solo una referencia. Los límites del plan (ventana de 5 h y semanal) no se pueden leer desde el SDK, así que aquí ves lo que Valeria consumió, no lo que te queda.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { r:'7' }; }
+  renderVals() {
+    const r = this.state.r;
+    const D = {
+      '7':  { days:['vie','sáb','dom','lun','mar','mié','jue'], f:[22,8,0,31,18,26,14], c:[38,12,0,55,36,49,30], h:[4,2,0,6,3,5,3] },
+      '30': { days:['28 oct','31','3 nov','6','9','12','15','18','21','24'], f:[40,52,30,61,48,70,44,58,66,52], c:[70,90,55,104,88,120,82,99,112,96], h:[8,10,6,12,9,14,8,11,12,10] },
+      'all':{ days:['jun','jul','ago','sep','oct','nov'], f:[60,140,210,260,330,390], c:[90,240,380,470,600,710], h:[12,28,40,52,64,76] }
+    };
+    const d = D[r];
+    const tot = d.days.map((_,i)=>d.f[i]+d.c[i]+d.h[i]);
+    const max = Math.max(...tot) * 1.08;
+    const px = v => Math.round(v / max * 196) + 'px';
+    const sum = a => a.reduce((x,y)=>x+y,0);
+    const F = sum(d.f), C = sum(d.c), H = sum(d.h), T = F+C+H;
+    const k = v => v >= 1000 ? (v/1000).toFixed(1).replace('.',',') + ' M' : v + 'k';
+    const usd = (F*0.015 + C*0.0015 + H*0.004).toFixed(2).replace('.',',');
+    return {
+      ranges: [['7','7 días'],['30','30 días'],['all','Todo']].map(([id,label]) => ({ label, checked:String(r===id), cls: r===id ? 'seg on' : 'seg', pick: () => this.setState({ r:id }) })),
+      kpis: [
+        { label:'Tokens totales', value: k(T), note:'Fable + Haiku' },
+        { label:'Leídos desde caché', value: Math.round(C/T*100) + ' %', note:'context.md reutilizado' },
+        { label:'Equivalente en API', value:'US$ ' + usd, note:'solo referencia' },
+        { label:'Tiempo medio por video', value:'4:12', note:'de la subida al render' }
+      ],
+      yMax: k(Math.round(max)), yMid: k(Math.round(max/2)),
+      chartLabel: 'Tokens por día: ' + d.days.map((x,i)=>x+' '+tot[i]+'k').join(', '),
+      bars: d.days.map((x,i) => ({ d:x, total: tot[i] + 'k', h1: px(d.f[i]), h2: px(d.c[i]), h3: px(d.h[i]), tipTop: (196 - Math.round(tot[i]/max*196) - 26) + 'px' })),
+      stages: [
+        { name:'Plan creativo', pct:'58%', c:'#D4FF3F', detail:'Fable 5.2 · 1 pasada por video' },
+        { name:'Iteraciones por chat', pct:'27%', c:'#D4FF3F', detail:'Fable 5.2 · cambios por diff del EDL' },
+        { name:'Resúmenes de segmentos', pct:'10%', c:'#6CB6FF', detail:'Haiku 5.5' },
+        { name:'Traducción de captions', pct:'5%', c:'#6CB6FF', detail:'Haiku 5.5' }
+      ],
+      rows: [
+        { p:'Pasta en 60 segundos', i:'2', t:'31,2k', c:'71 %', u:'US$ 0,21', m:'4:12' },
+        { p:'Rutina de mañana', i:'4', t:'52,8k', c:'68 %', u:'US$ 0,38', m:'6:40' },
+        { p:'Review cámara vlog', i:'1', t:'24,5k', c:'64 %', u:'US$ 0,19', m:'3:55' },
+        { p:'Unboxing teclado', i:'3', t:'40,1k', c:'73 %', u:'US$ 0,27', m:'5:02' },
+        { p:'Tip de productividad', i:'0', t:'3,2k', c:'—', u:'US$ 0,02', m:'en curso' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Valeria · Ajustes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0E10;color:#ECEDEF;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#D4FF3F}a:hover{color:#E6FF8A}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:#A0A6AE;text-decoration:none;font-size:14px;font-weight:500;transition:background .15s,color .15s}
+.nav:hover{background:#17191D;color:#ECEDEF}
+.nav.on{background:#1C1F24;color:#ECEDEF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #2A2E35;background:#1C1F24;color:#ECEDEF;font:500 14px 'Geist',sans-serif;cursor:pointer;text-decoration:none;transition:transform .12s,background .15s}
+.btn:hover{background:#24282E;color:#ECEDEF;transform:translateY(-1px)}
+.btn.pri{background:#D4FF3F;border-color:#D4FF3F;color:#0D0E10}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid #2A2E35;background:#15171B;color:#ECEDEF;cursor:pointer}
+.seg{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid transparent;background:transparent;color:#A0A6AE;font:500 13px 'Geist',sans-serif;cursor:pointer}
+.seg:hover{color:#ECEDEF}
+.seg.on{background:#1C1F24;border-color:#3A3F47;color:#ECEDEF}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.panel{background:#15171B;border:1px solid #22252B;border-radius:16px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 0;border-bottom:1px solid #1F2227}
+.row:last-child{border-bottom:0}
+.k{display:flex;flex-direction:column;gap:3px;flex:1 1 260px}
+.k label,.k span.t{font-size:15px;color:#ECEDEF}
+.k small{font-size:13px;color:#8A9099}
+select,.inp{min-height:44px;min-width:220px;padding:0 12px;border-radius:10px;border:1px solid #2A2E35;background:#0D0E10;color:#ECEDEF;font:14px 'Geist',sans-serif}
+.inp.mono{font-family:'Geist Mono',monospace}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #0D0E10">
+<nav aria-label="Principal" style="flex: 1 1 220px; box-sizing: border-box; padding: 20px 14px; border-right: 1px solid #1C1F24; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 8px 20px">
+<div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9px; background: #D4FF3F; color: #0D0E10; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px">V</div>
+<div style="display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 15px">Valeria</span><span class="mono" style="font-size: 11px; color: #8A9099">editora · Fable 5.2</span></div>
+</div>
+<a class="nav" href="Main.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>Proyectos</a>
+<a class="nav" href="Nuevo.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Nuevo video</a>
+<a class="nav" href="Metricas.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Métricas</a>
+<a class="nav on" href="Ajustes.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Ajustes</a>
+<div style="flex-grow: 1; min-height: 24px"></div>
+<div style="display: flex; gap: 8px; padding-top: 12px">
+<a class="icon-btn" href="Tema.dc.html" aria-label="Cambiar a tema claro"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></a>
+<button class="btn" style="flex-grow: 1" aria-label="Idioma: español">ES <span style="color: #6B717A">/ EN</span></button>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1000px">
+<header style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em">Ajustes</h1>
+<p style="margin: 0; color: #A0A6AE; font-size: 15px">Todo corre en esta Mac. Nada sale de aquí salvo las llamadas a Claude.</p>
+</header>
+
+<section aria-labelledby="h-models" class="panel" style="padding: 4px 24px">
+<h2 id="h-models" style="margin: 0; padding: 18px 0 4px; font-size: 16px; font-weight: 600">Modelos</h2>
+<div class="row"><div class="k"><span class="t">Conexión</span><small>Claude Agent SDK con tu sesión de Claude Code</small></div><span class="pill" style="background: rgba(94,230,160,.14); color: #5EE6A0"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #5EE6A0"></span>Conectado a tu suscripción</span></div>
+<div class="row"><div class="k"><label for="m1">Editora creativa</label><small>Plan de edición, código de Remotion y HyperFrames</small></div><select id="m1"><option>claude-fable-5-2</option><option>claude-opus-5-5</option><option>claude-sonnet-5-5</option></select></div>
+<div class="row"><div class="k"><label for="m2">Tareas simples</label><small>Resúmenes de segmentos y traducción de captions</small></div><select id="m2"><option>claude-haiku-5-5</option><option>claude-sonnet-5-5</option></select></div>
+</section>
+
+<section aria-labelledby="h-tr" class="panel" style="padding: 4px 24px">
+<h2 id="h-tr" style="margin: 0; padding: 18px 0 4px; font-size: 16px; font-weight: 600">Transcripción</h2>
+<div class="row"><div class="k"><label for="w1">Modelo de Whisper</label><small>whisper.cpp en tools/whisper · se transcribe una sola vez por video</small></div><select id="w1"><option>large-v3-turbo · 1,6 GB</option><option>medium · 1,5 GB</option><option>small · 466 MB</option></select></div>
+<div class="row"><div class="k"><label for="w2">Idioma del audio</label><small>Detectar solo funciona bien a partir de 10 s de voz</small></div><select id="w2"><option>Detectar automáticamente</option><option>Español</option><option>English</option></select></div>
+</section>
+
+<section aria-labelledby="h-ed" class="panel" style="padding: 4px 24px">
+<h2 id="h-ed" style="margin: 0; padding: 18px 0 4px; font-size: 16px; font-weight: 600">Edición por defecto</h2>
+<div class="row"><div class="k"><label for="e1">Plataforma</label><small>Se puede cambiar en cada video</small></div><select id="e1"><option>YouTube Shorts</option><option>Instagram Reels</option><option>TikTok</option></select></div>
+<div class="row"><div class="k"><label for="e2">Captions</label><small>Estilo inicial antes de que Valeria lo ajuste a la emoción</small></div><select id="e2"><option>Pop resaltado</option><option>Frase corta</option><option>Clásico</option><option>Karaoke</option></select></div>
+<div class="row"><div class="k"><label for="e3">Umbral de silencio</label><small>Por debajo de este volumen cuenta como silencio</small></div><input id="e3" class="inp mono" value="−35 dB"></div>
+<div class="row"><div class="k"><label for="e4">Silencio mínimo a cortar</label><small>Pausas más cortas se respetan para no sonar robótico</small></div><input id="e4" class="inp mono" value="400 ms"></div>
+</section>
+
+<section aria-labelledby="h-ap" class="panel" style="padding: 4px 24px">
+<h2 id="h-ap" style="margin: 0; padding: 18px 0 4px; font-size: 16px; font-weight: 600">Apariencia</h2>
+<div class="row"><div class="k"><span class="t">Tema</span><small>El cambio se anima con un revelado circular</small></div>
+<div role="radiogroup" aria-label="Tema" style="display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: #121417; border: 1px solid #22252B">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="3"><button role="radio" aria-checked="{{t.checked}}" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div></div>
+<div class="row"><div class="k"><span class="t">Idioma</span><small>Interfaz con i18n: español e inglés</small></div>
+<div role="radiogroup" aria-label="Idioma" style="display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: #121417; border: 1px solid #22252B">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="2"><button role="radio" aria-checked="{{l.checked}}" class="{{l.cls}}" onClick="{{l.pick}}">{{l.label}}</button></sc-for>
+</div></div>
+</section>
+
+<section aria-labelledby="h-st" class="panel" style="padding: 4px 24px">
+<h2 id="h-st" style="margin: 0; padding: 18px 0 4px; font-size: 16px; font-weight: 600">Almacenamiento</h2>
+<div class="row"><div class="k"><span class="t">Carpeta de proyectos</span><small class="mono">~/Documents/xhero/valeria/storage</small></div><span class="mono" style="font-size: 14px; color: #A0A6AE">3,2 GB usados</span></div>
+<div class="row"><div class="k"><span class="t">Renders intermedios</span><small>Las previews y frames temporales se pueden borrar sin perder nada</small></div><button class="btn">Limpiar 1,1 GB</button></div>
+</section>
+
+<section aria-labelledby="h-gen" class="panel" style="padding: 4px 24px; opacity: .72">
+<h2 id="h-gen" style="margin: 0; padding: 18px 0 4px; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 10px">Generativo local <span class="pill" style="background: #1C1F24; color: #A0A6AE">Fase 3</span></h2>
+<div class="row"><div class="k"><span class="t">Escenarios y objetos</span><small>mflux · Flux Schnell y Kontext en MLX</small></div><span style="font-size: 13px; color: #8A9099">Sin instalar</span></div>
+<div class="row"><div class="k"><span class="t">Recortes y upscale</span><small>rembg / BiRefNet · Upscayl / Real-ESRGAN</small></div><span style="font-size: 13px; color: #8A9099">Sin instalar</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { th:'dark', lang:'es' }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      themes: [['dark','Oscuro'],['light','Claro'],['system','Sistema']].map(([id,label]) => ({ label, checked:String(s.th===id), cls: s.th===id ? 'seg on' : 'seg', pick: () => this.setState({ th:id }) })),
+      langs: [['es','Español'],['en','English']].map(([id,label]) => ({ label, checked:String(s.lang===id), cls: s.lang===id ? 'seg on' : 'seg', pick: () => this.setState({ lang:id }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Valeria · Nuevo video</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0E10;color:#ECEDEF;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#D4FF3F}a:hover{color:#E6FF8A}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:#A0A6AE;text-decoration:none;font-size:14px;font-weight:500;transition:background .15s,color .15s}
+.nav:hover{background:#17191D;color:#ECEDEF}
+.nav.on{background:#1C1F24;color:#ECEDEF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #2A2E35;background:#1C1F24;color:#ECEDEF;font:500 14px 'Geist',sans-serif;cursor:pointer;text-decoration:none;transition:transform .12s,background .15s}
+.btn:hover{background:#24282E;color:#ECEDEF;transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.pri{background:#D4FF3F;border-color:#D4FF3F;color:#0D0E10}
+.btn.pri:hover{background:#E1FF6E;color:#0D0E10}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid #2A2E35;background:#15171B;color:#ECEDEF;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2A2E35;background:transparent;color:#A0A6AE;font:500 14px 'Geist',sans-serif;cursor:pointer;transition:all .15s}
+.chip:hover{color:#ECEDEF;border-color:#3A3F47}
+.chip.on{background:#ECEDEF;border-color:#ECEDEF;color:#0D0E10}
+.seg{flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:#A0A6AE;font:500 14px 'Geist',sans-serif;cursor:pointer;text-align:left;transition:all .15s}
+.seg:hover{color:#ECEDEF}
+.seg.on{background:#1C1F24;border-color:#3A3F47;color:#ECEDEF}
+.opt{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;border:1px solid #2A2E35;background:#15171B;color:#ECEDEF;cursor:pointer;text-align:left;font:500 13px 'Geist',sans-serif;transition:all .15s}
+.opt:hover{border-color:#3A3F47;transform:translateY(-1px)}
+.opt.on{border-color:#D4FF3F;box-shadow:0 0 0 1px #D4FF3F inset}
+.lbl{font-size:12px;color:#8A9099;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.sw{width:22px;height:22px;border-radius:6px}
+.tog{position:relative;width:44px;height:26px;border-radius:13px;border:0;cursor:pointer;flex-shrink:0;transition:background .2s}
+.tog span{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#0D0E10;transition:left .2s}
+textarea::placeholder{color:#7C838C}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #0D0E10">
+<nav aria-label="Principal" style="flex: 1 1 220px; box-sizing: border-box; padding: 20px 14px; border-right: 1px solid #1C1F24; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 8px 20px">
+<div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9px; background: #D4FF3F; color: #0D0E10; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px">V</div>
+<div style="display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 15px">Valeria</span><span class="mono" style="font-size: 11px; color: #8A9099">editora · Fable 5.2</span></div>
+</div>
+<a class="nav" href="Main.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>Proyectos</a>
+<a class="nav on" href="Nuevo.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Nuevo video</a>
+<a class="nav" href="Metricas.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Métricas</a>
+<a class="nav" href="Ajustes.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Ajustes</a>
+<div style="flex-grow: 1; min-height: 24px"></div>
+<div style="display: flex; gap: 8px; padding-top: 12px">
+<a class="icon-btn" href="Tema.dc.html" aria-label="Cambiar a tema claro"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></a>
+<button class="btn" style="flex-grow: 1" aria-label="Idioma: español">ES <span style="color: #6B717A">/ EN</span></button>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 28px">
+<header style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em">Nuevo video</h1>
+<p style="margin: 0; color: #A0A6AE; font-size: 15px">Súbelo, dime cómo lo quieres y yo me encargo del resto.</p>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<form style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">1 · Video</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px; border-radius: 14px; border: 1px dashed #3A3F47; background: #121417">
+<div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 10px; background: #1C1F24; display: flex; align-items: center; justify-content: center; color: #D4FF3F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9.5v5l4-2.5z"></path></svg></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 600">receta-pasta-final.mov</span>
+<span class="mono" style="font-size: 12px; color: #A0A6AE">2:47 · 1920×1080 · 30 fps · 412 MB</span>
+<span style="font-size: 13px; color: #F5B84A">Es horizontal: lo recorto a 9:16 siguiendo tu cara.</span>
+</div>
+<button type="button" class="btn">Cambiar archivo</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<label for="prompt" class="lbl">2 · ¿Cómo lo quieres?</label>
+<textarea id="prompt" rows="5" style="resize: vertical; padding: 16px; border-radius: 14px; border: 1px solid #2A2E35; background: #15171B; color: #ECEDEF; font: 15px/1.55 'Geist',sans-serif; outline: none">Hazlo dinámico para Shorts. Corta silencios y muletillas, captions grandes palabra por palabra y un zoom suave cuando nombro los ingredientes. Que se sienta cálido y apetitoso.</textarea>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">3 · Plataforma</span>
+<div role="radiogroup" aria-label="Plataforma" style="display: flex; gap: 6px; padding: 6px; border-radius: 12px; background: #121417; border: 1px solid #22252B">
+<sc-for list="{{platforms}}" as="pl" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{pl.checked}}" class="{{pl.cls}}" onClick="{{pl.pick}}"><span>{{pl.name}}</span><span class="mono" style="font-size: 11px; color: #8A9099">{{pl.hint}}</span></button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">4 · Emoción <span style="text-transform: none; letter-spacing: 0; color: #6B717A">· opcional</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{emotions}}" as="e" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{e.on}}" class="{{e.cls}}" onClick="{{e.pick}}">{{e.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">5 · Paleta <span style="text-transform: none; letter-spacing: 0; color: #6B717A">· opcional</span></span>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{palettes}}" as="pa" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{pa.on}}" class="{{pa.cls}}" onClick="{{pa.pick}}">
+<div style="display: flex; gap: 4px"><span class="sw" style="background: {{pa.c1}}"></span><span class="sw" style="background: {{pa.c2}}"></span><span class="sw" style="background: {{pa.c3}}"></span></div>
+<span>{{pa.name}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">6 · Estilo de captions</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{captions}}" as="c" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{c.on}}" class="{{c.cls}}" onClick="{{c.pick}}">
+<div style="height: 64px; border-radius: 8px; background: #23262C; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; text-transform: {{c.tt}}; color: #FFFFFF">{{c.a}}&nbsp;<span style="color: {{c.hl}}; background: {{c.hbg}}; padding: 0 3px; border-radius: 3px">{{c.b}}</span></div>
+<span>{{c.name}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<span class="lbl" style="padding-bottom: 6px">7 · Limpieza</span>
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #1C1F24">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">{{t.name}}</span><span class="mono" style="font-size: 12px; color: #8A9099">{{t.detail}}</span></div>
+<button type="button" role="switch" aria-checked="{{t.on}}" aria-label="{{t.name}}" class="tog" style="background: {{t.bg}}" onClick="{{t.pick}}"><span style="left: {{t.x}}"></span></button>
+</div>
+</sc-for>
+</section>
+</form>
+
+<aside aria-label="Resumen" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 20px; border-radius: 16px; background: #15171B; border: 1px solid #22252B; display: flex; flex-direction: column; gap: 16px; align-items: center">
+<span class="lbl" style="align-self: flex-start">Zona segura · {{platformName}}</span>
+<div style="position: relative; width: 200px; aspect-ratio: 9 / 16; border-radius: 18px; background: #3A2A1E; overflow: hidden; border: 1px solid #2A2E35">
+<div style="position: absolute; right: 0; top: {{sz.top}}; bottom: {{sz.bottom}}; width: {{sz.right}}; background: repeating-linear-gradient(135deg, rgba(255,122,122,.28) 0 6px, rgba(255,122,122,.12) 6px 12px)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{sz.bottom}}; background: repeating-linear-gradient(135deg, rgba(255,122,122,.28) 0 6px, rgba(255,122,122,.12) 6px 12px)"></div>
+<div style="position: absolute; left: 10%; right: {{sz.capRight}}; bottom: {{sz.capBottom}}; text-align: center; font-weight: 700; font-size: 15px; text-transform: uppercase; color: #FFFFFF; text-shadow: 0 2px 8px rgba(0,0,0,.7)">esto es <span style="color: #D4FF3F">pasta</span></div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #A0A6AE; text-align: center">En rojo, lo que tapa la interfaz de {{platformName}}. Los captions y los textos nunca caen ahí.</p>
+</div>
+
+<div style="padding: 20px; border-radius: 16px; background: #15171B; border: 1px solid #22252B; display: flex; flex-direction: column; gap: 14px">
+<span class="lbl">Lo que voy a hacer</span>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{plan}}" as="s" hint-placeholder-count="5">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span class="mono" style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 6px; background: #1C1F24; color: #A0A6AE; font-size: 11px; display: flex; align-items: center; justify-content: center">{{s.n}}</span><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">{{s.t}}</span><span class="mono" style="font-size: 11px; color: #8A9099">{{s.d}}</span></div></li>
+</sc-for>
+</ol>
+<a class="btn pri" href="Progreso.dc.html" style="width: 100%; box-sizing: border-box; margin-top: 4px">Empezar edición</a>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { pf:'shorts', emo:{ 'Energético':true }, pal:'Cálida', cap:'pop', tg:{ s:true, m:true, c:true } }; }
+  renderVals() {
+    const s = this.state;
+    const PF = [ {id:'shorts',name:'YouTube Shorts',hint:'hasta 3:00'}, {id:'reels',name:'Instagram Reels',hint:'hasta 3:00'}, {id:'tiktok',name:'TikTok',hint:'hasta 10:00'} ];
+    const SZ = { shorts:{top:'40%',bottom:'18%',right:'14%'}, reels:{top:'45%',bottom:'22%',right:'12%'}, tiktok:{top:'35%',bottom:'20%',right:'16%'} };
+    const z = SZ[s.pf];
+    const EM = ['Energético','Calmado','Dramático','Divertido','Inspirador','Íntimo'];
+    const PA = [ {name:'Cálida',c:['#E8A04A','#C2452D','#F3E3C3']}, {name:'Fría',c:['#4C8DD6','#1F3B5C','#CFE3F5']}, {name:'Neón',c:['#D4FF3F','#FF4FD8','#1A1A2E']}, {name:'Neutra',c:['#D9D4CC','#6B655D','#1E1C1A']}, {name:'Que decida Valeria',c:['#3A3F47','#5A606A','#8A9099']} ];
+    const CP = [ {id:'pop',name:'Pop resaltado',a:'esto es',b:'pasta',tt:'uppercase',hl:'#D4FF3F',hbg:'transparent'}, {id:'frase',name:'Frase corta',a:'Esto es',b:'pasta',tt:'none',hl:'#FFFFFF',hbg:'transparent'}, {id:'clasico',name:'Clásico',a:'esto es',b:'pasta',tt:'none',hl:'#FFFFFF',hbg:'transparent'}, {id:'karaoke',name:'Karaoke',a:'ESTO ES',b:'PASTA',tt:'uppercase',hl:'#0D0E10',hbg:'#D4FF3F'} ];
+    const TG = [ {id:'s',name:'Cortar silencios',detail:'umbral −35 dB · mínimo 400 ms'}, {id:'m',name:'Quitar muletillas',detail:'“eh”, “este”, “o sea”, repeticiones'}, {id:'c',name:'Recortar a 9:16',detail:'encuadre centrado en la cara'} ];
+    const pfName = PF.find(p=>p.id===s.pf).name;
+    return {
+      platformName: pfName,
+      sz: { top:z.top, bottom:z.bottom, right:z.right, capRight:`calc(${z.right} + 4%)`, capBottom:`calc(${z.bottom} + 6%)` },
+      platforms: PF.map(p => ({ ...p, checked: String(s.pf===p.id), cls: s.pf===p.id ? 'seg on' : 'seg', pick: () => this.setState({ pf:p.id }) })),
+      emotions: EM.map(e => ({ label:e, on:String(!!s.emo[e]), cls: s.emo[e] ? 'chip on' : 'chip', pick: () => this.setState({ emo:{ ...s.emo, [e]: !s.emo[e] } }) })),
+      palettes: PA.map(p => ({ name:p.name, c1:p.c[0], c2:p.c[1], c3:p.c[2], on:String(s.pal===p.name), cls: s.pal===p.name ? 'opt on' : 'opt', pick: () => this.setState({ pal:p.name }) })),
+      captions: CP.map(c => ({ ...c, on:String(s.cap===c.id), cls: s.cap===c.id ? 'opt on' : 'opt', pick: () => this.setState({ cap:c.id }) })),
+      toggles: TG.map(t => ({ ...t, on:String(!!s.tg[t.id]), bg: s.tg[t.id] ? '#D4FF3F' : '#3A3F47', x: s.tg[t.id] ? '21px' : '3px', pick: () => this.setState({ tg:{ ...s.tg, [t.id]: !s.tg[t.id] } }) })),
+      plan: [
+        {n:'1',t:'Transcribir una sola vez',d:'whisper.cpp local · ~1 min'},
+        {n:'2',t:'Detectar silencios y muletillas',d:'ffmpeg · sin IA'},
+        {n:'3',t:'Plan creativo de edición',d:'Fable 5.2 · una pasada'},
+        {n:'4',t:'Preview en vivo para que lo revises',d:'Remotion Player · sin render'},
+        {n:'5',t:'Render final cuando lo apruebes',d:'1080×1920 · 30 fps · ' + pfName}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

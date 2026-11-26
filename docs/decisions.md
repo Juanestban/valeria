@@ -47,4 +47,13 @@ Registro de las sesiones de diseño para retomar el contexto. Lo más reciente v
 | Q25 | Git solo local, Conventional Commits; commit → graphify update por tarea | — |
 | Q26 | Orden: fundaciones → artifact de diseño (aprobación) → scaffold y fase 1 | ROADMAP |
 
-**Siguiente paso:** artifact de diseño con las 7 vistas para aprobación.
+### Paso 1 (hecho) — fundaciones
+`git init`, `CLAUDE.md`, ADRs 0001–0011, ROADMAP, skills de diseño en el proyecto y el primer grafo de graphify.
+
+### Paso 2 — artifact de diseño (esperando aprobación)
+- Canvas: https://claude.ai/artifact/2QyD16VuThtH1rLSsoFmLT (privado). Fuentes copiadas en `docs/design/*.dc.html`.
+- 8 artboards navegables: Proyectos, Nuevo video, Editor, Progreso, Exportar, Métricas, Ajustes y la demo del cambio de tema con revelado circular.
+- Tokens: fondo `#0D0E10`, paneles `#15171B`/`#1C1F24`, texto `#ECEDEF`, texto secundario `#A0A6AE`, acento lima `#D4FF3F` (con texto oscuro encima), estados verde `#5EE6A0`, ámbar `#F5B84A`, azul `#6CB6FF`, rojo `#FF7A7A`. Tema claro: `#F5F5F1`/`#FFFFFF`/`#15161A`. Tipografía Geist + Geist Mono.
+- La skill Taste está pensada para sitios de marketing: se aplicaron sus principios (UI real, un solo sistema, micro-interacciones sobrias, sin emojis) junto con designer-skills.
+
+**Siguiente paso:** aprobación o cambios del diseño → scaffold del monorepo y fase 1.
