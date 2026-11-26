@@ -240,7 +240,12 @@
       "time": "Tiempo"
     },
     "empty": "Aún no hay llamadas registradas.",
-    "note": "Con tu suscripción no pagas por token: el equivalente en API es solo una referencia. Los límites del plan (ventana de 5 h y semanal) no se pueden leer desde el SDK, así que aquí ves lo que Valeria consumió, no lo que te queda."
+    "note": "Con tu suscripción no pagas por token: el equivalente en API es solo una referencia. Los límites del plan (ventana de 5 h y semanal) no se pueden leer desde el SDK, así que aquí ves lo que Valeria consumió, no lo que te queda.",
+    "stages": {
+      "plan": "Plan de edición",
+      "revise": "Cambios por chat",
+      "simple": "Tareas simples"
+    }
   },
   "settings": {
     "title": "Ajustes",

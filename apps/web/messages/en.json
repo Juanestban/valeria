@@ -240,7 +240,12 @@
       "time": "Time"
     },
     "empty": "No calls logged yet.",
-    "note": "With your subscription you don't pay per token: the API equivalent is just a reference. Plan limits (5-hour and weekly windows) can't be read from the SDK, so this shows what Valeria used, not what you have left."
+    "note": "With your subscription you don't pay per token: the API equivalent is just a reference. Plan limits (5-hour and weekly windows) can't be read from the SDK, so this shows what Valeria used, not what you have left.",
+    "stages": {
+      "plan": "Edit plan",
+      "revise": "Chat changes",
+      "simple": "Simple tasks"
+    }
   },
   "settings": {
     "title": "Settings",

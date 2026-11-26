@@ -94,7 +94,7 @@ async function Metrics({ searchParams }: { searchParams: Promise<{ r?: string }>
                 const p = all ? total(s) / all : 0;
                 return (
                   <div key={s.key} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}><span>{s.key}</span><span className="mono" style={{ color: 'var(--muted)' }}>{Math.round(p * 100)} %</span></div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}><span>{t.has(`stages.${s.key}`) ? t(`stages.${s.key}` as 'stages.plan') : s.key}</span><span className="mono" style={{ color: 'var(--muted)' }}>{Math.round(p * 100)} %</span></div>
                     <div className="bar"><i style={{ width: `${p * 100}%` }} /></div>
                     <span className="mono" style={{ fontSize: 12, color: 'var(--muted-2)' }}>{s.calls} · {fmtTokens(total(s))} · {usd(s.cost)}</span>
                   </div>
