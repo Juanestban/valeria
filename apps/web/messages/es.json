@@ -258,7 +258,7 @@
     "editor": "Editora creativa",
     "editorD": "Plan de edición, código de Remotion y HyperFrames",
     "simple": "Tareas simples",
-    "simpleD": "Resúmenes de segmentos y traducción de captions",
+    "simpleD": "Descripción y hashtags para publicar",
     "transcription": "Transcripción",
     "whisper": "Modelo de Whisper",
     "whisperD": "whisper.cpp en tools/whisper · se transcribe una sola vez por video",

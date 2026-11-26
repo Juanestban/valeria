@@ -270,10 +270,10 @@
     "semantic_hash": ""
   },
   "apps/worker/src/render.ts": {
-    "mtime": 1795725901.1499443,
-    "seen": 1795726866.725879,
-    "ast_hash": "9c6bb63ca6811f0285feeaa9f5fa3e32",
-    "semantic_hash": "9c6bb63ca6811f0285feeaa9f5fa3e32"
+    "mtime": 1795729070.802361,
+    "seen": 1795729132.902823,
+    "ast_hash": "3649327f8f9aa28086062615cd5fcf1c",
+    "semantic_hash": ""
   },
   "packages/core/src/context.test.ts": {
     "mtime": 1795725120.9521923,
@@ -492,9 +492,9 @@
     "semantic_hash": "7a06567664b78e71a5ec4bc790fbadbd"
   },
   "README.md": {
-    "mtime": 1795726810.021309,
-    "seen": 1795727025.100749,
-    "ast_hash": "5bdbb7e3985043b0e7ce969ef63b7d9e",
+    "mtime": 1795729035.9502335,
+    "seen": 1795729132.9028401,
+    "ast_hash": "7932d246fe36c00ec5e60269e2039a7e",
     "semantic_hash": ""
   },
   "docs/adr/0014-transitions-as-entry-effects.md": {
@@ -504,9 +504,9 @@
     "semantic_hash": ""
   },
   "apps/worker/scripts/still-reframe.ts": {
-    "mtime": 1795727550.0425575,
-    "seen": 1795728305.676331,
-    "ast_hash": "db4b9c5238bdc49b49be5d018f31e3dd",
+    "mtime": 1795729093.4240925,
+    "seen": 1795729132.9028149,
+    "ast_hash": "27930ecebb05ae04c51c8bf42d49cac5",
     "semantic_hash": ""
   },
   "apps/worker/src/graphics.ts": {
@@ -540,9 +540,9 @@
     "semantic_hash": ""
   },
   "apps/worker/scripts/still-looks.ts": {
-    "mtime": 1795728564.838705,
-    "seen": 1795728584.111337,
-    "ast_hash": "38ec3e16dddf644346a6497cf5054dfc",
+    "mtime": 1795729093.4115214,
+    "seen": 1795729132.902814,
+    "ast_hash": "4e8ffa08084f847826880adffea0aacb",
     "semantic_hash": ""
   },
   "apps/worker/src/guard.test.ts": {
