@@ -6,7 +6,8 @@ const run = promisify(execFile);
 const BIG = { maxBuffer: 64 * 1024 * 1024 };
 
 export async function probe(file: string) {
-  const { stdout } = await run('ffprobe', ['-v', 'error', '-print_format', 'json', '-show_streams', '-show_format', file], BIG);
+  const { stdout } = await run('ffprobe', ['-v', 'error', '-print_format', 'json', '-show_streams', '-show_format', file], BIG)
+    .catch(() => { throw new Error('No pude leer el video: el archivo está dañado o no es un formato de video.'); });
   const j = JSON.parse(stdout);
   const v = j.streams.find((s: { codec_type: string }) => s.codec_type === 'video');
   if (!v) throw new Error('El archivo no tiene pista de video');

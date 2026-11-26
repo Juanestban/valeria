@@ -41,9 +41,10 @@ export function NewForm({ defaults }: { defaults: { platform: Platform; caption:
 
   const submit = () => {
     if (!file) { setError(t('needVideo')); return; }
-    const fd = new FormData();
-    fd.append('file', file); fd.append('title', title); fd.append('prompt', prompt); fd.append('platform', platform);
-    fd.append('options', JSON.stringify({ emotions: emotions.map((e) => t(`emotions.${e}`)), palette: palette === 'auto' ? '' : t(`palettes.${palette}`), captionPreset: caption, cutSilences, removeFillers }));
+    const meta = {
+      name: file.name, title, prompt, platform,
+      options: { emotions: emotions.map((e) => t(`emotions.${e}`)), palette: palette === 'auto' ? '' : t(`palettes.${palette}`), captionPreset: caption, cutSilences, removeFillers },
+    };
     // XHR y no fetch: necesitamos el progreso de subida.
     const xhr = new XMLHttpRequest();
     xhr.upload.onprogress = (e) => e.lengthComputable && setProgress(e.loaded / e.total);
@@ -53,7 +54,9 @@ export function NewForm({ defaults }: { defaults: { platform: Platform; caption:
     };
     xhr.onerror = () => { setProgress(null); setError(t('error', { msg: 'red' })); };
     xhr.open('POST', '/api/projects');
-    xhr.send(fd);
+    // El video va crudo en el cuerpo (el servidor lo escribe a disco en streaming); los datos, en un header.
+    xhr.setRequestHeader('x-valeria-meta', encodeURIComponent(JSON.stringify(meta)));
+    xhr.send(file);
     setProgress(0);
   };
 

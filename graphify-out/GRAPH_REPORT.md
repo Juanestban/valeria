@@ -1,7 +1,7 @@
 # Graph Report - valeria  (2026-11-26)
 
 ## Corpus Check
-- 94 files · ~27,416 words
+- 94 files · ~27,447 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .ico 1, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `57ae9ee9`
+- Built from commit: `697dddf3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
