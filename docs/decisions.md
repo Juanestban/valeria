@@ -78,7 +78,7 @@ Registro de las sesiones de diseño para retomar el contexto. Lo más reciente v
   - (b) usar `claude-opus-5-5` como editora (Ajustes → Editora creativa).
 
   El valor por defecto sigue siendo Fable 5.2 hasta que el usuario decida.
-- Pendiente de verificar en un navegador real: el Editor, Nuevo y Ajustes (el headless de esta Mac no revela los límites de Suspense con componentes cliente).
+- Editor, Nuevo y Ajustes verificados con capturas de Chrome `--headless=new` (ADR 0013). Se ven como en el diseño aprobado.
 
 - Fase 2 empezada:
   - Transiciones como efectos de entrada (ADR 0014). Verificado de punta a punta: pedido por chat → propuesta → aplicar → render con flash en el corte.

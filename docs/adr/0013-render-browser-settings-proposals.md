@@ -26,5 +26,5 @@ Al cerrar la fase 1 aparecieron tres decisiones que no cubrían los ADR anterior
 
 ## Consecuencias
 - La primera vez se descarga Chrome for Testing (~150 MB) dentro de `node_modules/.remotion`.
-- Las capturas automáticas con Chrome headless de esta Mac no revelan los límites de Suspense con componentes cliente. Por eso el Editor, Nuevo y Ajustes se verifican en un navegador real; el HTML del servidor sí trae el contenido.
+- Capturas automáticas: el headless shell viejo no hidrata los componentes cliente (es el mismo problema de rAF). Con el Chrome del sistema en `--headless=new`, un perfil temporal (`--user-data-dir`) y `--virtual-time-budget=8000` sí se ven el Editor, Nuevo y Ajustes (verificado 2026-11-26). El video del Player no alcanza a decodificarse en ese tiempo virtual.
 - Si el usuario no decide, la propuesta queda aplicada. El siguiente pedido por chat crea un nuevo respaldo.
