@@ -172,3 +172,18 @@ export function recordUsage(u: UsageInput) {
     VALUES (?,?,?,?,?,?,?,?,?,?)`)
     .run(u.projectId, u.stage, u.model, u.inputTokens, u.outputTokens, u.cacheReadTokens, u.cacheWriteTokens, u.costUsd, u.durationMs, Date.now());
 }
+
+export interface UsageTotals { calls: number; input: number; output: number; cacheRead: number; cacheWrite: number; cost: number; ms: number }
+const SUMS = `COUNT(*) calls, COALESCE(SUM(input_tokens),0) input, COALESCE(SUM(output_tokens),0) output,
+  COALESCE(SUM(cache_read_tokens),0) cacheRead, COALESCE(SUM(cache_write_tokens),0) cacheWrite, COALESCE(SUM(cost_usd),0) cost, COALESCE(SUM(duration_ms),0) ms`;
+
+/** Totales de uso desde `since` (ms epoch), agrupados opcionalmente. */
+export function usageTotals(since = 0, projectId?: string) {
+  const where = projectId ? 'WHERE created_at >= ? AND project_id = ?' : 'WHERE created_at >= ?';
+  return getDb().prepare(`SELECT ${SUMS} FROM usage ${where}`).get(...(projectId ? [since, projectId] : [since])) as unknown as UsageTotals;
+}
+export function usageBy(group: 'day' | 'stage' | 'model' | 'project', since = 0, projectId?: string) {
+  const key = { day: "date(created_at/1000,'unixepoch','localtime')", stage: 'stage', model: 'model', project: 'project_id' }[group];
+  const where = projectId ? 'WHERE created_at >= ? AND project_id = ?' : 'WHERE created_at >= ?';
+  return getDb().prepare(`SELECT ${key} key, ${SUMS} FROM usage ${where} GROUP BY key ORDER BY key`).all(...(projectId ? [since, projectId] : [since])) as unknown as (UsageTotals & { key: string })[];
+}

@@ -69,6 +69,8 @@ export async function runEditor(projectId: string, userMessage?: string) {
   const before = await ensureBaseEdl(projectId);
   const edlFile = path.join(dir, 'edl.json');
   const backup = JSON.stringify(before, null, 2);
+  // Revisión por chat = propuesta: la web puede descartarla restaurando edl.prev.json.
+  if (userMessage) await writeFile(path.join(dir, 'edl.prev.json'), backup);
 
   setStage(projectId, 'plan', 'running', `${EDITOR_MODEL} · ${userMessage ? 'aplicando tu cambio' : 'escribiendo el EDL'}`);
   const history = getMessages(projectId).slice(-10).map((m) => `${m.role === 'user' ? 'Usuario' : 'Valeria'}: ${m.content}`).join('\n');

@@ -1,0 +1,267 @@
+{
+  "app": {
+    "name": "Valeria",
+    "tagline": "editor · Fable 5.2",
+    "title": "Valeria · vertical video editor"
+  },
+  "nav": {
+    "projects": "Projects",
+    "new": "New video",
+    "metrics": "Metrics",
+    "settings": "Settings",
+    "main": "Main"
+  },
+  "usage": {
+    "today": "Usage today",
+    "tokens": "tokens",
+    "cached": "{pct} % from cache"
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "dark": "Dark",
+    "light": "Light",
+    "system": "System"
+  },
+  "lang": {
+    "label": "Language: English",
+    "es": "Español",
+    "en": "English"
+  },
+  "platform": {
+    "shorts": "YouTube Shorts",
+    "reels": "Instagram Reels",
+    "tiktok": "TikTok",
+    "shortsShort": "Shorts",
+    "reelsShort": "Reels",
+    "tiktokShort": "TikTok",
+    "upTo": "hasta {max}"
+  },
+  "stage": {
+    "upload": "Subida",
+    "transcribe": "Transcripción",
+    "context": "Contexto",
+    "plan": "Plan de edición",
+    "preview": "Preview",
+    "render": "Render final",
+    "status": {
+      "pending": "En cola",
+      "running": "En curso",
+      "done": "Listo",
+      "error": "Error"
+    },
+    "tool": {
+      "upload": "archivo local",
+      "transcribe": "whisper.cpp · una sola vez",
+      "context": "ffmpeg silencedetect · context.md",
+      "plan": "Fable 5.2 · edl.json",
+      "preview": "Remotion Player",
+      "render": "Remotion · H.264"
+    }
+  },
+  "projects": {
+    "title": "Proyectos",
+    "count": "{count, plural, =0 {Sin videos todavía} one {# video} other {# videos}}",
+    "running": "{count} en proceso",
+    "search": "Buscar proyectos",
+    "searchPh": "Buscar por título",
+    "empty": "Sube tu primer video y yo me encargo del resto.",
+    "filter": "Filtrar por estado",
+    "all": "Todos",
+    "editing": "En edición",
+    "rendering": "Renderizando",
+    "ready": "Listos",
+    "failed": "Con error",
+    "latest": "Lo último: {title} quedó en {dur}.",
+    "seeResult": "Ver resultado"
+  },
+  "new": {
+    "title": "Nuevo video",
+    "sub": "Súbelo, dime cómo lo quieres y yo me encargo del resto.",
+    "video": "1 · Video",
+    "drop": "Arrastra el video aquí o elige un archivo",
+    "dropHint": "MP4, MOV o WebM · horizontal o vertical",
+    "change": "Cambiar archivo",
+    "prompt": "2 · ¿Cómo lo quieres?",
+    "promptPh": "Hazlo dinámico para Shorts. Corta silencios y muletillas, captions grandes palabra por palabra y un zoom suave cuando nombro los ingredientes.",
+    "videoTitle": "Título",
+    "videoTitlePh": "Pasta en 60 segundos",
+    "platform": "3 · Plataforma",
+    "emotion": "4 · Emoción · opcional",
+    "palette": "5 · Paleta · opcional",
+    "captions": "6 · Estilo de captions",
+    "cleanup": "7 · Limpieza",
+    "emotions": {
+      "energetic": "Energético",
+      "calm": "Calmado",
+      "dramatic": "Dramático",
+      "fun": "Divertido",
+      "inspiring": "Inspirador",
+      "intimate": "Íntimo"
+    },
+    "palettes": {
+      "warm": "Cálida",
+      "cold": "Fría",
+      "neon": "Neón",
+      "neutral": "Neutra",
+      "auto": "Que decida Valeria"
+    },
+    "cut": {
+      "silences": "Cortar silencios",
+      "silencesD": "umbral −35 dB · mínimo 400 ms",
+      "fillers": "Quitar muletillas",
+      "fillersD": "“eh”, “este”, “o sea”, repeticiones"
+    },
+    "safe": "Zona segura · {platform}",
+    "safeHint": "En rojo, lo que tapa la interfaz de {platform}. Los captions y los textos nunca caen ahí.",
+    "plan": "Lo que voy a hacer",
+    "steps": {
+      "1": "Transcribo una vez",
+      "1d": "whisper.cpp local, palabra por palabra",
+      "2": "Escribo el contexto",
+      "2d": "context.md con tiempos y silencios",
+      "3": "Edito con Fable 5.2",
+      "3d": "cortes, captions, zooms y color",
+      "4": "Te muestro el preview",
+      "4d": "ajustamos por chat antes de renderizar"
+    },
+    "start": "Empezar edición",
+    "uploading": "Subiendo {pct} %",
+    "needVideo": "Elige un video primero",
+    "error": "No pude subir el video: {msg}"
+  },
+  "captions": {
+    "pop": "Pop resaltado",
+    "frase": "Frase corta",
+    "clasico": "Clásico",
+    "karaoke": "Karaoke"
+  },
+  "progress": {
+    "crumb": "Proyectos",
+    "working": "Estoy trabajando en tu video",
+    "done": "Tu preview está listo",
+    "failed": "Algo falló",
+    "openEditor": "Abrir editor",
+    "log": "Registro en vivo",
+    "live": "SSE conectado",
+    "offline": "Reconectando…",
+    "run": "Esta ejecución",
+    "local": "local · sin tokens",
+    "once": "1 vez",
+    "cached": "{n} en caché",
+    "elapsed": "Tiempo total",
+    "sinceUpload": "desde la subida",
+    "allMetrics": "Ver todas las métricas",
+    "retry": "Reintentar"
+  },
+  "editor": {
+    "stages": "Etapas",
+    "render": "Render final",
+    "rendering": "Renderizando {pct} %",
+    "showSafe": "Mostrar zona segura",
+    "context": "Fable 5.2 · contexto en caché",
+    "msgLabel": "Mensaje para Valeria",
+    "msgPh": "Pídeme un cambio…",
+    "send": "Enviar",
+    "thinking": "Valeria está editando…",
+    "apply": "Aplicar",
+    "discard": "Descartar",
+    "applied": "Aplicado.",
+    "discarded": "Descartado: volví a la versión anterior.",
+    "suggest": {
+      "pace": "Más ritmo",
+      "intro": "Quita la intro",
+      "color": "Otro color de captions",
+      "bigger": "Captions más grandes"
+    },
+    "tabs": {
+      "transcript": "Transcripción",
+      "context": "context.md",
+      "edl": "EDL"
+    },
+    "timeline": "Línea de tiempo",
+    "kept": "Conservado",
+    "cutOut": "Cortado",
+    "noPreview": "El preview aparece cuando termine el plan de edición."
+  },
+  "export": {
+    "title": "Listo para publicar",
+    "edit": "Volver a editar",
+    "download": "Descargar MP4",
+    "copy": "Copiar texto para la descripción",
+    "copied": "Copiado",
+    "what": "Qué hice",
+    "duration": "duración",
+    "cuts": "cortes",
+    "words": "palabras en captions",
+    "notReady": "Todavía no hay render. Vuelve al editor y pulsa Render final."
+  },
+  "metrics": {
+    "title": "Métricas de Claude",
+    "sub": "Cada llamada queda registrada en SQLite: modelo, etapa, tokens y tiempo.",
+    "range": {
+      "7": "7 días",
+      "30": "30 días",
+      "all": "Todo"
+    },
+    "kpi": {
+      "tokens": "Tokens totales",
+      "cache": "Desde caché",
+      "calls": "Llamadas",
+      "api": "Equivalente API"
+    },
+    "perDay": "Tokens por día",
+    "fresh": "Entrada y salida",
+    "fromCache": "Desde caché",
+    "byStage": "Por etapa",
+    "byProject": "Por proyecto",
+    "cols": {
+      "project": "Proyecto",
+      "calls": "Llamadas",
+      "tokens": "Tokens",
+      "cache": "Caché",
+      "api": "Equiv. API",
+      "time": "Tiempo"
+    },
+    "empty": "Aún no hay llamadas registradas.",
+    "note": "Con tu suscripción no pagas por token: el equivalente en API es solo una referencia. Los límites del plan (ventana de 5 h y semanal) no se pueden leer desde el SDK, así que aquí ves lo que Valeria consumió, no lo que te queda."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "sub": "Todo corre en esta Mac. Nada sale de aquí salvo las llamadas a Claude.",
+    "models": "Modelos",
+    "conn": "Conexión",
+    "connD": "Claude Agent SDK con tu sesión de Claude Code",
+    "connOk": "Conectado a tu suscripción",
+    "editor": "Editora creativa",
+    "editorD": "Plan de edición, código de Remotion y HyperFrames",
+    "simple": "Tareas simples",
+    "simpleD": "Resúmenes de segmentos y traducción de captions",
+    "transcription": "Transcripción",
+    "whisper": "Modelo de Whisper",
+    "whisperD": "whisper.cpp en tools/whisper · se transcribe una sola vez por video",
+    "defaults": "Edición por defecto",
+    "platformD": "Se puede cambiar en cada video",
+    "captionsD": "Estilo inicial antes de que Valeria lo ajuste a la emoción",
+    "appearance": "Apariencia",
+    "theme": "Tema",
+    "themeD": "El cambio se anima con un revelado circular",
+    "language": "Idioma",
+    "languageD": "Interfaz con i18n: español e inglés",
+    "storage": "Almacenamiento",
+    "folder": "Carpeta de proyectos",
+    "generative": "Generativo local",
+    "phase3": "Fase 3",
+    "notInstalled": "Sin instalar",
+    "scenes": "Escenarios y objetos",
+    "scenesD": "mflux · Flux Schnell y Kontext en MLX",
+    "cutouts": "Recortes y upscale",
+    "cutoutsD": "rembg / BiRefNet · Upscayl / Real-ESRGAN",
+    "soon": "Estos ajustes se guardarán en una próxima iteración."
+  },
+  "common": {
+    "back": "Volver",
+    "minutesAgo": "hace {n} min",
+    "loading": "Cargando…"
+  }
+}

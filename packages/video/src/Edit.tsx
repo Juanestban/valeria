@@ -65,7 +65,7 @@ function Captions({ edl, words }: { edl: Edl; words: Word[] }) {
   const upper = c.preset === 'pop' || c.preset === 'karaoke';
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: safe.bottom * height + 140, paddingRight: safe.right * 1080 * 0.5 }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 0.28em', maxWidth: 860, fontFamily: 'Geist, Inter, system-ui, sans-serif', fontWeight: c.preset === 'clasico' ? 600 : 800, fontSize: c.size, lineHeight: 1.1, textTransform: upper ? 'uppercase' : 'none', textAlign: 'center' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 0.34em', maxWidth: 860, fontFamily: 'Geist, Inter, system-ui, sans-serif', fontWeight: c.preset === 'clasico' ? 600 : 800, fontSize: c.size, lineHeight: 1.1, textTransform: upper ? 'uppercase' : 'none', textAlign: 'center' }}>
         {page.map((w, i) => {
           const active = nowMs >= w.startMs && nowMs < w.endMs + 80;
           const pop = c.preset === 'pop' ? spring({ frame: frame - msToFrames(w.startMs, fps), fps, config: { damping: 12, stiffness: 220 }, durationInFrames: 8 }) : 0;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { claimJob, createProject, enqueue, finishJob, getDb, getStages, requeueStale, resetStages, setStage } from './db.ts';
+import { claimJob, createProject, enqueue, finishJob, getDb, getStages, recordUsage, requeueStale, resetStages, setStage, usageBy, usageTotals } from './db.ts';
 
 getDb(':memory:');
 
@@ -27,4 +27,13 @@ test('cola: claim atómico, finish y reencolado', () => {
   finishJob(a!.id);
   requeueStale();
   assert.equal(claimJob()?.kind, 'plan');
+});
+
+test('usageTotals y usageBy agregan las llamadas', () => {
+  getDb(':memory:');
+  recordUsage({ projectId: null, stage: 'plan', model: 'claude-fable-5-2', inputTokens: 10, outputTokens: 5, cacheReadTokens: 100, cacheWriteTokens: 0, costUsd: 0.1, durationMs: 1000 });
+  recordUsage({ projectId: null, stage: 'revise', model: 'claude-fable-5-2', inputTokens: 4, outputTokens: 1, cacheReadTokens: 50, cacheWriteTokens: 0, costUsd: 0.05, durationMs: 500 });
+  const t = usageTotals();
+  assert.equal(t.calls, 2); assert.equal(t.cacheRead, 150);
+  assert.deepEqual(usageBy('stage').map((r) => r.key), ['plan', 'revise']);
 });

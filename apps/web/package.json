@@ -17,7 +17,8 @@
     "next-intl": "4.16.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "remotion": "4.0.547"
+    "remotion": "4.0.547",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "^20",

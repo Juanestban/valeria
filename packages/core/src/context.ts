@@ -1,7 +1,7 @@
 // context.md: el archivo que Valeria (Claude) lee una y otra vez en lugar de re-transcribir (ADR 0003).
 import type { Range, Word } from './edl.ts';
 
-export const FILLERS = ['eh', 'em', 'mm', 'mmm', 'este', 'osea', 'o sea', 'bueno', 'pues', 'ehm', 'uh', 'um', 'like'];
+export const FILLERS = ['e', 'eh', 'em', 'mm', 'mmm', 'este', 'osea', 'o sea', 'bueno', 'pues', 'ehm', 'uh', 'um', 'like'];
 
 export const fmt = (ms: number) => {
   const t = Math.max(0, Math.round(ms));
