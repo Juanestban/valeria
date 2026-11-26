@@ -194,6 +194,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@remotion/media':
+        specifier: 4.0.547
+        version: 4.0.547(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@remotion/player':
         specifier: 4.0.547
         version: 4.0.547(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -243,9 +246,15 @@ importers:
       '@anthropic-ai/claude-agent-sdk':
         specifier: 0.3.332
         version: 0.3.332(@anthropic-ai/sdk@1.14.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(supports-color@8.1.1)(zod@4.6.7))(zod@4.6.7)
+      '@remotion/bundler':
+        specifier: 4.0.547
+        version: 4.0.547(@swc/core@1.16.22(@swc/helpers@0.5.23))(@swc/helpers@0.5.23)(postcss@8.5.23)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@remotion/install-whisper-cpp':
         specifier: 4.0.547
         version: 4.0.547
+      '@remotion/renderer':
+        specifier: 4.0.547
+        version: 4.0.547(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@valeria/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -267,12 +276,18 @@ importers:
       '@remotion/cli':
         specifier: 4.0.547
         version: 4.0.547(@swc/core@1.16.22(@swc/helpers@0.5.23))(@swc/helpers@0.5.23)(postcss@8.5.23)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@8.1.1)(typescript@5.9.3)
+      '@remotion/media':
+        specifier: 4.0.547
+        version: 4.0.547(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@remotion/player':
         specifier: 4.0.547
         version: 4.0.547(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@remotion/renderer':
         specifier: 4.0.547
         version: 4.0.547(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@valeria/core':
+        specifier: workspace:*
+        version: link:../core
       hyperframes:
         specifier: 0.9.100
         version: 0.9.100(@types/node@24.19.4)(supports-color@8.1.1)
@@ -4662,7 +4677,7 @@ snapshots:
     dependencies:
       '@hono/node-server': 2.1.11(hono@4.13.22)
       ajv: 8.20.0
-      ajv-formats: 3.0.1
+      ajv-formats: 3.0.1(ajv@8.20.0)
       content-type: 1.0.5
       cors: 2.8.6
       cross-spawn: 7.0.6
@@ -5630,8 +5645,8 @@ snapshots:
 
   adm-zip@0.6.1: {}
 
-  ajv-formats@3.0.1:
-    dependencies:
+  ajv-formats@3.0.1(ajv@8.20.0):
+    optionalDependencies:
       ajv: 8.20.0
 
   ajv-keywords@5.1.0(ajv@8.20.0):
@@ -7453,7 +7468,7 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
-      ajv-formats: 3.0.1
+      ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
       webpack: 5.105.0(@swc/core@1.16.22(@swc/helpers@0.5.23))(esbuild@0.28.1)(postcss@8.5.23)

@@ -1,1 +1,34 @@
-console.log('Valeria worker: pendiente (siguiente tarea de la fase 1)');
+import { claimJob, finishJob, getDb, log, requeueStale, setStage, type StageName } from '@valeria/core';
+import { runEditor } from './agent.ts';
+import { prepare } from './prepare.ts';
+import { render } from './render.ts';
+
+const STAGE_OF = { prepare: 'transcribe', plan: 'plan', revise: 'plan', render: 'render' } as const satisfies Record<string, StageName>;
+
+getDb();
+requeueStale(); // jobs que quedaron a medias si el worker murió
+console.log('Valeria worker escuchando la cola…');
+
+let busy = false;
+setInterval(async () => {
+  if (busy) return;
+  const job = claimJob();
+  if (!job) return;
+  busy = true;
+  const payload = JSON.parse(job.payload) as { message?: string };
+  try {
+    if (job.kind === 'prepare') await prepare(job.project_id);
+    else if (job.kind === 'plan') await runEditor(job.project_id);
+    else if (job.kind === 'revise') await runEditor(job.project_id, payload.message);
+    else if (job.kind === 'render') await render(job.project_id);
+    finishJob(job.id);
+  } catch (e) {
+    const msg = (e as Error).message;
+    console.error(`[${job.kind}] ${job.project_id}:`, e);
+    setStage(job.project_id, STAGE_OF[job.kind], 'error', msg);
+    log(job.project_id, msg, 'error');
+    finishJob(job.id, msg);
+  } finally {
+    busy = false;
+  }
+}, 700);

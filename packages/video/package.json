@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./remotion-entry": "./src/remotion-entry.ts"
   },
   "scripts": {
     "studio": "remotion studio src/remotion-entry.ts",
@@ -13,8 +14,10 @@
   "dependencies": {
     "@remotion/captions": "4.0.547",
     "@remotion/cli": "4.0.547",
+    "@remotion/media": "4.0.547",
     "@remotion/player": "4.0.547",
     "@remotion/renderer": "4.0.547",
+    "@valeria/core": "workspace:*",
     "hyperframes": "0.9.100",
     "react": "19.3.0",
     "react-dom": "19.3.0",

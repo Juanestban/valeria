@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@remotion/media": "4.0.547",
     "@remotion/player": "4.0.547",
     "@valeria/core": "workspace:*",
     "@valeria/video": "workspace:*",

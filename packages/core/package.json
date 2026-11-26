@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
+  "exports": {
+    ".": "./src/index.ts",
+    "./edl": "./src/edl.ts"
+  },
   "scripts": {
     "test": "node --test --experimental-strip-types src/*.test.ts",
     "typecheck": "tsc --noEmit"

@@ -1,0 +1,135 @@
+import { Video } from '@remotion/media';
+import { remapWords, toOutputMs, PLATFORMS, type Edl, type Word } from '@valeria/core/edl';
+import { AbsoluteFill, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+
+export interface EditProps extends Record<string, unknown> {
+  edl: Edl;
+  words: Word[]; // tiempos del video original
+  src: string; // URL (http o /api/...) o nombre de archivo dentro de publicDir al renderizar
+}
+
+const msToFrames = (ms: number, fps: number) => Math.round((ms / 1000) * fps);
+
+export const durationInFrames = (edl: Edl, fps: number) =>
+  Math.max(1, edl.keep.reduce((t, r) => t + msToFrames(r.endMs, fps) - msToFrames(r.startMs, fps), 0));
+
+/** Un clip por tramo conservado; se encadenan sin huecos. */
+function Clips({ edl, src: raw }: { edl: Edl; src: string }) {
+  const { fps } = useVideoConfig();
+  const src = /^(https?:|\/)/.test(raw) ? raw : staticFile(raw);
+  let from = 0;
+  return (
+    <>
+      {edl.keep.map((r, i) => {
+        const start = msToFrames(r.startMs, fps);
+        const len = msToFrames(r.endMs, fps) - start;
+        const node = (
+          <Sequence key={i} name={`Tramo ${i + 1}`} from={from} durationInFrames={len} premountFor={fps}>
+            <Video src={src} trimBefore={start} objectFit="cover" style={{ width: '100%', height: '100%' }} />
+          </Sequence>
+        );
+        from += len;
+        return node;
+      })}
+    </>
+  );
+}
+
+function Zoomed({ edl, children }: { edl: Edl; children: React.ReactNode }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  let scale = 1;
+  for (const z of edl.zooms) {
+    const at = toOutputMs(edl.keep, z.atMs);
+    if (at === null) continue;
+    const s = msToFrames(at, fps), e = s + msToFrames(z.durationMs, fps);
+    const ramp = Math.min(8, Math.floor((e - s) / 3));
+    scale = Math.max(scale, interpolate(frame, [s, s + ramp, e - ramp, e], [1, z.scale, z.scale, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
+  }
+  return <AbsoluteFill style={{ transform: `scale(${scale})` }}>{children}</AbsoluteFill>;
+}
+
+function Captions({ edl, words }: { edl: Edl; words: Word[] }) {
+  const frame = useCurrentFrame();
+  const { fps, height } = useVideoConfig();
+  const nowMs = (frame / fps) * 1000;
+  const c = edl.captions;
+  const out = remapWords(edl.keep, words);
+  const per = Math.max(1, c.wordsPerPage);
+  const pages: Word[][] = [];
+  for (let i = 0; i < out.length; i += per) pages.push(out.slice(i, i + per));
+  const idx = pages.findIndex((p, i) => nowMs >= p[0].startMs && nowMs < (pages[i + 1]?.[0].startMs ?? p[p.length - 1].endMs + 600));
+  if (idx < 0) return null;
+  const page = pages[idx];
+  const safe = PLATFORMS[edl.platform].safe;
+  const upper = c.preset === 'pop' || c.preset === 'karaoke';
+  return (
+    <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: safe.bottom * height + 140, paddingRight: safe.right * 1080 * 0.5 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 0.28em', maxWidth: 860, fontFamily: 'Geist, Inter, system-ui, sans-serif', fontWeight: c.preset === 'clasico' ? 600 : 800, fontSize: c.size, lineHeight: 1.1, textTransform: upper ? 'uppercase' : 'none', textAlign: 'center' }}>
+        {page.map((w, i) => {
+          const active = nowMs >= w.startMs && nowMs < w.endMs + 80;
+          const pop = c.preset === 'pop' ? spring({ frame: frame - msToFrames(w.startMs, fps), fps, config: { damping: 12, stiffness: 220 }, durationInFrames: 8 }) : 0;
+          const karaoke = c.preset === 'karaoke' && active;
+          return (
+            <span key={i} style={{
+              color: karaoke ? '#0D0E10' : active && c.preset !== 'clasico' ? c.highlight : c.color,
+              background: karaoke ? c.highlight : 'transparent',
+              borderRadius: 12, padding: karaoke ? '0 0.12em' : 0,
+              transform: `scale(${active ? 1 + 0.12 * pop : 1})`,
+              textShadow: karaoke ? 'none' : '0 4px 18px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9)',
+              display: 'inline-block',
+            }}>{w.text.trim()}</span>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+}
+
+function Titles({ edl }: { edl: Edl }) {
+  const { fps, height } = useVideoConfig();
+  const top = PLATFORMS[edl.platform].safe.top * height + 80;
+  return (
+    <>
+      {edl.titles.map((t, i) => {
+        const at = toOutputMs(edl.keep, t.atMs);
+        if (at === null) return null;
+        return (
+          <Sequence key={i} name={`Título ${i + 1}`} from={msToFrames(at, fps)} durationInFrames={Math.max(1, msToFrames(t.durationMs, fps))}>
+            <Title text={t.text} top={top} color={edl.captions.highlight} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+}
+
+function Title({ text, top, color }: { text: string; top: number; color: string }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame, fps, config: { damping: 14 } });
+  return (
+    <AbsoluteFill style={{ alignItems: 'center', paddingTop: top }}>
+      <div style={{ transform: `translateY(${(1 - s) * -40}px) scale(${0.9 + 0.1 * s})`, opacity: s, background: '#0D0E10', color, fontFamily: 'Geist, Inter, system-ui, sans-serif', fontWeight: 700, fontSize: 52, padding: '14px 28px', borderRadius: 18 }}>
+        {text}
+      </div>
+    </AbsoluteFill>
+  );
+}
+
+export const Edit: React.FC<EditProps> = ({ edl, words, src }) => {
+  const g = edl.grade;
+  const filter = `brightness(${g.brightness}) contrast(${g.contrast}) saturate(${g.saturate})`;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <AbsoluteFill style={{ filter }}>
+        <Zoomed edl={edl}><Clips edl={edl} src={src} /></Zoomed>
+        {g.warmth !== 0 && (
+          <AbsoluteFill style={{ background: g.warmth > 0 ? '#FF9A3C' : '#3C8CFF', mixBlendMode: 'soft-light', opacity: Math.min(1, Math.abs(g.warmth)) * 0.35 }} />
+        )}
+      </AbsoluteFill>
+      <Titles edl={edl} />
+      <Captions edl={edl} words={words} />
+    </AbsoluteFill>
+  );
+};
