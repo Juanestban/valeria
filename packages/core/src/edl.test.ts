@@ -61,3 +61,11 @@ test('parseEdl valida nombres de graphics (se usan como ruta de archivo)', () =>
   assert.equal(parseEdl({ ...e, graphics: [{ atMs: 100, name: 'harina-card' }] }).graphics?.length, 1);
   assert.throws(() => parseEdl({ ...e, graphics: [{ atMs: 100, name: '../x' }] }));
 });
+
+test('diffEdl muestra graphics y reframe', () => {
+  const a = defaultEdl({ file: 'a.mp4', durationMs: 5000, width: 1920, height: 1080, fps: 30 }, 'shorts', [{ startMs: 0, endMs: 5000 }]);
+  const b = { ...a, graphics: [{ atMs: 100, name: 'card' }], reframe: { x: 0.2 } };
+  const d = diffEdl(a, b).map((x) => x.sign + x.text);
+  assert.ok(d.includes('+graphics: {"atMs":100,"name":"card"}'));
+  assert.ok(d.includes('+reframe.x: 0.2'));
+});

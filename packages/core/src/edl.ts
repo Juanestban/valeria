@@ -129,10 +129,14 @@ export function diffEdl(a: Edl, b: Edl): { sign: '+' | '-'; text: string }[] {
     }
   }
   const key = (r: object) => JSON.stringify(r);
-  for (const list of ['keep', 'zooms', 'titles', 'transitions'] as const) {
-    const before = new Set((a[list] as object[]).map(key)), after = new Set((b[list] as object[]).map(key));
-    for (const r of a[list] as object[]) if (!after.has(key(r))) out.push({ sign: '-', text: `${list}: ${key(r)}` });
-    for (const r of b[list] as object[]) if (!before.has(key(r))) out.push({ sign: '+', text: `${list}: ${key(r)}` });
+  for (const list of ['keep', 'zooms', 'titles', 'transitions', 'graphics'] as const) {
+    const la = (a[list] ?? []) as object[], lb = (b[list] ?? []) as object[];
+    const before = new Set(la.map(key)), after = new Set(lb.map(key));
+    for (const r of la) if (!after.has(key(r))) out.push({ sign: '-', text: `${list}: ${key(r)}` });
+    for (const r of lb) if (!before.has(key(r))) out.push({ sign: '+', text: `${list}: ${key(r)}` });
+  }
+  if ((a.reframe?.x ?? 0.5) !== (b.reframe?.x ?? 0.5)) {
+    out.push({ sign: '-', text: `reframe.x: ${a.reframe?.x ?? 0.5}` }, { sign: '+', text: `reframe.x: ${b.reframe?.x ?? 0.5}` });
   }
   const da = outputDurationMs(a.keep), db = outputDurationMs(b.keep);
   if (da !== db) out.push({ sign: '-', text: `duración: ${(da / 1000).toFixed(1)} s` }, { sign: '+', text: `duración: ${(db / 1000).toFixed(1)} s` });

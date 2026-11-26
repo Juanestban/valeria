@@ -191,6 +191,8 @@ function Timeline({ edl, outMs }: { edl: Edl; outMs: number }) {
     { name: t('kept'), items: edl.keep.map((r) => ({ s: r.startMs, e: r.endMs, c: 'var(--accent)' })) },
     { name: t('zooms'), items: edl.zooms.map((z) => ({ s: z.atMs, e: z.atMs + z.durationMs, c: 'var(--info)' })) },
     { name: t('titles'), items: edl.titles.map((x) => ({ s: x.atMs, e: x.atMs + x.durationMs, c: 'var(--warn)', label: x.text })) },
+    // shortcut: el largo real de cada capa vive en su HTML; se dibuja 1.5 s fijo hasta guardarlo en el EDL.
+    { name: 'HyperFrames', items: (edl.graphics ?? []).map((g) => ({ s: g.atMs, e: g.atMs + 1500, c: 'var(--accent)', label: g.name })) },
     { name: t('transitions'), items: (edl.transitions ?? []).filter((x) => edl.keep[x.index]).map((x) => ({ s: edl.keep[x.index].startMs, e: edl.keep[x.index].startMs + x.durationMs, c: 'var(--text-2)', label: x.kind })) },
   ];
   return (

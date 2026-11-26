@@ -1,24 +1,24 @@
 # Graph Report - valeria  (2026-11-26)
 
 ## Corpus Check
-- 86 files · ~24,640 words
+- 86 files · ~24,761 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .ico 1, .css 1)
 
 ## Summary
-- 558 nodes · 1151 edges · 20 communities (19 shown, 1 thin omitted)
+- 559 nodes · 1158 edges · 23 communities (22 shown, 1 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f5c9b033`
+- Built from commit: `de7dc678`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - db.ts
 - ref_react
-- video/package.json
+- core/src/index.ts
 - db.ts
 - metrics/page.tsx
 - worker/package.json
@@ -35,27 +35,30 @@
 - video/tsconfig.json
 - ADR 0007 vertical platform presets
 - 0012 — SQLite nativo de Node y toolchain fijada
+- context.ts
 - app/page.tsx
+- 0014 — Transiciones como efectos de entrada, sin solapar tramos
+- Valeria
 
 ## God Nodes (most connected - your core abstractions)
-1. `getDb()` - 24 edges
+1. `getDb()` - 25 edges
 2. `requireProject()` - 22 edges
-3. `projectDir()` - 19 edges
+3. `projectDir()` - 21 edges
 4. `next-intl` - 17 edges
 5. `compilerOptions` - 17 edges
 6. `next` - 16 edges
 7. `runEditor()` - 16 edges
-8. `prepare()` - 15 edges
-9. `getProject()` - 15 edges
+8. `getProject()` - 16 edges
+9. `prepare()` - 15 edges
 10. `Editor()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Consecuencias` --references--> `toOutputMs()`  [INFERRED]
+  docs/adr/0014-transitions-as-entry-effects.md → packages/core/src/edl.ts
 - `Decisión` --references--> `parseEdl()`  [INFERRED]
   docs/adr/0014-transitions-as-entry-effects.md → packages/core/src/edl.ts
 - `Decisión` --references--> `parseEdl()`  [INFERRED]
   docs/adr/0015-hyperframes-overlays.md → packages/core/src/edl.ts
-- `Consecuencias` --references--> `toOutputMs()`  [INFERRED]
-  docs/adr/0014-transitions-as-entry-effects.md → packages/core/src/edl.ts
 - `Estructura` --references--> `Edit()`  [INFERRED]
   README.md → packages/video/src/Edit.tsx
 - `Estructura` --references--> `prepare()`  [INFERRED]
@@ -71,19 +74,19 @@
 - **Editor model selection (Fable credits, settings, env override)** — docs_decisions_fable_usage_credits_finding, docs_adr_0013_render_browser_settings_proposals_settings_table, docs_adr_0013_render_browser_settings_proposals_valeria_editor_model_env, docs_roadmap_agente_valeria_edl [INFERRED 0.85]
 - **Chat revision proposal flow (revise → edl.prev.json → diffEdl → Aplicar/Descartar)** — docs_decisions_worker_pipeline, docs_adr_0013_render_browser_settings_proposals_proposal_edl_prev, docs_adr_0013_render_browser_settings_proposals_diffedl, docs_decisions_editor_agent_cantusetool [INFERRED 0.85]
 
-## Communities (20 total, 1 thin omitted)
+## Communities (23 total, 1 thin omitted)
 
 ### Community 0 - "db.ts"
-Cohesion: 0.07
-Nodes (54): POST(), POST(), ensureBaseEdl(), guardPaths(), runEditor(), ADR-0002, STAGE_OF, BIG (+46 more)
+Cohesion: 0.09
+Nodes (46): EXT, POST(), POST(), ensureBaseEdl(), guardPaths(), runEditor(), ADR-0002, STAGE_OF (+38 more)
 
 ### Community 1 - "ref_react"
-Cohesion: 0.09
-Nodes (37): GET(), Metrics(), Page(), Range, RANGES, secs(), total(), usd() (+29 more)
+Cohesion: 0.10
+Nodes (29): nextConfig, mono, RootLayout(), sans, Metrics(), Page(), Range, RANGES (+21 more)
 
-### Community 2 - "video/package.json"
-Cohesion: 0.11
-Nodes (26): POST(), GET(), POST(), GET(), TYPES, POST(), JOB, POST() (+18 more)
+### Community 2 - "core/src/index.ts"
+Cohesion: 0.15
+Nodes (23): POST(), GET(), POST(), GET(), GET(), TYPES, POST(), JOB (+15 more)
 
 ### Community 3 - "db.ts"
 Cohesion: 0.06
@@ -91,7 +94,7 @@ Nodes (39): Valeria (local vertical video editing agent), ADR 0001 local agent s
 
 ### Community 4 - "metrics/page.tsx"
 Cohesion: 0.08
-Nodes (45): Editor(), Files, pct(), SUGGEST, Timeline(), fmtDur(), IconSend(), ADR-0003 (+37 more)
+Nodes (47): CAPTIONS, EMOTIONS, NewForm(), PALETTES, pct(), Form(), Page(), Editor() (+39 more)
 
 ### Community 5 - "worker/package.json"
 Cohesion: 0.05
@@ -145,9 +148,21 @@ Nodes (3): extends, include, ../../tsconfig.base.json
 Cohesion: 1.00
 Nodes (3): ADR 0007 vertical platform presets, Vertical platform presets (Shorts, Reels, TikTok; 1080x1920 30fps), Per-platform safe zone for captions/overlays
 
+### Community 19 - "context.ts"
+Cohesion: 0.11
+Nodes (19): CLI, mtime(), renderGraphics(), run, ADR-0012, BIG, detectSilences(), extractAudio() (+11 more)
+
 ### Community 20 - "app/page.tsx"
-Cohesion: 0.07
-Nodes (42): nextConfig, mono, RootLayout(), sans, Page(), Projects(), Load(), Page() (+34 more)
+Cohesion: 0.09
+Nodes (33): Page(), Projects(), Load(), Page(), Opt, Row(), SettingsForm(), Active() (+25 more)
+
+### Community 21 - "0014 — Transiciones como efectos de entrada, sin solapar tramos"
+Cohesion: 0.33
+Nodes (5): 0014 — Transiciones como efectos de entrada, sin solapar tramos, Anexo — reencuadre manual, Consecuencias, Contexto, Decisión
+
+### Community 22 - "Valeria"
+Cohesion: 0.50
+Nodes (3): Arrancar, Comprobar, Valeria
 
 ## Knowledge Gaps
 - **58 isolated node(s):** `@remotion/media`, `@remotion/player`, `@valeria/core`, `@valeria/video`, `react` (+53 more)
@@ -162,12 +177,12 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `@remotion/media`, `@remotion/player`, `@valeria/core` to the rest of the system?**
   _58 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `db.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.06553128470936691 - nodes in this community are weakly interconnected._
-- **Why does `next-intl` connect `app/page.tsx` to `ref_react`, `video/package.json`, `metrics/page.tsx`, `worker/package.json`?**
+  _Cohesion score 0.09230769230769231 - nodes in this community are weakly interconnected._
+- **Why does `next-intl` connect `ref_react` to `app/page.tsx`, `metrics/page.tsx`, `worker/package.json`?**
   _High betweenness centrality (0.059) - this node is a cross-community bridge._
 - **Should `ref_react` be split into smaller, more focused modules?**
-  _Cohesion score 0.09397163120567376 - nodes in this community are weakly interconnected._
-- **Should `video/package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.10909090909090909 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09986504723346828 - nodes in this community are weakly interconnected._
 - **Should `db.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05612244897959184 - nodes in this community are weakly interconnected._
+- **Should `metrics/page.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.08302485457429931 - nodes in this community are weakly interconnected._
