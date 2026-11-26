@@ -127,8 +127,8 @@ export async function runEditor(projectId: string, userMessage?: string) {
   } catch (e) {
     const m = (e as Error).message;
     // La suscripción puede no incluir el modelo: mensaje claro con la salida (Ajustes → Editora creativa).
-    if (/usage credits|not available|model/i.test(m) && /credit|access|available/i.test(m)) {
-      throw new Error(`${EDITOR_MODEL} no está disponible con tu plan (${m.split('.')[0]}). Cambia la editora en Ajustes o activa créditos de uso en claude.ai/settings/usage.`);
+    if (/usage credits/i.test(m)) {
+      throw new Error(`${EDITOR_MODEL} pide créditos de uso con tu plan. Cambia la editora en Ajustes o activa créditos en claude.ai/settings/usage.`);
     }
     throw e;
   }
