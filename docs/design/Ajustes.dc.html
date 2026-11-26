@@ -32,6 +32,11 @@ a{color:#D4FF3F}a:hover{color:#E6FF8A}
 .k label,.k span.t{font-size:15px;color:#ECEDEF}
 .k small{font-size:13px;color:#8A9099}
 select,.inp{min-height:44px;min-width:220px;padding:0 12px;border-radius:10px;border:1px solid #2A2E35;background:#0D0E10;color:#ECEDEF;font:14px 'Geist',sans-serif}
+select{appearance:none;-webkit-appearance:none;padding:0 42px 0 14px;cursor:pointer;width:100%}
+.sel{position:relative;display:inline-flex;min-width:240px}
+.sel svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:#A0A6AE}
+.sel:hover svg{color:#ECEDEF}
+.inp{padding:0 14px}
 .inp.mono{font-family:'Geist Mono',monospace}
 </style>
 </helmet>
@@ -61,20 +66,20 @@ select,.inp{min-height:44px;min-width:220px;padding:0 12px;border-radius:10px;bo
 <section aria-labelledby="h-models" class="panel" style="padding: 4px 24px">
 <h2 id="h-models" style="margin: 0; padding: 18px 0 4px; font-size: 16px; font-weight: 600">Modelos</h2>
 <div class="row"><div class="k"><span class="t">Conexión</span><small>Claude Agent SDK con tu sesión de Claude Code</small></div><span class="pill" style="background: rgba(94,230,160,.14); color: #5EE6A0"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #5EE6A0"></span>Conectado a tu suscripción</span></div>
-<div class="row"><div class="k"><label for="m1">Editora creativa</label><small>Plan de edición, código de Remotion y HyperFrames</small></div><select id="m1"><option>claude-fable-5-2</option><option>claude-opus-5-5</option><option>claude-sonnet-5-5</option></select></div>
-<div class="row"><div class="k"><label for="m2">Tareas simples</label><small>Resúmenes de segmentos y traducción de captions</small></div><select id="m2"><option>claude-haiku-5-5</option><option>claude-sonnet-5-5</option></select></div>
+<div class="row"><div class="k"><label for="m1">Editora creativa</label><small>Plan de edición, código de Remotion y HyperFrames</small></div><span class="sel"><select id="m1"><option>claude-fable-5-2</option><option>claude-opus-5-5</option><option>claude-sonnet-5-5</option></select><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+<div class="row"><div class="k"><label for="m2">Tareas simples</label><small>Resúmenes de segmentos y traducción de captions</small></div><span class="sel"><select id="m2"><option>claude-haiku-5-5</option><option>claude-sonnet-5-5</option></select><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
 </section>
 
 <section aria-labelledby="h-tr" class="panel" style="padding: 4px 24px">
 <h2 id="h-tr" style="margin: 0; padding: 18px 0 4px; font-size: 16px; font-weight: 600">Transcripción</h2>
-<div class="row"><div class="k"><label for="w1">Modelo de Whisper</label><small>whisper.cpp en tools/whisper · se transcribe una sola vez por video</small></div><select id="w1"><option>large-v3-turbo · 1,6 GB</option><option>medium · 1,5 GB</option><option>small · 466 MB</option></select></div>
-<div class="row"><div class="k"><label for="w2">Idioma del audio</label><small>Detectar solo funciona bien a partir de 10 s de voz</small></div><select id="w2"><option>Detectar automáticamente</option><option>Español</option><option>English</option></select></div>
+<div class="row"><div class="k"><label for="w1">Modelo de Whisper</label><small>whisper.cpp en tools/whisper · se transcribe una sola vez por video</small></div><span class="sel"><select id="w1"><option>large-v3-turbo · 1,6 GB</option><option>medium · 1,5 GB</option><option>small · 466 MB</option></select><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+<div class="row"><div class="k"><label for="w2">Idioma del audio</label><small>Detectar solo funciona bien a partir de 10 s de voz</small></div><span class="sel"><select id="w2"><option>Detectar automáticamente</option><option>Español</option><option>English</option></select><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
 </section>
 
 <section aria-labelledby="h-ed" class="panel" style="padding: 4px 24px">
 <h2 id="h-ed" style="margin: 0; padding: 18px 0 4px; font-size: 16px; font-weight: 600">Edición por defecto</h2>
-<div class="row"><div class="k"><label for="e1">Plataforma</label><small>Se puede cambiar en cada video</small></div><select id="e1"><option>YouTube Shorts</option><option>Instagram Reels</option><option>TikTok</option></select></div>
-<div class="row"><div class="k"><label for="e2">Captions</label><small>Estilo inicial antes de que Valeria lo ajuste a la emoción</small></div><select id="e2"><option>Pop resaltado</option><option>Frase corta</option><option>Clásico</option><option>Karaoke</option></select></div>
+<div class="row"><div class="k"><label for="e1">Plataforma</label><small>Se puede cambiar en cada video</small></div><span class="sel"><select id="e1"><option>YouTube Shorts</option><option>Instagram Reels</option><option>TikTok</option></select><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+<div class="row"><div class="k"><label for="e2">Captions</label><small>Estilo inicial antes de que Valeria lo ajuste a la emoción</small></div><span class="sel"><select id="e2"><option>Pop resaltado</option><option>Frase corta</option><option>Clásico</option><option>Karaoke</option></select><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
 <div class="row"><div class="k"><label for="e3">Umbral de silencio</label><small>Por debajo de este volumen cuenta como silencio</small></div><input id="e3" class="inp mono" value="−35 dB"></div>
 <div class="row"><div class="k"><label for="e4">Silencio mínimo a cortar</label><small>Pausas más cortas se respetan para no sonar robótico</small></div><input id="e4" class="inp mono" value="400 ms"></div>
 </section>

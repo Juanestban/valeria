@@ -6,7 +6,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 - [x] Grilling de diseño y decisiones (`docs/decisions.md`, ADRs 0001–0011)
 - [x] `git init`, `CLAUDE.md`, `docs/`, skills de diseño en el proyecto
 - [x] Primer grafo de graphify
-- [~] Artifact de diseño con las 7 vistas + demo de tema → **esperando aprobación** ([canvas](https://claude.ai/artifact/2QyD16VuThtH1rLSsoFmLT), fuentes en `docs/design/`)
+- [x] Artifact de diseño con las 7 vistas + demo de tema → **aprobado 2026-11-26** ([canvas](https://claude.ai/artifact/2QyD16VuThtH1rLSsoFmLT), fuentes en `docs/design/`)
 
 ## Fase 1 — MVP (corte de silencios + captions)
 - [ ] Scaffold monorepo pnpm (`apps/web`, `apps/worker`, `packages/video`, `packages/core`)
