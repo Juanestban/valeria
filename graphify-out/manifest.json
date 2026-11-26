@@ -78,9 +78,9 @@
     "semantic_hash": "693b223a311a89ad8711fb6297b230c6"
   },
   "docs/decisions.md": {
-    "mtime": 1795728677.9029408,
-    "seen": 1795728679.1327202,
-    "ast_hash": "077b11d294f430ca986bad2260f0c101",
+    "mtime": 1795729224.6251924,
+    "seen": 1795729318.383923,
+    "ast_hash": "8967104d9cfd7100236d89feef29fe26",
     "semantic_hash": ""
   },
   "apps/web/eslint.config.mjs": {
@@ -306,15 +306,15 @@
     "semantic_hash": "09df6ed41da8401976773dd54a6007a3"
   },
   "apps/web/messages/en.json": {
-    "mtime": 1795728656.1700926,
-    "seen": 1795728679.13265,
-    "ast_hash": "1918540878bd38bce2ab5de9167668ff",
+    "mtime": 1795729156.5741146,
+    "seen": 1795729318.383855,
+    "ast_hash": "dd51dd762566da957ef94a752bee981e",
     "semantic_hash": ""
   },
   "apps/web/messages/es.json": {
-    "mtime": 1795728656.1698594,
-    "seen": 1795728679.132652,
-    "ast_hash": "f5fa11d8d008a11c7005a68451a8f2f4",
+    "mtime": 1795729156.5738645,
+    "seen": 1795729318.383857,
+    "ast_hash": "27cb95316f5e951ac17d63e32ecc9011",
     "semantic_hash": ""
   },
   "apps/web/src/app/api/projects/[id]/chat/route.ts": {
@@ -366,9 +366,9 @@
     "semantic_hash": "c46aadfb0b56759d91b102e5101f96ca"
   },
   "apps/web/src/app/metrics/page.tsx": {
-    "mtime": 1795728385.2309625,
-    "seen": 1795728394.047999,
-    "ast_hash": "acf1b9dbb8379d227fa04d6b0938d460",
+    "mtime": 1795729313.5738077,
+    "seen": 1795729318.3838668,
+    "ast_hash": "0836b67b3047b8913e726b3c1373c66e",
     "semantic_hash": ""
   },
   "apps/web/src/app/new/NewForm.tsx": {
@@ -486,10 +486,10 @@
     "semantic_hash": "5483cbe61b3588d9f741d502ae925405"
   },
   "docs/adr/0013-render-browser-settings-proposals.md": {
-    "mtime": 1795726659.8929186,
-    "seen": 1795726866.725893,
-    "ast_hash": "7a06567664b78e71a5ec4bc790fbadbd",
-    "semantic_hash": "7a06567664b78e71a5ec4bc790fbadbd"
+    "mtime": 1795729224.6250858,
+    "seen": 1795729318.3839202,
+    "ast_hash": "789c0a87e31562378f098b5139ed05c6",
+    "semantic_hash": ""
   },
   "README.md": {
     "mtime": 1795729035.9502335,
