@@ -189,8 +189,9 @@ function Timeline({ edl, outMs }: { edl: Edl; outMs: number }) {
   const ticks = Array.from({ length: 7 }, (_, i) => (total / 6) * i);
   const rows: { name: string; items: { s: number; e: number; c: string; label?: string }[] }[] = [
     { name: t('kept'), items: edl.keep.map((r) => ({ s: r.startMs, e: r.endMs, c: 'var(--accent)' })) },
-    { name: 'Zoom', items: edl.zooms.map((z) => ({ s: z.atMs, e: z.atMs + z.durationMs, c: 'var(--info)' })) },
-    { name: 'Títulos', items: edl.titles.map((x) => ({ s: x.atMs, e: x.atMs + x.durationMs, c: 'var(--warn)', label: x.text })) },
+    { name: t('zooms'), items: edl.zooms.map((z) => ({ s: z.atMs, e: z.atMs + z.durationMs, c: 'var(--info)' })) },
+    { name: t('titles'), items: edl.titles.map((x) => ({ s: x.atMs, e: x.atMs + x.durationMs, c: 'var(--warn)', label: x.text })) },
+    { name: t('transitions'), items: (edl.transitions ?? []).filter((x) => edl.keep[x.index]).map((x) => ({ s: edl.keep[x.index].startMs, e: edl.keep[x.index].startMs + x.durationMs, c: 'var(--text-2)', label: x.kind })) },
   ];
   return (
     <section aria-label={t('timeline')} className="card" style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 8, overflowX: 'auto' }}>

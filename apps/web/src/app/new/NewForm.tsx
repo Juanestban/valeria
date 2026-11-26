@@ -7,7 +7,7 @@ import { fmtDur } from '@/lib/format';
 
 const EMOTIONS = ['energetic', 'calm', 'dramatic', 'fun', 'inspiring', 'intimate'] as const;
 const PALETTES = { warm: ['#E8A04A', '#C2452D', '#F3E3C3'], cold: ['#4C8DD6', '#1F3B5C', '#CFE3F5'], neon: ['#D4FF3F', '#FF4FD8', '#1A1A2E'], neutral: ['#D9D4CC', '#6B655D', '#1E1C1A'], auto: ['#3A3F47', '#5A606A', '#8A9099'] } as const;
-export const CAPTIONS = { pop: { a: 'esto es', b: 'pasta', tt: 'uppercase', hl: 'var(--accent)', bg: 'transparent' }, frase: { a: 'Esto es', b: 'pasta', tt: 'none', hl: '#FFFFFF', bg: 'transparent' }, clasico: { a: 'esto es', b: 'pasta', tt: 'none', hl: '#FFFFFF', bg: 'transparent' }, karaoke: { a: 'ESTO ES', b: 'PASTA', tt: 'uppercase', hl: '#0D0E10', bg: 'var(--accent)' } } as const;
+export const CAPTIONS = { pop: { tt: 'uppercase', hl: 'var(--accent)', bg: 'transparent' }, frase: { tt: 'none', hl: '#FFFFFF', bg: 'transparent' }, clasico: { tt: 'none', hl: '#FFFFFF', bg: 'transparent' }, karaoke: { tt: 'uppercase', hl: '#0D0E10', bg: 'var(--accent)' } } as const;
 const pct = (n: number) => `${n * 100}%`;
 
 export function NewForm({ defaults }: { defaults: { platform: Platform; caption: keyof typeof CAPTIONS } }) {
@@ -134,7 +134,7 @@ export function NewForm({ defaults }: { defaults: { platform: Platform; caption:
             {(Object.entries(CAPTIONS) as [keyof typeof CAPTIONS, (typeof CAPTIONS)[keyof typeof CAPTIONS]][]).map(([k, c]) => (
               <button key={k} type="button" className="opt" aria-pressed={caption === k} onClick={() => setCaption(k)}>
                 <div style={{ height: 64, borderRadius: 8, background: '#23262C', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: k === 'clasico' ? 600 : 700, fontSize: 15, textTransform: c.tt, color: '#FFFFFF' }}>
-                  {c.a}&nbsp;<span style={{ color: c.hl, background: c.bg, borderRadius: 4, padding: c.bg === 'transparent' ? 0 : '0 4px' }}>{c.b}</span>
+                  {tc('sampleA')}&nbsp;<span style={{ color: c.hl, background: c.bg, borderRadius: 4, padding: c.bg === 'transparent' ? 0 : '0 4px' }}>{tc('sampleB')}</span>
                 </div>
                 <span>{tc(k)}</span>
               </button>

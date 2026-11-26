@@ -306,16 +306,16 @@
     "semantic_hash": "09df6ed41da8401976773dd54a6007a3"
   },
   "apps/web/messages/en.json": {
-    "mtime": 1795726856.2408717,
-    "seen": 1795726866.725852,
-    "ast_hash": "71643a0a447f8410a193ee682b333c7b",
-    "semantic_hash": "71643a0a447f8410a193ee682b333c7b"
+    "mtime": 1795727044.229386,
+    "seen": 1795727057.95883,
+    "ast_hash": "2ad4e18fad0f373a7c632e7e3b722188",
+    "semantic_hash": ""
   },
   "apps/web/messages/es.json": {
-    "mtime": 1795726585.7076318,
-    "seen": 1795726866.725853,
-    "ast_hash": "46bc696b6db7d7ddb4f621ca83edc715",
-    "semantic_hash": "46bc696b6db7d7ddb4f621ca83edc715"
+    "mtime": 1795727044.2291803,
+    "seen": 1795727057.958832,
+    "ast_hash": "f41681f599822aaf07e4bfd7c94cfb93",
+    "semantic_hash": ""
   },
   "apps/web/src/app/api/projects/[id]/chat/route.ts": {
     "mtime": 1795725946.9881895,

@@ -135,7 +135,9 @@
     "pop": "Highlighted pop",
     "frase": "Short phrase",
     "clasico": "Classic",
-    "karaoke": "Karaoke"
+    "karaoke": "Karaoke",
+    "sampleA": "this is",
+    "sampleB": "pasta"
   },
   "progress": {
     "crumb": "Projects",
@@ -183,7 +185,10 @@
     "timeline": "Timeline",
     "kept": "Kept",
     "cutOut": "Cut",
-    "noPreview": "The preview shows up once the edit plan is done."
+    "noPreview": "The preview shows up once the edit plan is done.",
+    "zooms": "Zoom",
+    "titles": "Titles",
+    "transitions": "Transitions"
   },
   "export": {
     "title": "Ready to publish",
