@@ -306,15 +306,15 @@
     "semantic_hash": "09df6ed41da8401976773dd54a6007a3"
   },
   "apps/web/messages/en.json": {
-    "mtime": 1795727044.229386,
-    "seen": 1795727057.95883,
-    "ast_hash": "2ad4e18fad0f373a7c632e7e3b722188",
+    "mtime": 1795727085.6055045,
+    "seen": 1795727099.262475,
+    "ast_hash": "53911ea8cbc7b6b39088627dc0bd9d38",
     "semantic_hash": ""
   },
   "apps/web/messages/es.json": {
-    "mtime": 1795727044.2291803,
-    "seen": 1795727057.958832,
-    "ast_hash": "f41681f599822aaf07e4bfd7c94cfb93",
+    "mtime": 1795727085.6052802,
+    "seen": 1795727099.2624772,
+    "ast_hash": "05a56cf3b1125e659caefa93fcdad5ec",
     "semantic_hash": ""
   },
   "apps/web/src/app/api/projects/[id]/chat/route.ts": {
@@ -372,10 +372,10 @@
     "semantic_hash": "e2586bd8fbaa7c14fd7cd19247f45b60"
   },
   "apps/web/src/app/new/NewForm.tsx": {
-    "mtime": 1795726598.46136,
-    "seen": 1795726866.7258618,
-    "ast_hash": "4827faf7b8f8409f74a1eafa2eeecdbf",
-    "semantic_hash": "4827faf7b8f8409f74a1eafa2eeecdbf"
+    "mtime": 1795727085.6006727,
+    "seen": 1795727099.2624881,
+    "ast_hash": "e833c7d0d8c5ae77de0f1520f527c79a",
+    "semantic_hash": ""
   },
   "apps/web/src/app/new/page.tsx": {
     "mtime": 1795726598.4654574,
@@ -390,10 +390,10 @@
     "semantic_hash": "2b52788c4dde8135f0e7046bca010dd8"
   },
   "apps/web/src/app/projects/[id]/edit/Editor.tsx": {
-    "mtime": 1795726356.9083757,
-    "seen": 1795726866.725865,
-    "ast_hash": "184cd70892cf3d29a9766ac716425bd7",
-    "semantic_hash": "184cd70892cf3d29a9766ac716425bd7"
+    "mtime": 1795727071.7068336,
+    "seen": 1795727099.262491,
+    "ast_hash": "0a88585af260cc65d41a650ba65274f3",
+    "semantic_hash": ""
   },
   "apps/web/src/app/projects/[id]/edit/page.tsx": {
     "mtime": 1795726356.9878345,

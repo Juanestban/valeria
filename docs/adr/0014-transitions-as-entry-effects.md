@@ -25,3 +25,8 @@ La fase 2 pide transiciones entre cortes. `@remotion/transitions` solapa las dos
 - No hay dependencia nueva y los tiempos de captions siguen exactos.
 - No hay fundidos cruzados reales entre dos tomas. Si hicieran falta, se puede añadir un `kind` con solape y ajustar `toOutputMs`.
 - La gradación sigue siendo un filtro CSS más un velo cálido. Las LUT (.cube) quedan pendientes.
+
+## Anexo — reencuadre manual
+- `reframe: { x: 0..1 }` es un campo opcional del EDL que se traduce a `objectPosition` del `<Video>` con `objectFit: cover`.
+- Se verificó con un cuadro fijo: `apps/worker/scripts/still-reframe.ts`.
+- El seguimiento de cara automático necesita un detector local (MediaPipe, YOLO-face…). Elegirlo es una decisión pendiente del usuario, porque agrega una dependencia nueva.

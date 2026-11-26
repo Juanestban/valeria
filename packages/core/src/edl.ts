@@ -27,6 +27,8 @@ export interface Edl {
   /** Efecto de entrada al tramo keep[index] (index ≥ 1); no cambia la duración. */
   transitions: { index: number; kind: TransitionKind; durationMs: number }[];
   grade: { brightness: number; contrast: number; saturate: number; warmth: number };
+  /** Encuadre al recortar un video horizontal a 9:16: 0 = borde izquierdo, 0.5 = centro, 1 = borde derecho. */
+  reframe?: { x: number };
 }
 
 export const PLATFORMS: Record<Platform, { label: string; maxMs: number; safe: { top: number; bottom: number; right: number } }> = {
@@ -111,6 +113,7 @@ export function parseEdl(json: unknown): Edl {
     if (!(t.durationMs > 0 && t.durationMs <= 1000)) fail('transitions.durationMs');
   }
   if (!e.grade) fail('grade');
+  if (e.reframe && !(e.reframe.x >= 0 && e.reframe.x <= 1)) fail('reframe.x');
   return e;
 }
 

@@ -28,7 +28,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 - [ ] Motion graphics con HyperFrames insertados por Remotion
 - [x] Transiciones (efectos de entrada punch/flash/whip/fade, ADR 0014)
 - [~] Emociones y paleta → gradación, colores de captions, ritmo (mapeo en el prompt del agente; falta LUT .cube)
-- [ ] Reencuadre 16:9 → 9:16 con seguimiento de cara
+- [~] Reencuadre 16:9 → 9:16 — encuadre horizontal `reframe.x` en el EDL (por chat); falta el seguimiento de cara (requiere elegir detector local)
 
 ## Fase 3 — Generativo local (gratis)
 - [ ] mflux (Flux Schnell / Kontext) para escenarios y objetos

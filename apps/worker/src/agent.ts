@@ -24,7 +24,8 @@ Esquema de edl.json (tiempos en ms del video original):
   "zooms": [{ "atMs", "durationMs", "scale": 1.05-1.3 }],
   "titles": [{ "atMs", "durationMs", "text" }],   // textos cortos animados, máx. 5 palabras
   "transitions": [{ "index", "kind": "punch|flash|whip|fade", "durationMs": 120-500 }],   // entrada al tramo keep[index], index ≥ 1
-  "grade": { "brightness": 0.8-1.2, "contrast": 0.8-1.3, "saturate": 0.7-1.4, "warmth": -1..1 } }
+  "grade": { "brightness": 0.8-1.2, "contrast": 0.8-1.3, "saturate": 0.7-1.4, "warmth": -1..1 },
+  "reframe": { "x": 0-1 } }   // opcional, solo si el video es horizontal: 0 = izquierda, 0.5 = centro, 1 = derecha
 
 Reglas:
 - No vuelvas a transcribir nada: todo lo que necesitas está en context.md.

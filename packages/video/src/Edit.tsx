@@ -45,7 +45,7 @@ function Clips({ edl, src: raw }: { edl: Edl; src: string }) {
         const node = (
           <Sequence key={i} name={`Tramo ${i + 1}`} from={from} durationInFrames={len} premountFor={fps}>
             <Entry kind={tr?.kind} frames={Math.min(len, msToFrames(tr?.durationMs ?? 0, fps))}>
-              <Video src={src} trimBefore={start} objectFit="cover" style={{ width: '100%', height: '100%' }} />
+              <Video src={src} trimBefore={start} objectFit="cover" style={{ width: '100%', height: '100%', objectPosition: `${(edl.reframe?.x ?? 0.5) * 100}% 50%` }} />
             </Entry>
           </Sequence>
         );
