@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, rm } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { bundle } from '@remotion/bundler';
@@ -21,7 +21,9 @@ export async function render(projectId: string) {
   setStage(projectId, 'render', 'running', 'empaquetando composición', 0);
   // shortcut: re-bundle en cada render (~segundos); cachear el bundle si renderizamos seguido.
   await ensureBrowser({ chromeMode });
-  const serveUrl = await bundle({ entryPoint: entry, publicDir: dir });
+  // symlink: sin esto Remotion copia la carpeta entera (fuente de GB, audio.wav, output anterior) en cada render.
+  const serveUrl = await bundle({ entryPoint: entry, publicDir: dir, symlinkPublicDir: true });
+  try {
   const composition = await selectComposition({ serveUrl, id: 'Edit', inputProps, chromeMode });
   const out = path.join(dir, 'output.mp4');
   let last = -1;
@@ -32,6 +34,9 @@ export async function render(projectId: string) {
       if (pct !== last) { last = pct; setStage(projectId, 'render', 'running', `${pct}% · ${composition.durationInFrames} frames`, progress); }
     },
   });
+  } finally {
+    await rm(serveUrl, { recursive: true, force: true }); // el bundle temporal no se limpia solo
+  }
   setStage(projectId, 'render', 'done', 'output.mp4', 1);
   log(projectId, `render listo · output.mp4`, 'ok');
 }
