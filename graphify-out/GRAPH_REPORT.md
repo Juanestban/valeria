@@ -1,27 +1,29 @@
 # Graph Report - valeria  (2026-11-26)
 
 ## Corpus Check
-- cluster-only mode — file stats not available
+- 83 files · ~23,353 words
+- Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .ico 1, .css 1)
 
 ## Summary
-- 531 nodes · 1102 edges · 19 communities (18 shown, 1 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 29 edges (avg confidence: 0.87)
+- 544 nodes · 1120 edges · 20 communities (19 shown, 1 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 34 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `92882e54`
+- Built from commit: `e8b9ec6b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Phase 1: MVP (silence cut + captions)
+- db.ts
 - web/package.json
 - video/package.json
 - db.ts
 - metrics/page.tsx
 - worker/package.json
 - compilerOptions
-- package.json
+- prepare.ts
 - Editor.tsx
 - edit/page.tsx
 - app/page.tsx
@@ -33,6 +35,7 @@
 - video/tsconfig.json
 - ADR 0007 vertical platform presets
 - 0012 — SQLite nativo de Node y toolchain fijada
+- 0014 — Transiciones como efectos de entrada, sin solapar tramos
 
 ## God Nodes (most connected - your core abstractions)
 1. `getDb()` - 24 edges
@@ -42,21 +45,21 @@
 5. `compilerOptions` - 17 edges
 6. `next` - 16 edges
 7. `runEditor()` - 15 edges
-8. `getProject()` - 15 edges
-9. `prepare()` - 14 edges
+8. `prepare()` - 15 edges
+9. `getProject()` - 15 edges
 10. `Editor()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Measure every Claude call in SQLite` --semantically_similar_to--> `Claude usage metrics (tokens, cache, USD equivalent)`  [INFERRED] [semantically similar]
-  CLAUDE.md → docs/adr/0005-worker-sqlite-queue.md
-- `Valeria mandatory rules` --references--> `No view built without design approval in preview artifact`  [INFERRED]
-  CLAUDE.md → docs/adr/0011-design-process.md
-- `Metrics()` --calls--> `usageTotals`  [EXTRACTED]
-  apps/web/src/app/metrics/page.tsx → packages/core/src/db.ts
-- `TodayUsage()` --calls--> `usageTotals`  [EXTRACTED]
-  apps/web/src/components/Sidebar.tsx → packages/core/src/db.ts
-- `Snapshot` --references--> `usageTotals`  [EXTRACTED]
-  apps/web/src/lib/useProjectEvents.ts → packages/core/src/db.ts
+- `Consecuencias` --references--> `toOutputMs()`  [INFERRED]
+  docs/adr/0014-transitions-as-entry-effects.md → packages/core/src/edl.ts
+- `Decisión` --references--> `parseEdl()`  [INFERRED]
+  docs/adr/0014-transitions-as-entry-effects.md → packages/core/src/edl.ts
+- `Estructura` --references--> `render()`  [INFERRED]
+  README.md → apps/worker/src/render.ts
+- `Estructura` --references--> `Edit()`  [INFERRED]
+  README.md → packages/video/src/Edit.tsx
+- `Estructura` --references--> `prepare()`  [INFERRED]
+  README.md → apps/worker/src/prepare.ts
 
 ## Import Cycles
 - None detected.
@@ -68,27 +71,27 @@
 - **Editor model selection (Fable credits, settings, env override)** — docs_decisions_fable_usage_credits_finding, docs_adr_0013_render_browser_settings_proposals_settings_table, docs_adr_0013_render_browser_settings_proposals_valeria_editor_model_env, docs_roadmap_agente_valeria_edl [INFERRED 0.85]
 - **Chat revision proposal flow (revise → edl.prev.json → diffEdl → Aplicar/Descartar)** — docs_decisions_worker_pipeline, docs_adr_0013_render_browser_settings_proposals_proposal_edl_prev, docs_adr_0013_render_browser_settings_proposals_diffedl, docs_decisions_editor_agent_cantusetool [INFERRED 0.85]
 
-## Communities (19 total, 1 thin omitted)
+## Communities (20 total, 1 thin omitted)
 
-### Community 0 - "Phase 1: MVP (silence cut + captions)"
-Cohesion: 0.08
-Nodes (43): GET(), TYPES, EXT, POST(), ensureBaseEdl(), guardPaths(), runEditor(), ADR-0002 (+35 more)
+### Community 0 - "db.ts"
+Cohesion: 0.11
+Nodes (33): EXT, POST(), POST(), ensureBaseEdl(), guardPaths(), runEditor(), ADR-0002, STAGE_OF (+25 more)
 
 ### Community 1 - "web/package.json"
-Cohesion: 0.08
-Nodes (42): nextConfig, CAPTIONS, EMOTIONS, NewForm(), PALETTES, pct(), Form(), Page() (+34 more)
+Cohesion: 0.06
+Nodes (60): nextConfig, mono, RootLayout(), sans, Metrics(), Page(), Range, RANGES (+52 more)
 
 ### Community 2 - "video/package.json"
-Cohesion: 0.11
-Nodes (38): POST(), GET(), POST(), GET(), POST(), JOB, POST(), POST() (+30 more)
+Cohesion: 0.10
+Nodes (35): POST(), GET(), POST(), GET(), GET(), TYPES, POST(), JOB (+27 more)
 
 ### Community 3 - "db.ts"
 Cohesion: 0.06
 Nodes (39): Valeria (local vertical video editing agent), ADR 0001 local agent sdk subscription, Claude Agent SDK (user subscription), ADR 0002 fable editor edl, Colors and emotions -> LUT/grading, caption colors, rhythm, EDL (JSON edit decision list), claude-fable-5-2 as creative editor, claude-haiku-5-5 for trivial tasks (+31 more)
 
 ### Community 4 - "metrics/page.tsx"
-Cohesion: 0.10
-Nodes (35): Editor(), Files, pct(), SUGGEST, Timeline(), CopyButton(), Load(), norm() (+27 more)
+Cohesion: 0.09
+Nodes (41): CAPTIONS, EMOTIONS, NewForm(), PALETTES, pct(), Form(), Page(), Editor() (+33 more)
 
 ### Community 5 - "worker/package.json"
 Cohesion: 0.05
@@ -98,17 +101,17 @@ Nodes (42): eslintConfig, dependencies, next, next-intl, react, react-dom, remot
 Cohesion: 0.06
 Nodes (31): apps/web AGENTS.md (Next.js agent rules), next generate-agent-files.js (re-adds block on next dev), ADR 0012 — SQLite nativo de Node y toolchain fijada, CLIs globales @remotion/cli y hyperframes, Versiones fijadas (Next 16.4.6, React 19.3, Remotion 4.0.547, HyperFrames 0.9.100, Agent SDK 0.3.332, next-intl 4.16.2), Skills de Remotion/HyperFrames en el proyecto, whisper.cpp 1.7.6 + large-v3-turbo en tools/whisper, ADR 0013 — Navegador de render, ajustes en SQLite y propuestas del chat (+23 more)
 
-### Community 7 - "package.json"
-Cohesion: 0.09
-Nodes (27): mono, RootLayout(), sans, Metrics(), Page(), Range, RANGES, secs() (+19 more)
+### Community 7 - "prepare.ts"
+Cohesion: 0.11
+Nodes (24): BIG, detectSilences(), extractAudio(), parseSilences(), probe(), run, prepare(), ProjectOptions (+16 more)
 
 ### Community 8 - "Editor.tsx"
 Cohesion: 0.06
 Nodes (33): dependencies, hyperframes, react, react-dom, remotion, @remotion/captions, @remotion/cli, @remotion/media (+25 more)
 
 ### Community 9 - "edit/page.tsx"
-Cohesion: 0.07
-Nodes (26): dependencies, @anthropic-ai/claude-agent-sdk, @remotion/bundler, @remotion/install-whisper-cpp, @remotion/renderer, @valeria/core, @valeria/video, devDependencies (+18 more)
+Cohesion: 0.08
+Nodes (25): dependencies, @anthropic-ai/claude-agent-sdk, @remotion/bundler, @remotion/install-whisper-cpp, @remotion/renderer, @valeria/core, @valeria/video, devDependencies (+17 more)
 
 ### Community 10 - "app/page.tsx"
 Cohesion: 0.10
@@ -142,25 +145,29 @@ Nodes (3): extends, include, ../../tsconfig.base.json
 Cohesion: 1.00
 Nodes (3): ADR 0007 vertical platform presets, Vertical platform presets (Shorts, Reels, TikTok; 1080x1920 30fps), Per-platform safe zone for captions/overlays
 
+### Community 19 - "0014 — Transiciones como efectos de entrada, sin solapar tramos"
+Cohesion: 0.40
+Nodes (4): 0014 — Transiciones como efectos de entrada, sin solapar tramos, Consecuencias, Contexto, Decisión
+
 ## Knowledge Gaps
-- **57 isolated node(s):** `ADR-0002`, `ADR-0012`, `ADR-0002`, `@types/node`, `typescript` (+52 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 223 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **57 isolated node(s):** `@remotion/media`, `@remotion/player`, `@valeria/core`, `@valeria/video`, `react` (+52 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 229 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Render con chromeMode chrome-for-testing` connect `compilerOptions` to `Phase 1: MVP (silence cut + captions)`?**
-  _High betweenness centrality (0.089) - this node is a cross-community bridge._
-- **What connects `ADR-0002`, `ADR-0012`, `ADR-0002` to the rest of the system?**
+- **Why does `Render con chromeMode chrome-for-testing` connect `compilerOptions` to `db.ts`?**
+  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+- **What connects `@remotion/media`, `@remotion/player`, `@valeria/core` to the rest of the system?**
   _57 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Phase 1: MVP (silence cut + captions)` be split into smaller, more focused modules?**
-  _Cohesion score 0.08205128205128205 - nodes in this community are weakly interconnected._
-- **Why does `next-intl` connect `web/package.json` to `metrics/page.tsx`, `worker/package.json`, `package.json`?**
+- **Should `db.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.10917874396135266 - nodes in this community are weakly interconnected._
+- **Why does `next-intl` connect `web/package.json` to `video/package.json`, `metrics/page.tsx`, `worker/package.json`?**
   _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **Should `web/package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.07532467532467532 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.055944055944055944 - nodes in this community are weakly interconnected._
 - **Should `video/package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.10980392156862745 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09610389610389611 - nodes in this community are weakly interconnected._
 - **Should `db.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05612244897959184 - nodes in this community are weakly interconnected._

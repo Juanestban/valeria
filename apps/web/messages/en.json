@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Valeria",
-    "tagline": "editor · Fable 5.2",
+    "tagline": "vertical video editor",
     "title": "Valeria · vertical video editor"
   },
   "nav": {
@@ -54,7 +54,7 @@
       "upload": "local file",
       "transcribe": "whisper.cpp · once",
       "context": "ffmpeg silencedetect · context.md",
-      "plan": "Fable 5.2 · edl.json",
+      "plan": "Agent SDK · edl.json",
       "preview": "Remotion Player",
       "render": "Remotion · H.264"
     }
@@ -120,7 +120,7 @@
       "1d": "local whisper.cpp, word by word",
       "2": "Write the context",
       "2d": "context.md with timings and silences",
-      "3": "Edit with Fable 5.2",
+      "3": "Edit with Claude",
       "3d": "cuts, captions, zooms and color",
       "4": "Show you the preview",
       "4d": "we tweak it in chat before rendering"
@@ -160,7 +160,7 @@
     "render": "Final render",
     "rendering": "Rendering {pct}%",
     "showSafe": "Show safe zone",
-    "context": "Fable 5.2 · cached context",
+    "context": "cached context",
     "msgLabel": "Message for Valeria",
     "msgPh": "Ask me for a change…",
     "send": "Send",
