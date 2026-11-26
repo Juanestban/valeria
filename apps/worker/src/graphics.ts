@@ -3,6 +3,7 @@ import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import type { Edl } from '@valeria/core';
+import { probe } from './media.ts';
 
 const run = promisify(execFile);
 // CLI fijado en packages/video (ADR 0012), no el global.
@@ -21,7 +22,7 @@ export async function renderGraphics(dir: string, edl: Edl, onLog: (m: string) =
     const out = path.join(dir, `gfx-${g.name}.webm`);
     const src = await mtime(html);
     if (src < 0) { failed.push(g.name); onLog(`HyperFrames · falta gfx/${g.name}/index.html`); continue; }
-    if ((await mtime(out)) > src) continue;
+    if ((await mtime(out)) > src) { g.durationMs ??= (await probe(out).catch(() => null))?.durationMs; continue; }
     onLog(`HyperFrames · renderizando ${g.name}`);
     try {
       await run(process.execPath, [CLI, 'render', '.', '--format', 'webm', '--quality', 'looks', '--no-wait', '--quiet', '-o', out], {
@@ -32,7 +33,9 @@ export async function renderGraphics(dir: string, edl: Edl, onLog: (m: string) =
     } catch (e) {
       failed.push(g.name);
       onLog(`HyperFrames · ${g.name} falló: ${(e as Error).message.split('\n')[0]}`);
+      continue;
     }
+    g.durationMs = (await probe(out).catch(() => null))?.durationMs ?? g.durationMs; // para la línea de tiempo
   }
   return failed;
 }

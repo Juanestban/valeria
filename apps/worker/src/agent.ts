@@ -146,11 +146,11 @@ export async function runEditor(projectId: string, userMessage?: string) {
   }
   if (edl.graphics?.length) {
     setStage(projectId, 'preview', 'running', 'HyperFrames');
-    const failed = await renderGraphics(dir, edl, (m) => log(projectId, m));
+    const failed = await renderGraphics(dir, edl, (m) => log(projectId, m)); // también anota durationMs
+    edl.graphics = edl.graphics.filter((g) => !failed.includes(g.name));
+    await writeFile(edlFile, JSON.stringify(edl, null, 2));
     if (failed.length) {
       // Un gráfico roto no tira la edición entera: se quita y se avisa.
-      edl.graphics = edl.graphics.filter((g) => !failed.includes(g.name));
-      await writeFile(edlFile, JSON.stringify(edl, null, 2));
       reply += `\n\n(No pude renderizar: ${failed.join(', ')}; lo quité del plan.)`;
     }
   }

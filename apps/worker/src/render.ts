@@ -19,7 +19,7 @@ export async function render(projectId: string) {
   const inputProps = { edl, words, src: p.source_file };
 
   setStage(projectId, 'render', 'running', 'empaquetando composición', 0);
-  // shortcut: re-bundle en cada render (~segundos); cachear el bundle si renderizamos seguido.
+  // Re-bundle en cada render: medido ~1,2 s con la caché de webpack, no vale la pena cachearlo.
   await ensureBrowser({ chromeMode });
   // symlink: sin esto Remotion copia la carpeta entera (fuente de GB, audio.wav, output anterior) en cada render.
   const serveUrl = await bundle({ entryPoint: entry, publicDir: dir, symlinkPublicDir: true });

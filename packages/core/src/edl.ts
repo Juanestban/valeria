@@ -30,7 +30,7 @@ export interface Edl {
   transitions: { index: number; kind: TransitionKind; durationMs: number }[];
   grade: { brightness: number; contrast: number; saturate: number; warmth: number; look?: Look; vignette?: number };
   /** Motion graphics de HyperFrames ya renderizados (WebM con alpha) en gfx-<name>.webm; fuente en gfx/<name>/index.html. */
-  graphics?: { atMs: number; name: string }[];
+  graphics?: { atMs: number; name: string; durationMs?: number }[];
   /** Encuadre al recortar un video horizontal a 9:16: 0 = borde izquierdo, 0.5 = centro, 1 = borde derecho. */
   reframe?: { x: number };
 }
