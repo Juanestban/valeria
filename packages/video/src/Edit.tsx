@@ -1,6 +1,6 @@
 import { Video } from '@remotion/media';
-import { remapWords, toOutputMs, PLATFORMS, type Edl, type Word } from '@valeria/core/edl';
-import { AbsoluteFill, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { remapWords, toOutputMs, PLATFORMS, type Edl, type TransitionKind, type Word } from '@valeria/core/edl';
+import { AbsoluteFill, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 export interface EditProps extends Record<string, unknown> {
   edl: Edl;
@@ -13,6 +13,24 @@ const msToFrames = (ms: number, fps: number) => Math.round((ms / 1000) * fps);
 export const durationInFrames = (edl: Edl, fps: number) =>
   Math.max(1, edl.keep.reduce((t, r) => t + msToFrames(r.endMs, fps) - msToFrames(r.startMs, fps), 0));
 
+/** Efecto de entrada al inicio de un tramo; no solapa tramos, así los tiempos de captions no cambian. */
+function Entry({ kind, frames, children }: { kind?: TransitionKind; frames: number; children: React.ReactNode }) {
+  const frame = useCurrentFrame();
+  if (!kind || frame >= frames) return <AbsoluteFill>{children}</AbsoluteFill>;
+  const t = interpolate(frame, [0, frames], [0, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+  const style: React.CSSProperties =
+    kind === 'punch' ? { transform: `scale(${1.18 - 0.18 * t})` }
+    : kind === 'whip' ? { transform: `translateX(${(1 - t) * 18}%)`, filter: `blur(${(1 - t) * 24}px)` }
+    : {};
+  const veil = kind === 'flash' ? `rgba(255,255,255,${1 - t})` : kind === 'fade' ? `rgba(0,0,0,${1 - t})` : null;
+  return (
+    <AbsoluteFill style={style}>
+      {children}
+      {veil && <AbsoluteFill style={{ background: veil }} />}
+    </AbsoluteFill>
+  );
+}
+
 /** Un clip por tramo conservado; se encadenan sin huecos. */
 function Clips({ edl, src: raw }: { edl: Edl; src: string }) {
   const { fps } = useVideoConfig();
@@ -23,9 +41,12 @@ function Clips({ edl, src: raw }: { edl: Edl; src: string }) {
       {edl.keep.map((r, i) => {
         const start = msToFrames(r.startMs, fps);
         const len = msToFrames(r.endMs, fps) - start;
+        const tr = edl.transitions?.find((x) => x.index === i);
         const node = (
           <Sequence key={i} name={`Tramo ${i + 1}`} from={from} durationInFrames={len} premountFor={fps}>
-            <Video src={src} trimBefore={start} objectFit="cover" style={{ width: '100%', height: '100%' }} />
+            <Entry kind={tr?.kind} frames={Math.min(len, msToFrames(tr?.durationMs ?? 0, fps))}>
+              <Video src={src} trimBefore={start} objectFit="cover" style={{ width: '100%', height: '100%' }} />
+            </Entry>
           </Sequence>
         );
         from += len;

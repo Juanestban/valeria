@@ -23,6 +23,7 @@ Esquema de edl.json (tiempos en ms del video original):
   "captions": { "preset": "pop|frase|clasico|karaoke", "size": 60-110, "color": "#hex", "highlight": "#hex", "wordsPerPage": 1-5 },
   "zooms": [{ "atMs", "durationMs", "scale": 1.05-1.3 }],
   "titles": [{ "atMs", "durationMs", "text" }],   // textos cortos animados, máx. 5 palabras
+  "transitions": [{ "index", "kind": "punch|flash|whip|fade", "durationMs": 120-500 }],   // entrada al tramo keep[index], index ≥ 1
   "grade": { "brightness": 0.8-1.2, "contrast": 0.8-1.3, "saturate": 0.7-1.4, "warmth": -1..1 } }
 
 Reglas:
@@ -31,6 +32,9 @@ Reglas:
 - Quita muletillas y repeticiones recortando "keep"; nunca cortes a mitad de palabra (usa transcript.json para los bordes).
 - Respeta la duración máxima de la plataforma.
 - Zooms en momentos clave (ingredientes, cifras, remates); no más de uno cada 4 s.
+- Transiciones solo donde el corte cambia de idea o de toma; en cortes de muletilla dentro de una frase, ninguna (corte seco).
+- Emoción → estilo: energético/divertido = punch o whip cortos, captions pop, más saturación; calmado/íntimo = fade, captions frase o clásico, warmth suave, menos contraste; dramático = flash o fade, más contraste, saturación baja; inspirador = punch suave, brillo un poco alto.
+- Paleta → grade y colores: cálida = warmth 0.2-0.5; fría = warmth -0.2 a -0.5; neón = saturate alto y highlight neón; neutra = grade casi en 1 y warmth 0.
 - Al terminar, responde en 2-4 frases qué cambiaste y cuánto dura ahora. Sin markdown.`;
 
 function guardPaths(dir: string): Options['canUseTool'] {
@@ -132,7 +136,7 @@ export async function runEditor(projectId: string, userMessage?: string) {
     edl = parseEdl(JSON.parse(await readFile(edlFile, 'utf8')));
   } catch (e) {
     await writeFile(edlFile, backup);
-    throw new Error(`Fable dejó un EDL inválido (${(e as Error).message}); restauré el anterior`);
+    throw new Error(`${EDITOR_MODEL} dejó un EDL inválido (${(e as Error).message}); restauré el anterior`);
   }
   const out = outputDurationMs(edl.keep);
   updateProject(projectId, { output_ms: out });

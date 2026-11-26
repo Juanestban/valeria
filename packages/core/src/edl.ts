@@ -3,6 +3,8 @@
 
 export type Platform = 'shorts' | 'reels' | 'tiktok';
 export type CaptionPreset = 'pop' | 'frase' | 'clasico' | 'karaoke';
+export type TransitionKind = 'punch' | 'flash' | 'whip' | 'fade';
+export const TRANSITIONS: TransitionKind[] = ['punch', 'flash', 'whip', 'fade'];
 
 export interface Range { startMs: number; endMs: number }
 
@@ -22,6 +24,8 @@ export interface Edl {
   };
   zooms: { atMs: number; durationMs: number; scale: number }[];
   titles: { atMs: number; durationMs: number; text: string }[];
+  /** Efecto de entrada al tramo keep[index] (index ≥ 1); no cambia la duración. */
+  transitions: { index: number; kind: TransitionKind; durationMs: number }[];
   grade: { brightness: number; contrast: number; saturate: number; warmth: number };
 }
 
@@ -79,6 +83,7 @@ export function defaultEdl(source: Edl['source'], platform: Platform, keep: Rang
     captions: { preset: 'pop', size: 78, color: '#FFFFFF', highlight: '#D4FF3F', wordsPerPage: 3 },
     zooms: [],
     titles: [],
+    transitions: [],
     grade: { brightness: 1, contrast: 1, saturate: 1, warmth: 0 },
   };
 }
@@ -98,6 +103,13 @@ export function parseEdl(json: unknown): Edl {
   }
   if (!['pop', 'frase', 'clasico', 'karaoke'].includes(e.captions?.preset)) fail('captions.preset');
   for (const k of ['zooms', 'titles'] as const) if (!Array.isArray(e[k])) fail(k);
+  e.transitions ??= []; // EDL anteriores a la fase 2
+  if (!Array.isArray(e.transitions)) fail('transitions');
+  for (const t of e.transitions) {
+    if (!(Number.isInteger(t.index) && t.index >= 1 && t.index < e.keep.length)) fail(`transitions.index ${t.index}`);
+    if (!TRANSITIONS.includes(t.kind)) fail(`transitions.kind ${t.kind}`);
+    if (!(t.durationMs > 0 && t.durationMs <= 1000)) fail('transitions.durationMs');
+  }
   if (!e.grade) fail('grade');
   return e;
 }
@@ -111,7 +123,7 @@ export function diffEdl(a: Edl, b: Edl): { sign: '+' | '-'; text: string }[] {
     }
   }
   const key = (r: object) => JSON.stringify(r);
-  for (const list of ['keep', 'zooms', 'titles'] as const) {
+  for (const list of ['keep', 'zooms', 'titles', 'transitions'] as const) {
     const before = new Set((a[list] as object[]).map(key)), after = new Set((b[list] as object[]).map(key));
     for (const r of a[list] as object[]) if (!after.has(key(r))) out.push({ sign: '-', text: `${list}: ${key(r)}` });
     for (const r of b[list] as object[]) if (!before.has(key(r))) out.push({ sign: '+', text: `${list}: ${key(r)}` });

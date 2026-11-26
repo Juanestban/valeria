@@ -80,4 +80,9 @@ Registro de las sesiones de diseño para retomar el contexto. Lo más reciente v
   El valor por defecto sigue siendo Fable 5.2 hasta que el usuario decida.
 - Pendiente de verificar en un navegador real: el Editor, Nuevo y Ajustes (el headless de esta Mac no revela los límites de Suspense con componentes cliente).
 
+- Fase 2 empezada:
+  - Transiciones como efectos de entrada (ADR 0014). Verificado de punta a punta: pedido por chat → propuesta → aplicar → render con flash en el corte.
+  - El agente recibe una guía de emoción y paleta a estilo.
+  - `en.json` traducido completo. Cambiar de idioma en vivo queda pendiente: con cacheComponents, leer la cookie haría dinámico todo el layout.
+
 **Siguiente paso:** decidir el modelo editor, verificar en el navegador y empezar la fase 2 (transiciones, color y HyperFrames).

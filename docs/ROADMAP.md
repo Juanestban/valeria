@@ -15,7 +15,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 - [x] Subida de video + prompt + preset de plataforma
 - [x] Transcripción única → `transcript.json` + `context.md`
 - [x] Detección de silencios (ffmpeg) → cortes en el EDL
-- [ ] Agente Valeria (Agent SDK, Fable 5.2) que escribe/modifica el EDL
+- [~] Agente Valeria (Agent SDK) que escribe/modifica el EDL — verificado con Opus 5.5; Fable 5.2 pide créditos de uso (decisión del usuario)
 - [x] Captions palabra resaltada con pop (+ presets)
 - [x] Preview con Remotion Player + chat de iteración
 - [x] Render final MP4 con zona segura por plataforma
@@ -26,8 +26,8 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 
 ## Fase 2 — Movimiento y color
 - [ ] Motion graphics con HyperFrames insertados por Remotion
-- [ ] Transiciones
-- [ ] Emociones y paleta → gradación (LUT), colores de captions, ritmo
+- [x] Transiciones (efectos de entrada punch/flash/whip/fade, ADR 0014)
+- [~] Emociones y paleta → gradación, colores de captions, ritmo (mapeo en el prompt del agente; falta LUT .cube)
 - [ ] Reencuadre 16:9 → 9:16 con seguimiento de cara
 
 ## Fase 3 — Generativo local (gratis)

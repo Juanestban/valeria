@@ -46,3 +46,12 @@ test('diffEdl lista cambios de captions, tramos y duración', () => {
   assert.ok(d.includes('+duración: 9.0 s'));
   assert.equal(diffEdl(a, a).length, 0);
 });
+
+test('parseEdl valida transiciones y acepta EDL sin ellas', () => {
+  const two = defaultEdl({ file: 'a.mp4', durationMs: 5000, width: 1080, height: 1920, fps: 30 }, 'shorts', [{ startMs: 0, endMs: 2000 }, { startMs: 2500, endMs: 5000 }]);
+  const { transitions: _, ...legacy } = two;
+  assert.deepEqual(parseEdl(legacy).transitions, []);
+  assert.equal(parseEdl({ ...two, transitions: [{ index: 1, kind: 'flash', durationMs: 200 }] }).transitions.length, 1);
+  assert.throws(() => parseEdl({ ...two, transitions: [{ index: 0, kind: 'flash', durationMs: 200 }] }));
+  assert.throws(() => parseEdl({ ...two, transitions: [{ index: 1, kind: 'spin', durationMs: 200 }] }));
+});
