@@ -1,4 +1,5 @@
 'use client';
+import { LangSwitch } from '@/components/LangSwitch';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Settings } from '@valeria/core';
@@ -65,7 +66,7 @@ export function SettingsForm({ initial, storageDir, storageMb }: { initial: Sett
             ))}
           </div>
         </Row>
-        <Row title={t('settings.language')} detail={t('settings.languageD')}><span className="mono" style={{ fontSize: 13, color: 'var(--text-2)' }}>{t('lang.es')}</span></Row>
+        <Row title={t('settings.language')} detail={t('settings.languageD')}><div style={{ display: 'flex', width: 140 }}><LangSwitch /></div></Row>
       </section>
       <section className="card" style={{ padding: '8px 24px' }}>
         <h2 className="lbl" style={{ margin: '16px 0 4px' }}>{t('settings.storage')}</h2>

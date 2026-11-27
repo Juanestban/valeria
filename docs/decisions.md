@@ -123,3 +123,4 @@ Respuestas del usuario a los pendientes:
 Hecho:
 - Opus como default; se verificó una subida completa sin override (plan con `claude-opus-5-5`).
 - Borrado: `DELETE /api/projects/[id]` responde 409 si hay un job en cola o corriendo (`isBusy`); menú ⋯ (visible al pasar el mouse, con foco o en pantallas táctiles), `<dialog>` nativo con el foco en Cancelar y un aviso «Borré …». La tarjeta usa un enlace extendido para no anidar el botón dentro del `<a>`.
+- Idioma: cookie `locale` leída en `getRequestConfig`; selector ES/EN en la barra lateral y en Ajustes; el layout queda dentro de `<Suspense>` (ADR 0018). `next build` pasa.

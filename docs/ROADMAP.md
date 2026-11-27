@@ -24,7 +24,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 - [x] Modo oscuro (default) + transición circular de tema
 - [x] i18n `es` (+ `en` preparado)
 - [x] Borrar proyectos desde la tarjeta (menú ⋯ + confirmación; las métricas se conservan)
-- [ ] Cambio de idioma ES/EN en vivo (cookie)
+- [x] Cambio de idioma ES/EN en vivo (cookie, ADR 0018)
 
 ## Fase 2 — Movimiento y color
 - [x] Motion graphics con HyperFrames insertados por Remotion (WebM con alpha escrito por el agente, ADR 0015)

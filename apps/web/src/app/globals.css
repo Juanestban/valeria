@@ -112,3 +112,6 @@ a { color: inherit; }
 .bubble.me { align-self: flex-end; max-width: 80%; border-radius: 14px 14px 4px 14px; background: var(--line-2); }
 .track { position: relative; flex-grow: 1; height: 26px; border-radius: 6px; background: var(--bg); }
 .track > i { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; }
+.langbtn { flex: 1 1 0; min-height: 34px; border: 0; border-radius: 7px; background: transparent; color: var(--faint); font: 500 13px var(--sans); cursor: pointer; }
+.langbtn:hover { color: var(--text); }
+.langbtn[aria-pressed="true"] { background: var(--panel); color: var(--text); }

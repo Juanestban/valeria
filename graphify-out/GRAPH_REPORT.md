@@ -1,30 +1,30 @@
 # Graph Report - valeria  (2026-11-26)
 
 ## Corpus Check
-- 95 files · ~28,212 words
+- 96 files · ~29,025 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .ico 1, .css 1)
 
 ## Summary
-- 611 nodes · 1311 edges · 28 communities (27 shown, 1 thin omitted)
+- 614 nodes · 1323 edges · 27 communities (26 shown, 1 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 41 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f4b802dd`
+- Built from commit: `ebc59786`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - db.ts
 - db.ts
-- ADR 0013 - Navegador de render, ajustes en SQLite y propuestas del chat
+- Valeria mandatory rules
 - db.ts
 - project.ts
 - worker/package.json
 - ADR 0014 - Transiciones como efectos de entrada
 - core/src/index.ts
-- Editor.tsx
+- agent.ts
 - edit/page.tsx
 - app/page.tsx
 - compilerOptions
@@ -35,8 +35,7 @@
 - video/tsconfig.json
 - ADR 0007 vertical platform presets
 - 0012 — SQLite nativo de Node y toolchain fijada
-- faces.swift
-- guard.ts
+- ADR 0006 pnpm monorepo
 - ADR 0010 music deferred
 - video/tsconfig.json
 - ADR 0001 local agent sdk subscription
@@ -46,9 +45,9 @@
 - Subida en streaming a disco (header x-valeria-meta)
 
 ## God Nodes (most connected - your core abstractions)
-1. `getDb()` - 25 edges
-2. `projectDir()` - 23 edges
-3. `requireProject()` - 22 edges
+1. `getDb()` - 26 edges
+2. `requireProject()` - 24 edges
+3. `projectDir()` - 23 edges
 4. `getProject()` - 18 edges
 5. `next-intl` - 17 edges
 6. `compilerOptions` - 17 edges
@@ -62,12 +61,12 @@
   CLAUDE.md → docs/adr/0011-design-process.md
 - `Measure every Claude call in SQLite` --semantically_similar_to--> `Claude usage metrics (tokens, cache, USD equivalent)`  [INFERRED] [semantically similar]
   CLAUDE.md → docs/adr/0005-worker-sqlite-queue.md
-- `Valeria mandatory rules` --references--> `next-intl i18n (es default, en prepared)`  [INFERRED]
-  CLAUDE.md → docs/adr/0009-i18n.md
-- `storage/projects/<id>/ layout` --shares_data_with--> `gfx/<name>/index.html (composicion HyperFrames 1080x1920 transparente)`  [INFERRED]
-  README.md → docs/adr/0015-hyperframes-overlays.md
-- `POST()` --calls--> `setSetting()`  [EXTRACTED]
-  apps/web/src/app/api/settings/route.ts → packages/core/src/db.ts
+- `Valeria (local vertical video editing agent)` --references--> `claude-fable-5-2 as creative editor`  [INFERRED]
+  CLAUDE.md → docs/adr/0002-fable-editor-edl.md
+- `Valeria mandatory rules` --references--> `context.md (Claude-readable context file)`  [INFERRED]
+  CLAUDE.md → docs/adr/0003-transcribe-once-context-file.md
+- `POST()` --calls--> `addMessage()`  [EXTRACTED]
+  apps/web/src/app/api/projects/[id]/edl/route.ts → packages/core/src/db.ts
 
 ## Import Cycles
 - None detected.
@@ -81,19 +80,19 @@
 - **Bucle de edición del agente sobre el EDL** — docs_roadmap_valeria_agent, docs_decisions_edl, docs_decisions_agent_guard, docs_decisions_worker_pipeline, docs_decisions_context_md [INFERRED 0.85]
 - **EDL schema extensions validated by parseEdl** — docs_adr_0014_transitions_as_entry_effects_parseedl, docs_adr_0014_transitions_as_entry_effects_reframe_field, docs_adr_0015_hyperframes_overlays_graphics_field, docs_adr_0014_transitions_as_entry_effects_entry_effect_transitions, docs_adr_0014_transitions_as_entry_effects_grade_looks [INFERRED 0.85]
 
-## Communities (28 total, 1 thin omitted)
+## Communities (27 total, 1 thin omitted)
 
 ### Community 0 - "db.ts"
 Cohesion: 0.08
-Nodes (65): POST(), GET(), POST(), GET(), GET(), TYPES, POST(), JOB (+57 more)
+Nodes (58): POST(), GET(), POST(), GET(), GET(), TYPES, POST(), JOB (+50 more)
 
 ### Community 1 - "db.ts"
-Cohesion: 0.06
-Nodes (58): CAPTIONS, EMOTIONS, NewForm(), PALETTES, pct(), Form(), Page(), Editor() (+50 more)
+Cohesion: 0.07
+Nodes (55): CAPTIONS, EMOTIONS, NewForm(), PALETTES, pct(), Form(), Page(), Editor() (+47 more)
 
-### Community 2 - "ADR 0013 - Navegador de render, ajustes en SQLite y propuestas del chat"
-Cohesion: 0.22
-Nodes (9): ADR 0013 - Navegador de render, ajustes en SQLite y propuestas del chat, diffEdl (core), Capturas con Chrome --headless=new y --virtual-time-budget, Tabla settings (clave -> JSON) en SQLite con SETTING_DEFAULTS y setSetting, pnpm setup:whisper (whisper.cpp large-v3-turbo), Worker smoke test (whisper -> context.md -> EDL -> render, no LLM), Valeria (README), VALERIA_EDITOR_MODEL env var (+1 more)
+### Community 2 - "Valeria mandatory rules"
+Cohesion: 0.29
+Nodes (3): ADR 0009 i18n, next-intl i18n (es default, en prepared), Cambio de idioma en vivo (pendiente)
 
 ### Community 3 - "db.ts"
 Cohesion: 0.05
@@ -101,23 +100,23 @@ Nodes (43): eslintConfig, dependencies, next, next-intl, react, react-dom, remot
 
 ### Community 4 - "project.ts"
 Cohesion: 0.05
-Nodes (65): nextConfig, mono, RootLayout(), sans, Metrics(), Page(), Range, RANGES (+57 more)
+Nodes (63): nextConfig, mono, RootLayout(), sans, Metrics(), Page(), Range, RANGES (+55 more)
 
 ### Community 5 - "worker/package.json"
 Cohesion: 0.08
 Nodes (24): dependencies, @anthropic-ai/claude-agent-sdk, @remotion/bundler, @remotion/install-whisper-cpp, @remotion/renderer, @valeria/core, @valeria/video, devDependencies (+16 more)
 
 ### Community 6 - "ADR 0014 - Transiciones como efectos de entrada"
-Cohesion: 0.15
-Nodes (17): ADR 0007 vertical platform presets, Vertical platform presets (Shorts, Reels, TikTok; 1080x1920 30fps), Per-platform safe zone for captions/overlays, ADR 0014 - Transiciones como efectos de entrada, Mapeo emocion/paleta -> transicion, captions y grade en el system prompt, parseEdl, Campo EDL reframe {x} -> objectPosition, toOutputMs(keep, ...) (+9 more)
+Cohesion: 0.08
+Nodes (31): ADR 0007 vertical platform presets, Vertical platform presets (Shorts, Reels, TikTok; 1080x1920 30fps), Per-platform safe zone for captions/overlays, ADR 0013 - Navegador de render, ajustes en SQLite y propuestas del chat, diffEdl (core), Capturas con Chrome --headless=new y --virtual-time-budget, Tabla settings (clave -> JSON) en SQLite con SETTING_DEFAULTS y setSetting, ADR 0014 - Transiciones como efectos de entrada (+23 more)
 
 ### Community 7 - "core/src/index.ts"
 Cohesion: 0.06
 Nodes (33): dependencies, hyperframes, react, react-dom, remotion, @remotion/captions, @remotion/cli, @remotion/media (+25 more)
 
-### Community 8 - "Editor.tsx"
-Cohesion: 0.11
-Nodes (20): BIN, ensureBin(), faceCenter(), run, SRC, TOOL, CLI, mtime() (+12 more)
+### Community 8 - "agent.ts"
+Cohesion: 0.08
+Nodes (38): ensureBaseEdl(), runEditor(), ADR-0002, BIN, ensureBin(), faceCenter(), run, SRC (+30 more)
 
 ### Community 9 - "edit/page.tsx"
 Cohesion: 0.10
@@ -132,8 +131,8 @@ Cohesion: 0.16
 Nodes (10): apps/web AGENTS.md (Next.js agent rules), next generate-agent-files.js (re-adds block on next dev), ADR 0012 — SQLite nativo de Node y toolchain fijada, CLIs globales @remotion/cli y hyperframes, Versiones fijadas (Next 16.4.6, React 19.3, Remotion 4.0.547, HyperFrames 0.9.100, Agent SDK 0.3.332, next-intl 4.16.2), Skills de Remotion/HyperFrames en el proyecto, whisper.cpp 1.7.6 + large-v3-turbo en tools/whisper, allowBuilds (sharp/unrs-resolver off; esbuild, @parcel/watcher, @swc/core on) (+2 more)
 
 ### Community 12 - "compilerOptions"
-Cohesion: 0.17
-Nodes (12): ADR 0009 i18n, next-intl i18n (es default, en prepared), deleteProject (core), Hallazgo: Fable 5.2 requiere créditos de uso, Cambio de idioma en vivo (pendiente), Decisiones pendientes del usuario, Prueba de humo sin LLM (pnpm --filter @valeria/worker smoke), Fase 3 — Generativo local (gratis) (+4 more)
+Cohesion: 0.15
+Nodes (12): EDL reframe.x / reframe.track, reframeAt, reframeFor(fx, w, h), deleteProject (core), Hallazgo: Fable 5.2 requiere créditos de uso, Decisiones pendientes del usuario, Prueba de humo sin LLM (pnpm --filter @valeria/worker smoke), Fase 3 — Generativo local (gratis) (+4 more)
 
 ### Community 13 - "core/package.json"
 Cohesion: 0.17
@@ -144,8 +143,8 @@ Cohesion: 0.18
 Nodes (10): exports, ./context, ./edl, name, private, scripts, test, typecheck (+2 more)
 
 ### Community 15 - "core/tsconfig.json"
-Cohesion: 0.14
-Nodes (13): Valeria (local vertical video editing agent), ADR 0002 fable editor edl, Colors and emotions -> LUT/grading, caption colors, rhythm, EDL (JSON edit decision list), claude-fable-5-2 as creative editor, claude-haiku-5-5 for trivial tasks, Plan -> preview -> chat iteration (EDL diff) -> render flow, context.md (Claude-readable context file) (+5 more)
+Cohesion: 0.29
+Nodes (8): ADR 0002 fable editor edl, Colors and emotions -> LUT/grading, caption colors, rhythm, EDL (JSON edit decision list), claude-fable-5-2 as creative editor, claude-haiku-5-5 for trivial tasks, Plan -> preview -> chat iteration (EDL diff) -> render flow, context.md (Claude-readable context file), packages/core (EDL types, DB schema, prompts)
 
 ### Community 16 - "video/tsconfig.json"
 Cohesion: 0.27
@@ -159,13 +158,9 @@ Nodes (7): ADR 0003 transcribe once context file, transcript.json (word timestam
 Cohesion: 0.31
 Nodes (9): Guard canUseTool del agente (solo escribe edl.json; limita Glob/Grep), context.md + transcript.json, EDL (edl.json, parseEdl, diffEdl), Descripción para publicar con Haiku 5.5 (description.txt, etapa describe), Bundle de render enlaza la carpeta del proyecto, Pipeline del worker prepare → plan → revise → render, Fase 1 — MVP (corte de silencios + captions), Detección de silencios (ffmpeg) (+1 more)
 
-### Community 19 - "faces.swift"
-Cohesion: 0.20
-Nodes (8): faces.json (centro mediano y track {atMs, x}), EDL reframe.x / reframe.track, reframeAt, reframeFor(fx, w, h), VNDetectFaceRectanglesRequest (Apple Vision), Foundation, storage/projects/<id>/ layout, Vision
-
-### Community 20 - "guard.ts"
-Cohesion: 0.53
-Nodes (4): guardPaths(), inside(), g, ok()
+### Community 19 - "ADR 0006 pnpm monorepo"
+Cohesion: 0.40
+Nodes (5): Valeria (local vertical video editing agent), ADR 0006 pnpm monorepo, apps/web (Next.js UI + API), apps/worker (jobs: whisper, agent, render), pnpm monorepo layout
 
 ### Community 21 - "ADR 0010 music deferred"
 Cohesion: 0.25
@@ -199,17 +194,17 @@ Nodes (4): 0017 — Opus 5.5 como editora por defecto, Consecuencias, Contexto, 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next-intl` connect `project.ts` to `db.ts`, `db.ts`?**
+- **Why does `next-intl` connect `project.ts` to `db.ts`, `db.ts`, `db.ts`?**
   _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **What connects `@remotion/media`, `@remotion/player`, `@valeria/core` to the rest of the system?**
   _66 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `db.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.07501194457716197 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07640317367029092 - nodes in this community are weakly interconnected._
 - **Why does `next` connect `project.ts` to `db.ts`, `db.ts`, `db.ts`?**
   _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **Should `db.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.06493506493506493 - nodes in this community are weakly interconnected._
-- **Why does `@anthropic-ai/claude-agent-sdk` connect `db.ts` to `guard.ts`, `worker/package.json`?**
+  _Cohesion score 0.06553128470936691 - nodes in this community are weakly interconnected._
+- **Why does `@anthropic-ai/claude-agent-sdk` connect `agent.ts` to `db.ts`, `worker/package.json`?**
   _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Should `db.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.045454545454545456 - nodes in this community are weakly interconnected._

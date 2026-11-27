@@ -4,6 +4,7 @@ import { connection } from 'next/server';
 import { usageTotals } from '@valeria/core';
 import { fmtTokens } from '@/lib/format';
 import { NavLinks } from './NavLinks';
+import { LangSwitch } from './LangSwitch';
 import { ThemeToggle } from './ThemeToggle';
 
 async function TodayUsage() {
@@ -36,7 +37,7 @@ export async function Sidebar() {
       <Suspense fallback={null}><TodayUsage /></Suspense>
       <div style={{ display: 'flex', gap: 8, paddingTop: 12 }}>
         <ThemeToggle />
-        <span className="btn" style={{ flexGrow: 1, cursor: 'default' }} aria-label={t('lang.label')}>ES <span style={{ color: 'var(--faint)' }}>/ EN</span></span>
+        <LangSwitch />
       </div>
     </nav>
   );

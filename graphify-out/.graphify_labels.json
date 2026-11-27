@@ -4,7 +4,6 @@
   "3": "db.ts",
   "5": "worker/package.json",
   "7": "core/src/index.ts",
-  "8": "Editor.tsx",
   "9": "edit/page.tsx",
   "10": "app/page.tsx",
   "11": "compilerOptions",
