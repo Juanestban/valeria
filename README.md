@@ -14,7 +14,7 @@ pnpm dev              # web en http://localhost:3000 + worker (cola SQLite)
 
 Requisitos: macOS, Node 26+, pnpm, ffmpeg, Xcode o sus Command Line Tools (`swiftc`, para detectar caras con Vision) y Claude Code con la sesión iniciada. El agente usa tu suscripción a través del Agent SDK; no hace falta API key.
 
-> **Modelo editor:** por defecto es `claude-opus-5-5` (ADR 0017). Fable 5.2 se puede elegir en **Ajustes** si tu plan tiene créditos de uso (claude.ai/settings/usage). También puedes usar `VALERIA_EDITOR_MODEL=… pnpm dev`.
+> **Modelo editor:** por defecto es `claude-fable-5-2` (ADR 0019). Si tu plan no tiene créditos de uso para Fable (claude.ai/settings/usage), Valeria edita con `claude-opus-5-5` y lo anota en el registro. También puedes usar `VALERIA_EDITOR_MODEL=… pnpm dev`.
 
 ## Comprobar
 

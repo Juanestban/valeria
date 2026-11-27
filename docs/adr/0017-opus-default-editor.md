@@ -1,6 +1,6 @@
 # 0017 — Opus 5.5 como editora por defecto
 
-Fecha: 2026-11-26 · Estado: aceptada · Modifica: ADR 0002
+Fecha: 2026-11-26 · Estado: reemplazada por ADR 0019 · Modifica: ADR 0002
 
 ## Contexto
 ADR 0002 eligió `claude-fable-5-2` como editora. Con la suscripción actual, el Agent SDK responde "Fable 5.2 requires usage credits", así que ninguna edición llegaba a escribirse. Todo el flujo (plan, chat, transiciones, HyperFrames, reencuadre) se verificó con `claude-opus-5-5`.

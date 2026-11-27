@@ -73,12 +73,14 @@ export async function ensureBaseEdl(projectId: string) {
 }
 
 /** Plan inicial (sin userMessage) o revisión pedida por chat. */
-export async function runEditor(projectId: string, userMessage?: string) {
+const FALLBACK_MODEL = 'claude-opus-5-5';
+
+export async function runEditor(projectId: string, userMessage?: string, model?: string) {
   const p = getProject(projectId);
   if (!p) throw new Error(`Proyecto ${projectId} no existe`);
   const dir = projectDir(projectId);
   const opts = JSON.parse(p.options) as ProjectOptions;
-  const EDITOR_MODEL = process.env.VALERIA_EDITOR_MODEL ?? getSettings().editorModel;
+  const EDITOR_MODEL = model ?? process.env.VALERIA_EDITOR_MODEL ?? getSettings().editorModel;
   const before = await ensureBaseEdl(projectId);
   const edlFile = path.join(dir, 'edl.json');
   const backup = JSON.stringify(before, null, 2);
@@ -95,7 +97,7 @@ export async function runEditor(projectId: string, userMessage?: string) {
       `Emociones: ${opts.emotions?.join(', ') || 'decide tú'}. Paleta: ${opts.palette || 'decide tú'}.`,
       `Quitar muletillas: ${opts.removeFillers === false ? 'no' : 'sí'}.`,
     ].join('\n');
-  if (userMessage) addMessage(projectId, 'user', userMessage);
+  if (userMessage && !model) addMessage(projectId, 'user', userMessage); // en el reintento ya está guardado
 
   const t0 = Date.now();
   let reply = '';
@@ -137,7 +139,12 @@ export async function runEditor(projectId: string, userMessage?: string) {
     const m = (e as Error).message;
     // La suscripción puede no incluir el modelo: mensaje claro con la salida (Ajustes → Editora creativa).
     if (/usage credits/i.test(m)) {
-      throw new Error(`${EDITOR_MODEL} pide créditos de uso con tu plan. Cambia la editora en Ajustes o activa créditos en claude.ai/settings/usage.`);
+      // Fable sin créditos: edito con Opus para no frenar el video; al activar créditos vuelve a usarse Fable solo.
+      if (EDITOR_MODEL !== FALLBACK_MODEL) {
+        log(projectId, `${EDITOR_MODEL} pide créditos de uso (claude.ai/settings/usage); sigo con ${FALLBACK_MODEL}`, 'warn');
+        return runEditor(projectId, userMessage, FALLBACK_MODEL);
+      }
+      throw new Error(`${EDITOR_MODEL} pide créditos de uso con tu plan. Activa créditos en claude.ai/settings/usage.`);
     }
     throw e;
   }

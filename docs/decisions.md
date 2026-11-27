@@ -124,3 +124,22 @@ Hecho:
 - Opus como default; se verificó una subida completa sin override (plan con `claude-opus-5-5`).
 - Borrado: `DELETE /api/projects/[id]` responde 409 si hay un job en cola o corriendo (`isBusy`); menú ⋯ (visible al pasar el mouse, con foco o en pantallas táctiles), `<dialog>` nativo con el foco en Cancelar y un aviso «Borré …». La tarjeta usa un enlace extendido para no anidar el botón dentro del `<a>`.
 - Idioma: cookie `locale` leída en `getRequestConfig`; selector ES/EN en la barra lateral y en Ajustes; el layout queda dentro de `<Suspense>` (ADR 0018). `next build` pasa.
+
+## 2026-11-27
+
+Pedidos del usuario:
+- Zona segura centrada, editable y con menos área perdida.
+- Corregir el error de keys duplicadas.
+- Paso nuevo: prompt sugerido para hacer reels que enganchen.
+- Consumo del sidebar en vivo.
+- Preparar fondos (fase 3) y música.
+- Editar con Fable 5.2.
+
+Decisiones:
+- Keys duplicadas: al reconectar el SSE, el servidor reenvía todos los logs; el hook descarta los que ya tiene.
+- Sidebar: `UsageBox` (cliente) consulta `/api/usage?since=<medianoche local>` cada 4 s mientras la pestaña está visible.
+- Diseño aprobado (https://claude.ai/artifact/PxP8YQu2JqtZvwGrdM769C):
+  - Zona segura centrada (lados simétricos), editable arrastrando o en %, guardada por video. Captions y títulos se colocan dentro de ella.
+  - Etapa «Idea» entre Contexto y Plan: Valeria propone un prompt mejorado y espera el visto bueno del usuario.
+- Editora: Fable 5.2 por defecto con respaldo automático a Opus 5.5 (ADR 0019). El plan del usuario aún pide créditos para Fable (verificado hoy).
+- Música: ningún modelo de Claude genera audio. En los videos con HyperFrames, la música sale de un catálogo (HeyGen, `/media-use` bgm) o de un modelo local. Claude elige el feel y el tempo y sincroniza los cortes con `hyperframes beats`. Falta elegir la fuente.

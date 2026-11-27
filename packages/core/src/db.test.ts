@@ -39,7 +39,7 @@ test('usageTotals y usageBy agregan las llamadas', () => {
 });
 
 test('ajustes con valores por defecto y validación de tipo', () => {
-  assert.equal(getSettings().editorModel, 'claude-opus-5-5');
+  assert.equal(getSettings().editorModel, 'claude-fable-5-2');
   setSetting('silenceDb', -40);
   assert.equal(getSettings().silenceDb, -40);
   assert.throws(() => setSetting('silenceDb', 'x' as never));

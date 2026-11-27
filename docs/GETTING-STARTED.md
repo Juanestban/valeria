@@ -38,7 +38,7 @@ Las dos partes tienen que estar corriendo. Si solo corre la web, los proyectos s
 
 Abre **Ajustes** en la barra lateral. Ahí puedes elegir:
 
-- **Editora creativa:** `claude-opus-5-5` viene por defecto. Fable 5.2 solo funciona si tu plan tiene créditos de uso (claude.ai/settings/usage).
+- **Editora creativa:** `claude-fable-5-2` viene por defecto. Si tu plan no tiene créditos de uso para Fable (claude.ai/settings/usage), Valeria edita con `claude-opus-5-5` y lo anota en el registro.
 - **Tareas simples:** `claude-haiku-5-5` escribe la descripción y los hashtags.
 - **Edición por defecto:** plataforma (Shorts, Reels o TikTok), estilo de captions y umbral de silencio. Los valores por defecto son -35 dB y 400 ms.
 - **Tema e idioma:** claro u oscuro, español o inglés.
@@ -93,7 +93,7 @@ Variables opcionales, que nadie necesita en el uso normal:
 | El proyecto se queda «En cola» | el worker no está corriendo; vuelve a lanzar `pnpm dev` |
 | Falla la etapa de transcripción | falta `pnpm setup:whisper` |
 | Falla la etapa de plan con un error de autenticación | inicia sesión en Claude Code con `claude` y luego `/login` |
-| Falla la etapa de plan con Fable | tu plan no tiene créditos para Fable; vuelve a Opus en Ajustes |
+| El registro dice «pide créditos de uso; sigo con claude-opus-5-5» | tu plan no tiene créditos para Fable; actívalos en claude.ai/settings/usage o déjalo así |
 | «No pude leer el video» | el archivo está dañado o ffmpeg no está instalado |
 | No se puede borrar un proyecto | todavía tiene un job en curso; espera a que termine |
 
