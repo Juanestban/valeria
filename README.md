@@ -4,6 +4,8 @@ Agente local de edición de video vertical (YouTube Shorts, Instagram Reels, Tik
 
 ## Arrancar
 
+Guía completa paso a paso: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
+
 ```bash
 pnpm install
 pnpm setup:whisper    # una vez: whisper.cpp 1.7.6 + large-v3-turbo en tools/whisper (~1,6 GB)
