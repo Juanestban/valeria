@@ -492,10 +492,10 @@
     "semantic_hash": "789c0a87e31562378f098b5139ed05c6"
   },
   "README.md": {
-    "mtime": 1795741025.0247598,
-    "seen": 1795747315.538165,
-    "ast_hash": "3cc3b746cbee80a09e2fd48041787ff1",
-    "semantic_hash": "3cc3b746cbee80a09e2fd48041787ff1"
+    "mtime": 1795796737.1641607,
+    "seen": 1795796741.595125,
+    "ast_hash": "584ec14ac9680ae7c6caad2f5fd54022",
+    "semantic_hash": ""
   },
   "docs/adr/0014-transitions-as-entry-effects.md": {
     "mtime": 1795728582.946737,
@@ -592,5 +592,11 @@
     "seen": 1795747315.538177,
     "ast_hash": "360055ee45d06a84aadb76102a9551f9",
     "semantic_hash": "360055ee45d06a84aadb76102a9551f9"
+  },
+  "docs/GETTING-STARTED.md": {
+    "mtime": 1795796737.161586,
+    "seen": 1795796741.595127,
+    "ast_hash": "e65a0ec271cbec9576c22cf76af43d80",
+    "semantic_hash": ""
   }
 }

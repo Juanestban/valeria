@@ -20,7 +20,8 @@ export function useProjectEvents(id: string, initial: Snapshot) {
     es.onmessage = (e) => {
       const { logs: newLogs, ...rest } = JSON.parse(e.data) as Snapshot & { logs: LogRow[] };
       setSnap(rest);
-      if (newLogs.length) setLogs((l) => [...l, ...newLogs].slice(-300));
+      // al reconectar el SSE el servidor reenvía todos los logs: descarto los que ya tengo
+      if (newLogs.length) setLogs((l) => { const last = l[l.length - 1]?.id ?? 0; return [...l, ...newLogs.filter((g) => g.id > last)].slice(-300); });
     };
     return () => es.close();
   }, [id]);
