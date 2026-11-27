@@ -1,5 +1,4 @@
 {
-  "0": "db.ts",
   "1": "db.ts",
   "2": "edl.ts",
   "3": "db.ts",
@@ -10,9 +9,7 @@
   "8": "worker/package.json",
   "9": "edit/page.tsx",
   "10": "app/page.tsx",
-  "11": "compilerOptions",
   "12": "compilerOptions",
-  "13": "core/package.json",
   "14": "worker/tsconfig.json",
   "15": "core/tsconfig.json",
   "16": "video/tsconfig.json",
