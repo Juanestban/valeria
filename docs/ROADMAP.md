@@ -31,12 +31,20 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 - [x] Transiciones (efectos de entrada punch/flash/whip/fade, ADR 0014)
 - [x] Emociones y paleta → gradación (looks film/teal-orange/vintage/bw + viñeta), colores de captions, ritmo, todo en el prompt del agente. LUT .cube descartada por ahora: el Player no la puede mostrar.
 - [x] Reencuadre 16:9 → 9:16 con detección de cara (Vision de macOS, ADR 0016); encuadre por corte
+- [x] Etapa Idea: prompt sugerido antes del plan, con visto bueno del usuario (ADR 0020)
+- [x] Zona segura centrada y editable por video (ADR 0021)
+- [x] Fable 5.2 por defecto con respaldo a Opus 5.5 (ADR 0019)
 
 ## Fase 3 — Generativo local (gratis)
+Plan para cambiar el fondo: rembg/BiRefNet recorta a la persona por cuadro → mflux genera el escenario desde el prompt → Remotion compone persona sobre fondo. Requiere descargar modelos (varios GB): esperar el visto bueno del usuario.
 - [ ] mflux (Flux Schnell / Kontext) para escenarios y objetos
 - [ ] rembg / BiRefNet para recortes
 - [ ] Upscayl / Real-ESRGAN para upscale
 - [ ] Respaldo opcional: Gemini (capa gratuita)
 
-## Fase 4 — Opcional
-- [ ] Música generada (por discutir; no obligatoria)
+## Fase 4 — Música
+- [ ] Elegir la fuente (pendiente del usuario). Ningún modelo de Claude genera audio. En HyperFrames, la música sale del catálogo de HeyGen (`/media-use` bgm, requiere sesión de HeyGen) o de un modelo local.
+  - A) Catálogo de HeyGen con HyperFrames: Claude busca por feel y tempo.
+  - B) MusicGen local (unos 2-3 GB): Claude escribe la descripción y el modelo genera la pista.
+  - C) Carpeta propia del usuario.
+- [ ] Pista en el EDL (`music: { file, startMs, volume }`) como `<Audio>` de Remotion. Cortes en beat con `npx hyperframes beats` y normalización con `npx hyperframes normalize-audio`.
