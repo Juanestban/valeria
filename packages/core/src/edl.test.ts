@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { defaultEdl, keepFromSilences, outputDurationMs, parseEdl, reframeAt, reframeFor, remapWords, toOutputMs, diffEdl } from './edl.ts';
+import { defaultEdl, keepFromSilences, outputDurationMs, parseEdl, reframeAt, reframeFor, remapWords, toOutputMs, diffEdl, safeOf, PLATFORMS } from './edl.ts';
 
 test('keepFromSilences quita silencios con margen', () => {
   const keep = keepFromSilences(10_000, [{ startMs: 2000, endMs: 4000 }, { startMs: 7000, endMs: 8000 }], 100);
@@ -83,4 +83,12 @@ test('reframeAt usa el punto del track más cercano al inicio del tramo', () => 
   assert.equal(reframeAt(r, 1000), 0.1);
   assert.equal(reframeAt(r, 4200), 0.9);
   assert.equal(reframeAt({ x: 0.3 }, 1000), 0.3);
+});
+
+test('zona segura: la del video o la de la plataforma, y validada', () => {
+  const ok = defaultEdl({ file: 'a.mp4', durationMs: 5000, width: 1080, height: 1920, fps: 30 }, 'reels', [{ startMs: 0, endMs: 5000 }]);
+  assert.deepEqual(safeOf(ok), PLATFORMS.reels.safe);
+  assert.deepEqual(safeOf({ ...ok, safe: { top: 0.1, bottom: 0.1, side: 0 } }), { top: 0.1, bottom: 0.1, side: 0 });
+  assert.equal(parseEdl({ ...ok, safe: { top: 0.05, bottom: 0.12, side: 0.04 } }).safe?.side, 0.04);
+  assert.throws(() => parseEdl({ ...ok, safe: { top: 0.9, bottom: 0.1, side: 0 } }));
 });

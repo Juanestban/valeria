@@ -97,6 +97,10 @@ a { color: inherit; }
 .tog[aria-checked="true"] { background: var(--accent); }
 .tog[aria-checked="true"] span { left: 21px; }
 .hatch { position: absolute; background: repeating-linear-gradient(135deg, rgba(255,122,122,.28) 0 6px, rgba(255,122,122,.12) 6px 12px); }
+.safe-frame { position: absolute; border: 2px dashed var(--accent); border-radius: 6px; }
+.safe-h { position: absolute; width: 44px; height: 16px; border: 0; border-radius: 8px; background: var(--accent); cursor: ns-resize; pointer-events: auto; touch-action: none; }
+.safe-h.v { width: 16px; height: 44px; cursor: ew-resize; }
+.safe-h:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .stripe { background: repeating-linear-gradient(-45deg, var(--accent) 0 10px, var(--accent-hover) 10px 20px); background-size: 28px 28px; animation: stripe 1s linear infinite; }
 @keyframes stripe { to { background-position: 28px 0; } }
 .pulse { animation: pulse 1.4s ease-in-out infinite; }

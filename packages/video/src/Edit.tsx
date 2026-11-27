@@ -1,5 +1,5 @@
 import { Video } from '@remotion/media';
-import { reframeAt, remapWords, toOutputMs, PLATFORMS, type Edl, type Look, type TransitionKind, type Word } from '@valeria/core/edl';
+import { reframeAt, remapWords, safeOf, toOutputMs, type Edl, type Look, type TransitionKind, type Word } from '@valeria/core/edl';
 import { AbsoluteFill, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 export interface EditProps extends Record<string, unknown> {
@@ -72,7 +72,7 @@ function Zoomed({ edl, children }: { edl: Edl; children: React.ReactNode }) {
 
 function Captions({ edl, words }: { edl: Edl; words: Word[] }) {
   const frame = useCurrentFrame();
-  const { fps, height } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const nowMs = (frame / fps) * 1000;
   const c = edl.captions;
   const out = remapWords(edl.keep, words);
@@ -82,10 +82,10 @@ function Captions({ edl, words }: { edl: Edl; words: Word[] }) {
   const idx = pages.findIndex((p, i) => nowMs >= p[0].startMs && nowMs < (pages[i + 1]?.[0].startMs ?? p[p.length - 1].endMs + 600));
   if (idx < 0) return null;
   const page = pages[idx];
-  const safe = PLATFORMS[edl.platform].safe;
+  const safe = safeOf(edl);
   const upper = c.preset === 'pop' || c.preset === 'karaoke';
   return (
-    <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: safe.bottom * height + 140, paddingRight: safe.right * 1080 * 0.5 }}>
+    <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: safe.bottom * height + 60, paddingLeft: safe.side * width, paddingRight: safe.side * width }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 0.45em', maxWidth: 860, fontFamily: 'Geist, Inter, system-ui, sans-serif', fontWeight: c.preset === 'clasico' ? 600 : 800, fontSize: c.size, lineHeight: 1.1, textTransform: upper ? 'uppercase' : 'none', textAlign: 'center' }}>
         {page.map((w, i) => {
           const active = nowMs >= w.startMs && nowMs < w.endMs + 80;
@@ -109,7 +109,7 @@ function Captions({ edl, words }: { edl: Edl; words: Word[] }) {
 
 function Titles({ edl }: { edl: Edl }) {
   const { fps, height } = useVideoConfig();
-  const top = PLATFORMS[edl.platform].safe.top * height + 80;
+  const top = safeOf(edl).top * height + 40;
   return (
     <>
       {edl.titles.map((t, i) => {

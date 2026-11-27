@@ -4,11 +4,12 @@ import { useRouter } from 'next/navigation';
 import { Player, type PlayerRef } from '@remotion/player';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { diffEdl, outputDurationMs, PLATFORMS, toOutputMs, type Edl, type Platform, type Word } from '@valeria/core/edl';
+import { diffEdl, outputDurationMs, PLATFORMS, safeOf, toOutputMs, type Edl, type Platform, type Safe, type Word } from '@valeria/core/edl';
 import { fmt, toSentences } from '@valeria/core/context';
 import { durationInFrames, Edit, VIDEO } from '@valeria/video';
 import { fmtDur } from '@/lib/format';
 import { IconSend } from '@/lib/icons';
+import { SafeZone } from '@/components/SafeZone';
 import { useProjectEvents, type Snapshot } from '@/lib/useProjectEvents';
 
 export interface Files { edl: Edl | null; prevEdl: Edl | null; words: Word[]; context: string; hasOutput: boolean; hasProposal: boolean }
@@ -34,7 +35,17 @@ export function Editor({ id, initial, files: initialFiles }: { id: string; initi
   const busy = plan.status === 'running' || sent;
   const edl = files.edl;
   const platform = project.platform as Platform;
-  const sz = PLATFORMS[platform].safe;
+  const [sz, setSz] = useState<Safe>(() => safeOf({ platform, safe: initialFiles.edl?.safe }));
+  const [szDirty, setSzDirty] = useState(false);
+  const savedSafe = edl?.safe;
+  useEffect(() => { if (!szDirty) setSz(safeOf({ platform, safe: savedSafe })); }, [savedSafe, platform, szDirty]);
+  const editSz = (v: Safe) => { setSz(v); setSzDirty(true); setNote(''); };
+  const saveSz = async () => {
+    const same = (['top', 'bottom', 'side'] as const).every((k) => sz[k] === PLATFORMS[platform].safe[k]);
+    const r = await fetch(`/api/projects/${id}/edl`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'safe', safe: same ? null : sz }) });
+    if (r.ok) { setFiles(await r.json()); setSzDirty(false); setNote(t('editor.safeZone.saved')); }
+  };
+  const presetOf = (Object.keys(PLATFORMS) as Platform[]).find((k) => (['top', 'bottom', 'side'] as const).every((x) => PLATFORMS[k].safe[x] === sz[x]));
 
   // Cuando el agente termina una revisión, recargo EDL y archivos.
   const lastMsg = messages[messages.length - 1]?.id ?? 0;
@@ -93,22 +104,42 @@ export function Editor({ id, initial, files: initialFiles }: { id: string; initi
           <div style={{ position: 'relative', width: '100%', maxWidth: 300, aspectRatio: '9 / 16', borderRadius: 20, overflow: 'hidden', background: '#000' }}>
             {edl ? (
               <Player
-                ref={player} component={Edit} inputProps={{ edl, words: files.words, src }}
+                ref={player} component={Edit} inputProps={{ edl: { ...edl, safe: sz }, words: files.words, src }}
                 durationInFrames={frames} fps={VIDEO.fps} compositionWidth={VIDEO.width} compositionHeight={VIDEO.height}
                 style={{ width: '100%', height: '100%' }} controls acknowledgeRemotionLicense
               />
             ) : <p style={{ position: 'absolute', inset: 0, margin: 0, padding: 24, display: 'flex', alignItems: 'center', textAlign: 'center', color: 'var(--muted)', fontSize: 14 }}>{t('editor.noPreview')}</p>}
-            {safe && edl && (
-              <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-                <div className="hatch" style={{ left: 0, right: 0, top: 0, height: pct(sz.top) }} />
-                <div className="hatch" style={{ right: 0, top: pct(sz.top), bottom: pct(sz.bottom), width: pct(sz.right) }} />
-                <div className="hatch" style={{ left: 0, right: 0, bottom: 0, height: pct(sz.bottom) }} />
-              </div>
-            )}
+            {safe && edl && <SafeZone sz={sz} onChange={editSz} labels={{ top: t('editor.safeZone.handleTop'), bottom: t('editor.safeZone.handleBottom'), side: t('editor.safeZone.handleSide') }} />}
           </div>
-          <div style={{ width: '100%', maxWidth: 300, display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, fontSize: 14, color: 'var(--text-2)' }}>
-            {t('editor.showSafe')}
-            <button type="button" role="switch" aria-checked={safe} aria-label={t('editor.showSafe')} className="tog" onClick={() => setSafe(!safe)}><span /></button>
+          <div style={{ width: '100%', maxWidth: 300, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, fontSize: 14, color: 'var(--text-2)' }}>
+              {t('editor.showSafe')}
+              <button type="button" role="switch" aria-checked={safe} aria-label={t('editor.showSafe')} className="tog" onClick={() => setSafe(!safe)}><span /></button>
+            </div>
+            {safe && edl && (
+              <>
+                <p style={{ margin: 0, fontSize: 13, lineHeight: 1.45, color: 'var(--muted)' }}>{t('editor.safeZone.hint')}</p>
+                <div role="group" aria-label={t('editor.safeZone.start')} style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {(Object.keys(PLATFORMS) as Platform[]).map((k) => <button key={k} type="button" className="chip" aria-pressed={presetOf === k} onClick={() => editSz(PLATFORMS[k].safe)}>{t(`platform.${k}`)}</button>)}
+                  {!presetOf && <span className="chip" style={{ cursor: 'default', background: 'var(--text)', color: 'var(--bg)', borderColor: 'var(--text)' }}>{t('editor.safeZone.custom')}</span>}
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
+                  {(['top', 'bottom', 'side'] as const).map((k) => (
+                    <label key={k} style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--muted)' }}>{t(`editor.safeZone.${k}`)}
+                      <span className="input mono" style={{ display: 'flex', alignItems: 'center', gap: 4, minHeight: 40, padding: '0 10px' }}>
+                        <input type="number" min={0} max={40} step={1} value={Math.round(sz[k] * 100)} style={{ width: '100%', minWidth: 0, border: 0, background: 'transparent', color: 'var(--text)', font: 'inherit' }}
+                          onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) editSz({ ...sz, [k]: Math.min(40, Math.max(0, v)) / 100 }); }} />%
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                <span style={{ fontSize: 13, color: 'var(--text-2)' }}>{t('editor.safeZone.area', { w: Math.round((1 - 2 * sz.side) * 100), h: Math.round((1 - sz.top - sz.bottom) * 100) })}</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                  <button type="button" className="btn" onClick={() => editSz(PLATFORMS[platform].safe)}>{t('editor.safeZone.reset')}</button>
+                  <button type="button" className="btn pri" disabled={!szDirty} onClick={saveSz}>{t('editor.safeZone.save')}</button>
+                </div>
+              </>
+            )}
           </div>
         </section>
 

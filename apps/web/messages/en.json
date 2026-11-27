@@ -127,7 +127,7 @@
       "fillersD": "“uh”, “like”, “you know”, repetitions"
     },
     "safe": "Safe zone · {platform}",
-    "safeHint": "Red marks what the {platform} interface covers. Captions and text never land there.",
+    "safeHint": "The striped area is covered by {platform}'s interface. Captions and text never land there; you can adjust it in the editor.",
     "plan": "What I'll do",
     "steps": {
       "1": "Transcribe once",
@@ -202,7 +202,22 @@
     "noPreview": "The preview shows up once the edit plan is done.",
     "zooms": "Zoom",
     "titles": "Titles",
-    "transitions": "Transitions"
+    "transitions": "Transitions",
+    "safeZone": {
+      "start": "Starting point",
+      "custom": "Custom",
+      "top": "Top",
+      "bottom": "Bottom",
+      "side": "Sides",
+      "area": "Usable area: {w} % × {h} %",
+      "hint": "Drag the green edges or type the margins. Captions and titles stay inside, in the preview and the render.",
+      "reset": "Reset",
+      "save": "Save for this video",
+      "saved": "Safe zone saved.",
+      "handleTop": "Move top edge",
+      "handleBottom": "Move bottom edge",
+      "handleSide": "Move side edges"
+    }
   },
   "export": {
     "title": "Ready to publish",

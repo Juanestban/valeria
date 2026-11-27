@@ -44,7 +44,7 @@ Reglas:
   · 1080×1920, html/body con background: transparent (va encima del video); #root con data-composition-id="main" data-start="0" data-duration="<s, 1.5-4>" data-width="1080" data-height="1920".
   · Cada elemento animado dentro de un contenedor con class="clip" data-start data-duration (segundos) data-track-index="0".
   · GSAP desde <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>; una timeline pausada registrada como window.__timelines["main"] = tl. Sin Date.now, Math.random, fetch ni timers. Anima transform/opacity, nunca display.
-  · Entrada 0.4 s power2.out, salida 0.35 s power2.in que termina antes del final. Fuente font-family: Inter. Respeta la zona segura (nada en el 20 % inferior ni pegado al borde derecho) y no tapes los captions.
+  · Entrada 0.4 s power2.out, salida 0.35 s power2.in que termina antes del final. Fuente font-family: Inter. Respeta la zona segura (edl.safe si existe; si no, la de la plataforma: márgenes iguales a los lados, ~8 % arriba y ~18 % abajo; nunca la cambies) y no tapes los captions.
 - Al terminar, responde en 2-4 frases qué cambiaste y cuánto dura ahora. Sin markdown.`;
 
 

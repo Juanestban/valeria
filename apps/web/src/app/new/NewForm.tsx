@@ -1,4 +1,5 @@
 'use client';
+import { SafeZone } from '@/components/SafeZone';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -160,10 +161,8 @@ export function NewForm({ defaults }: { defaults: { platform: Platform; caption:
         <div className="card" style={{ padding: 20, borderRadius: 16, display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
           <span className="lbl" style={{ alignSelf: 'flex-start' }}>{t('safe', { platform: tp(platform) })}</span>
           <div style={{ position: 'relative', width: 200, aspectRatio: '9 / 16', borderRadius: 18, background: '#3A2A1E', overflow: 'hidden', border: '1px solid var(--line-2)' }}>
-            <div className="hatch" style={{ left: 0, right: 0, top: 0, height: pct(sz.top) }} />
-            <div className="hatch" style={{ right: 0, top: pct(sz.top), bottom: pct(sz.bottom), width: pct(sz.right) }} />
-            <div className="hatch" style={{ left: 0, right: 0, bottom: 0, height: pct(sz.bottom) }} />
-            <div style={{ position: 'absolute', left: '10%', right: pct(sz.right), bottom: `calc(${pct(sz.bottom)} + 24px)`, textAlign: 'center', fontWeight: 700, fontSize: 15, textTransform: 'uppercase', color: '#FFFFFF', textShadow: '0 2px 8px rgba(0,0,0,.7)' }}>
+            <SafeZone sz={sz} />
+            <div style={{ position: 'absolute', left: pct(sz.side), right: pct(sz.side), bottom: `calc(${pct(sz.bottom)} + 24px)`, textAlign: 'center', fontWeight: 700, fontSize: 15, textTransform: 'uppercase', color: '#FFFFFF', textShadow: '0 2px 8px rgba(0,0,0,.7)' }}>
               esto es <span style={{ color: 'var(--accent)' }}>pasta</span>
             </div>
           </div>

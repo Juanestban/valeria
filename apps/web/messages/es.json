@@ -127,7 +127,7 @@
       "fillersD": "“eh”, “este”, “o sea”, repeticiones"
     },
     "safe": "Zona segura · {platform}",
-    "safeHint": "En rojo, lo que tapa la interfaz de {platform}. Los captions y los textos nunca caen ahí.",
+    "safeHint": "Lo rayado lo tapa la interfaz de {platform}. Los captions y los textos nunca caen ahí; en el editor puedes ajustarla.",
     "plan": "Lo que voy a hacer",
     "steps": {
       "1": "Transcribo una vez",
@@ -202,7 +202,22 @@
     "noPreview": "El preview aparece cuando termine el plan de edición.",
     "zooms": "Zoom",
     "titles": "Títulos",
-    "transitions": "Transiciones"
+    "transitions": "Transiciones",
+    "safeZone": {
+      "start": "Punto de partida",
+      "custom": "Personalizada",
+      "top": "Arriba",
+      "bottom": "Abajo",
+      "side": "Lados",
+      "area": "Área útil: {w} % × {h} %",
+      "hint": "Arrastra los bordes verdes o escribe los márgenes. Los captions y los títulos se colocan dentro, en el preview y en el render.",
+      "reset": "Restablecer",
+      "save": "Guardar para este video",
+      "saved": "Zona segura guardada.",
+      "handleTop": "Mover borde superior",
+      "handleBottom": "Mover borde inferior",
+      "handleSide": "Mover bordes laterales"
+    }
   },
   "export": {
     "title": "Listo para publicar",

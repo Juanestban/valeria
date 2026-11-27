@@ -33,14 +33,23 @@ export interface Edl {
   graphics?: { atMs: number; name: string; durationMs?: number }[];
   /** Encuadre al recortar un video horizontal a 9:16: 0 = borde izquierdo, 0.5 = centro, 1 = borde derecho. */
   reframe?: { x: number; track?: { atMs: number; x: number }[] }; // track: encuadre por tiempo del original (cara detectada)
+  /** Zona segura elegida por el usuario para este video; sin ella vale la de la plataforma. */
+  safe?: Safe;
 }
 
-export const PLATFORMS: Record<Platform, { label: string; maxMs: number; safe: { top: number; bottom: number; right: number } }> = {
+/** Márgenes de la zona segura en fracción de la altura (top/bottom) y del ancho (side, igual a cada lado: queda centrada). */
+export interface Safe { top: number; bottom: number; side: number }
+
+export const PLATFORMS: Record<Platform, { label: string; maxMs: number; safe: Safe }> = {
   // shortcut: zonas seguras aproximadas (fracción de la altura/ancho); medir contra la UI real de cada app.
-  shorts: { label: 'YouTube Shorts', maxMs: 180_000, safe: { top: 0.08, bottom: 0.18, right: 0.14 } },
-  reels: { label: 'Instagram Reels', maxMs: 180_000, safe: { top: 0.1, bottom: 0.22, right: 0.12 } },
-  tiktok: { label: 'TikTok', maxMs: 600_000, safe: { top: 0.08, bottom: 0.2, right: 0.16 } },
+  shorts: { label: 'YouTube Shorts', maxMs: 180_000, safe: { top: 0.07, bottom: 0.16, side: 0.05 } },
+  reels: { label: 'Instagram Reels', maxMs: 180_000, safe: { top: 0.08, bottom: 0.18, side: 0.05 } },
+  tiktok: { label: 'TikTok', maxMs: 600_000, safe: { top: 0.07, bottom: 0.18, side: 0.06 } },
 };
+
+export const SAFE_MAX = 0.4;
+export const isSafe = (v: Safe) => (['top', 'bottom', 'side'] as const).every((k) => typeof v[k] === 'number' && v[k] >= 0 && v[k] <= SAFE_MAX);
+export const safeOf = (e: Pick<Edl, 'platform' | 'safe'>): Safe => e.safe ?? PLATFORMS[e.platform].safe;
 
 /** Lo que queda al quitar los silencios, con un margen para no cortar sílabas. */
 export function keepFromSilences(durationMs: number, silences: Range[], padMs = 120, minKeepMs = 200): Range[] {
@@ -139,6 +148,7 @@ export function parseEdl(json: unknown): Edl {
   if (e.reframe && !(e.reframe.x >= 0 && e.reframe.x <= 1)) fail('reframe.x');
   for (const p of e.reframe?.track ?? []) if (!(p.x >= 0 && p.x <= 1 && Number.isFinite(p.atMs))) fail('reframe.track');
   for (const g of e.graphics ?? []) if (!(Number.isFinite(g.atMs) && /^[a-z0-9-]{1,40}$/.test(g.name))) fail(`graphics ${JSON.stringify(g)}`);
+  if (e.safe && !isSafe(e.safe)) fail('safe');
   return e;
 }
 
