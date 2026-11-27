@@ -46,7 +46,7 @@ a { color: inherit; }
 .pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
 .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .s-done { background: var(--ok-bg); color: var(--ok); } .s-running { background: var(--warn-bg); color: var(--warn); }
-.s-pending { background: var(--info-bg); color: var(--info); } .s-error { background: var(--err-bg); color: var(--err); }
+.s-pending { background: var(--info-bg); color: var(--info); } .s-waiting { background: var(--warn-bg); color: var(--warn); } .s-error { background: var(--err-bg); color: var(--err); }
 .lbl { font-size: 12px; color: var(--muted-2); letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
 .card { padding: 18px 20px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
 .h1 { margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }

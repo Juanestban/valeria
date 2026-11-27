@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildContext, findFillers, fmt, toSentences } from './context.ts';
+import { buildContext, withPrompt, findFillers, fmt, toSentences } from './context.ts';
 
 const w = (text: string, startMs: number, endMs: number) => ({ text, startMs, endMs });
 
@@ -22,4 +22,11 @@ test('muletillas y context.md', () => {
   assert.match(md, /## Transcripción\n\[00:00\.000–00:00\.900\] Eh, pasta este/);
   assert.match(md, /## Silencios \(1 · 0\.1 s\)/);
   assert.match(md, /## Posibles muletillas \(2\)/);
+});
+
+test('withPrompt cambia solo el pedido del usuario', () => {
+  const md = '# x\n\n## Pedido del usuario\nviejo\nmás\n\n## Transcripción\n[00:00.000–00:01.000] hola';
+  const out = withPrompt(md, 'Gancho: nuevo');
+  assert.match(out, /## Pedido del usuario\nGancho: nuevo\n\n## Transcripción\n\[00:00/);
+  assert.doesNotMatch(out, /viejo/);
 });

@@ -44,11 +44,12 @@ export function Progress({ id, initial }: { id: string; initial: Snapshot }) {
       <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(overall * 100)} style={{ height: 8, borderRadius: 4, background: 'var(--panel-2)', overflow: 'hidden' }}>
         <div className={running ? 'stripe' : ''} style={{ height: '100%', width: `${overall * 100}%`, background: running ? undefined : failed ? 'var(--err)' : 'var(--accent)', transition: 'width .4s' }} />
       </div>
+      {stages.find((s) => s.name === 'idea')?.status === 'waiting' && <IdeaCard id={id} />}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' }}>
         <section aria-label={t('editor.stages')} className="card" style={{ flex: '999 1 460px', minWidth: 0, padding: '8px 24px' }}>
           <ol style={{ margin: 0, padding: 0, listStyle: 'none' }}>
             {stages.map((s, i) => {
-              const color = { done: 'var(--ok)', running: 'var(--warn)', error: 'var(--err)', pending: 'var(--muted-2)' }[s.status];
+              const color = { done: 'var(--ok)', running: 'var(--warn)', waiting: 'var(--warn)', error: 'var(--err)', pending: 'var(--muted-2)' }[s.status];
               const time = s.started_at ? secs((s.ended_at ?? now) - s.started_at) : '';
               return (
                 <li key={s.name} style={{ display: 'flex', gap: 16, padding: '18px 0', borderBottom: i < stages.length - 1 ? '1px solid var(--line)' : 0 }}>
@@ -102,5 +103,50 @@ export function Progress({ id, initial }: { id: string; initial: Snapshot }) {
         </aside>
       </div>
     </>
+  );
+}
+
+/** Etapa Idea: la propuesta de Valeria, editable, y la decisión del usuario antes del plan. */
+function IdeaCard({ id }: { id: string }) {
+  const t = useTranslations('idea');
+  const [idea, setIdea] = useState<{ original: string; suggestion: string } | null>(null);
+  const [text, setText] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    fetch(`/api/projects/${id}/idea`).then((r) => r.json()).then((d) => { if (d) { setIdea(d); setText(d.suggestion); } });
+  }, [id]);
+  const choose = async (action: 'accept' | 'original' | 'regenerate') => {
+    setSending(true); setError(false);
+    const r = await fetch(`/api/projects/${id}/idea`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, prompt: text }) });
+    if (!r.ok) { setError(true); setSending(false); }
+  };
+  return (
+    <section aria-labelledby="idea-t" className="card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <h2 id="idea-t" style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>{t('title')}</h2>
+        <p style={{ margin: 0, fontSize: 14, color: 'var(--muted)', lineHeight: 1.5, maxWidth: '70ch' }}>{t('sub')}</p>
+      </div>
+      {!idea ? <p style={{ margin: 0, color: 'var(--muted)' }}>{t('loading')}</p> : (
+        <>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '12px 14px', borderRadius: 12, background: 'var(--bg)' }}>
+            <span className="lbl">{t('yours')}</span>
+            <span style={{ fontSize: 14, color: 'var(--text-2)', whiteSpace: 'pre-wrap' }}>{idea.original.trim() || t('empty')}</span>
+          </div>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <span className="lbl">{t('mine')}</span>
+            <textarea className="textarea" rows={12} value={text} onChange={(e) => setText(e.target.value)} disabled={sending} style={{ lineHeight: 1.6, resize: 'vertical' }} />
+          </label>
+          {error && <p role="alert" style={{ margin: 0, color: 'var(--err)', fontSize: 14 }}>{t('error')}</p>}
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="btn" disabled={sending} onClick={() => choose('regenerate')}>{t('regenerate')}</button>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button type="button" className="btn" disabled={sending} onClick={() => choose('original')}>{t('original')}</button>
+              <button type="button" className="btn pri" disabled={sending || !text.trim()} onClick={() => choose('accept')}>{t('accept')}</button>
+            </div>
+          </div>
+        </>
+      )}
+    </section>
   );
 }

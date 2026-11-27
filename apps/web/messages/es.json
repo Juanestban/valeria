@@ -41,6 +41,7 @@
     "upload": "Subida",
     "transcribe": "Transcripción",
     "context": "Contexto",
+    "idea": "Idea",
     "plan": "Plan de edición",
     "preview": "Preview",
     "render": "Render final",
@@ -48,7 +49,8 @@
       "pending": "En cola",
       "running": "En curso",
       "done": "Listo",
-      "error": "Error"
+      "error": "Error",
+      "waiting": "Te toca"
     },
     "tool": {
       "upload": "archivo local",
@@ -56,7 +58,8 @@
       "context": "ffmpeg silencedetect · context.md",
       "plan": "Agent SDK · edl.json",
       "preview": "Remotion Player",
-      "render": "Remotion · H.264"
+      "render": "Remotion · H.264",
+      "idea": "Agent SDK · idea.json"
     }
   },
   "projects": {
@@ -274,7 +277,8 @@
       "plan": "Plan de edición",
       "revise": "Cambios por chat",
       "simple": "Tareas simples",
-      "describe": "Descripción"
+      "describe": "Descripción",
+      "idea": "Idea"
     }
   },
   "settings": {
@@ -320,5 +324,17 @@
     "back": "Volver",
     "minutesAgo": "hace {n} min",
     "loading": "Cargando…"
+  },
+  "idea": {
+    "title": "Mejoré tu idea para que el reel enganche",
+    "sub": "Leí la transcripción completa. Ajusta la propuesta si quieres y empiezo a editar con ella.",
+    "yours": "Tu idea",
+    "empty": "(no escribiste ninguna)",
+    "mine": "Mi propuesta · editable",
+    "regenerate": "Proponer otra",
+    "original": "Usar mi idea original",
+    "accept": "Editar con esta propuesta",
+    "loading": "Cargando la propuesta…",
+    "error": "No pude guardar tu elección. Intenta otra vez."
   }
 }

@@ -3,10 +3,10 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { DB_PATH, projectDir } from './paths.ts';
 
-export const STAGES = ['upload', 'transcribe', 'context', 'plan', 'preview', 'render'] as const;
+export const STAGES = ['upload', 'transcribe', 'context', 'idea', 'plan', 'preview', 'render'] as const;
 export type StageName = (typeof STAGES)[number];
-export type StageStatus = 'pending' | 'running' | 'done' | 'error';
-export type JobKind = 'prepare' | 'plan' | 'revise' | 'render';
+export type StageStatus = 'pending' | 'running' | 'waiting' | 'done' | 'error'; // waiting: espera una decisión del usuario
+export type JobKind = 'prepare' | 'suggest' | 'plan' | 'revise' | 'render';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS projects (
@@ -121,7 +121,7 @@ export const listProjects = () => getDb().prepare('SELECT * FROM projects ORDER 
 export const getStages = (id: string) =>
   getDb().prepare(`SELECT * FROM stages WHERE project_id = ? ORDER BY CASE name ${STAGES.map((s, i) => `WHEN '${s}' THEN ${i}`).join(' ')} END`).all(id) as unknown as StageRow[];
 
-export function updateProject(id: string, fields: Partial<Pick<ProjectRow, 'duration_ms' | 'width' | 'height' | 'fps' | 'output_ms' | 'title'>>) {
+export function updateProject(id: string, fields: Partial<Pick<ProjectRow, 'duration_ms' | 'width' | 'height' | 'fps' | 'output_ms' | 'title' | 'prompt'>>) {
   const keys = Object.keys(fields);
   if (!keys.length) return;
   getDb().prepare(`UPDATE projects SET ${keys.map((k) => `${k} = ?`).join(', ')}, updated_at = ? WHERE id = ?`)

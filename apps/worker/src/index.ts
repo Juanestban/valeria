@@ -3,8 +3,9 @@ import { runEditor } from './agent.ts';
 import { describe } from './describe.ts';
 import { prepare } from './prepare.ts';
 import { render } from './render.ts';
+import { suggest } from './suggest.ts';
 
-const STAGE_OF = { prepare: 'transcribe', plan: 'plan', revise: 'plan', render: 'render' } as const satisfies Record<string, StageName>;
+const STAGE_OF = { prepare: 'transcribe', suggest: 'idea', plan: 'plan', revise: 'plan', render: 'render' } as const satisfies Record<string, StageName>;
 
 getDb();
 requeueStale(); // jobs que quedaron a medias si el worker murió
@@ -19,6 +20,7 @@ setInterval(async () => {
   const payload = JSON.parse(job.payload) as { message?: string };
   try {
     if (job.kind === 'prepare') await prepare(job.project_id);
+    else if (job.kind === 'suggest') await suggest(job.project_id);
     else if (job.kind === 'plan') await runEditor(job.project_id);
     else if (job.kind === 'revise') await runEditor(job.project_id, payload.message);
     else if (job.kind === 'render') {

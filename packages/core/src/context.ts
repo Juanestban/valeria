@@ -35,6 +35,10 @@ export function findFillers(words: Word[]): (Range & { text: string })[] {
   return words.filter((w) => FILLERS.includes(norm(w.text))).map((w) => ({ startMs: w.startMs, endMs: w.endMs, text: w.text.trim() }));
 }
 
+/** Cambia el pedido del usuario en un context.md ya escrito (al aceptar la Idea), sin tocar la transcripción. */
+export const withPrompt = (md: string, prompt: string) =>
+  md.replace(/(## Pedido del usuario\n)[\s\S]*?(\n\n## Transcripción)/, (_m, a: string, b: string) => `${a}${prompt.trim() || '(sin indicaciones)'}${b}`);
+
 export function buildContext(i: {
   title: string; prompt: string; platform: string; language: string;
   durationMs: number; width: number; height: number; fps: number;

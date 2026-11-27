@@ -41,6 +41,7 @@
     "upload": "Upload",
     "transcribe": "Transcription",
     "context": "Context",
+    "idea": "Idea",
     "plan": "Edit plan",
     "preview": "Preview",
     "render": "Final render",
@@ -48,7 +49,8 @@
       "pending": "Queued",
       "running": "Running",
       "done": "Done",
-      "error": "Error"
+      "error": "Error",
+      "waiting": "Your turn"
     },
     "tool": {
       "upload": "local file",
@@ -56,7 +58,8 @@
       "context": "ffmpeg silencedetect · context.md",
       "plan": "Agent SDK · edl.json",
       "preview": "Remotion Player",
-      "render": "Remotion · H.264"
+      "render": "Remotion · H.264",
+      "idea": "Agent SDK · idea.json"
     }
   },
   "projects": {
@@ -274,7 +277,8 @@
       "plan": "Edit plan",
       "revise": "Chat changes",
       "simple": "Simple tasks",
-      "describe": "Description"
+      "describe": "Description",
+      "idea": "Idea"
     }
   },
   "settings": {
@@ -320,5 +324,17 @@
     "back": "Back",
     "minutesAgo": "{n} min ago",
     "loading": "Loading…"
+  },
+  "idea": {
+    "title": "I improved your idea so the reel hooks",
+    "sub": "I read the full transcript. Tweak the proposal if you like and I'll start editing with it.",
+    "yours": "Your idea",
+    "empty": "(you didn't write one)",
+    "mine": "My proposal · editable",
+    "regenerate": "Suggest another",
+    "original": "Use my original idea",
+    "accept": "Edit with this proposal",
+    "loading": "Loading the proposal…",
+    "error": "I couldn't save your choice. Try again."
   }
 }

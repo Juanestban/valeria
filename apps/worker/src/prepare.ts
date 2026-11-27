@@ -73,5 +73,5 @@ export async function prepare(projectId: string) {
   setStage(projectId, 'context', 'done', `${silences.length} silencios · context.md`, 1);
   log(projectId, `context.md escrito · ${silences.length} silencios`, 'ok');
 
-  enqueue(projectId, 'plan');
+  enqueue(projectId, 'suggest');
 }

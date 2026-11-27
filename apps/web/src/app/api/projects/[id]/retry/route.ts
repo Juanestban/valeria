@@ -1,7 +1,7 @@
 import { enqueue, getStages, resetStages, type JobKind, type StageName } from '@valeria/core';
 import { requireProject } from '@/lib/project';
 
-const JOB: Partial<Record<StageName, JobKind>> = { upload: 'prepare', transcribe: 'prepare', context: 'prepare', plan: 'plan', preview: 'plan', render: 'render' };
+const JOB: Partial<Record<StageName, JobKind>> = { upload: 'prepare', transcribe: 'prepare', context: 'prepare', idea: 'suggest', plan: 'plan', preview: 'plan', render: 'render' };
 
 /** Reintenta desde la etapa que falló. */
 export async function POST(_req: Request, ctx: RouteContext<'/api/projects/[id]/retry'>) {

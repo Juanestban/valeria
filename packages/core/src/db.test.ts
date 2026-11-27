@@ -4,9 +4,9 @@ import { claimJob, createProject, enqueue, finishJob, getDb, getStages, recordUs
 
 getDb(':memory:');
 
-test('proyecto con sus 6 etapas en orden', () => {
+test('proyecto con sus 7 etapas en orden', () => {
   createProject({ id: 'p1', title: 'Pasta', platform: 'shorts', prompt: '', options: {}, sourceFile: 'a.mp4' });
-  assert.deepEqual(getStages('p1').map((s) => s.name), ['upload', 'transcribe', 'context', 'plan', 'preview', 'render']);
+  assert.deepEqual(getStages('p1').map((s) => s.name), ['upload', 'transcribe', 'context', 'idea', 'plan', 'preview', 'render']);
   setStage('p1', 'upload', 'running');
   setStage('p1', 'upload', 'done', 'ok');
   const up = getStages('p1')[0];
