@@ -15,7 +15,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 - [x] Subida de video + prompt + preset de plataforma
 - [x] Transcripción única → `transcript.json` + `context.md`
 - [x] Detección de silencios (ffmpeg) → cortes en el EDL
-- [~] Agente Valeria (Agent SDK) que escribe/modifica el EDL — verificado con Opus 5.5; Fable 5.2 pide créditos de uso (decisión del usuario)
+- [x] Agente Valeria (Agent SDK) que escribe/modifica el EDL — Opus 5.5 por defecto (ADR 0017); Fable 5.2 elegible con créditos
 - [x] Captions palabra resaltada con pop (+ presets)
 - [x] Preview con Remotion Player + chat de iteración
 - [x] Render final MP4 con zona segura por plataforma

@@ -4,7 +4,7 @@ Valeria es un agente local de edición de video vertical (YouTube Shorts, Instag
 
 - Contexto completo: `docs/decisions.md` (log del grilling), `docs/adr/` (decisiones), `docs/ROADMAP.md` (fases y estado).
 - Stack: monorepo pnpm — `apps/web` (Next.js + React + TS), `apps/worker` (cola SQLite), `packages/video` (Remotion + HyperFrames), `packages/core` (EDL, DB, prompts). Todo corre local.
-- Modelos: edición creativa con `claude-fable-5-2` vía Claude Agent SDK (suscripción del usuario, sin API key). Tareas triviales con `claude-haiku-5-5`. Lo mecánico (silencios, transcripción) sin LLM.
+- Modelos: edición creativa con `claude-opus-5-5` por defecto (Fable 5.2 elegible en Ajustes si el plan tiene créditos; ADR 0017) vía Claude Agent SDK (suscripción del usuario, sin API key). Tareas triviales con `claude-haiku-5-5`. Lo mecánico (silencios, transcripción) sin LLM.
 
 ## Reglas obligatorias
 

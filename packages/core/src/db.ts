@@ -197,7 +197,7 @@ export function usageBy(group: 'day' | 'stage' | 'model' | 'project', since = 0,
 
 /** Ajustes de la app (clave → JSON). */
 export const SETTING_DEFAULTS = {
-  editorModel: 'claude-fable-5-2', simpleModel: 'claude-haiku-5-5', audioLanguage: 'auto',
+  editorModel: 'claude-opus-5-5', simpleModel: 'claude-haiku-5-5', audioLanguage: 'auto',
   platform: 'shorts', captionPreset: 'pop', silenceDb: -35, silenceMinMs: 400,
 };
 export type Settings = typeof SETTING_DEFAULTS;

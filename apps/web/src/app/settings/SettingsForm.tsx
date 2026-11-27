@@ -40,7 +40,7 @@ export function SettingsForm({ initial, storageDir, storageMb }: { initial: Sett
       <section className="card" style={{ padding: '8px 24px' }}>
         <h2 className="lbl" style={{ margin: '16px 0 4px' }}>{t('settings.models')}</h2>
         <Row title={t('settings.conn')} detail={t('settings.connD')}><span className="pill s-done"><span className="dot" />{t('settings.connOk')}</span></Row>
-        <Row title={t('settings.editor')} detail={t('settings.editorD')}>{select('editorModel', t('settings.editor'), ['claude-fable-5-2', 'claude-opus-5-5', 'claude-sonnet-5-5'].map((v) => ({ value: v, label: v })))}</Row>
+        <Row title={t('settings.editor')} detail={t('settings.editorD')}>{select('editorModel', t('settings.editor'), ['claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-5-5'].map((v) => ({ value: v, label: v })))}</Row>
         <Row title={t('settings.simple')} detail={t('settings.simpleD')}>{select('simpleModel', t('settings.simple'), ['claude-haiku-5-5', 'claude-sonnet-5-5'].map((v) => ({ value: v, label: v })))}</Row>
       </section>
       <section className="card" style={{ padding: '8px 24px' }}>

@@ -1,5 +1,7 @@
 # 0002 — Fable 5.2 como editora; EDL en JSON y render determinista
 
+> Modelo por defecto reemplazado por Opus 5.5 en ADR 0017; el resto sigue vigente.
+
 - Estado: aceptado · 2026-11-26
 
 ## Decisión
