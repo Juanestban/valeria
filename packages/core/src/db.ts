@@ -191,12 +191,13 @@ const SUMS = `COUNT(*) calls, COALESCE(SUM(input_tokens),0) input, COALESCE(SUM(
 /** Totales de uso desde `since` (ms epoch), agrupados opcionalmente. */
 export function usageTotals(since = 0, projectId?: string) {
   const where = projectId ? 'WHERE created_at >= ? AND project_id = ?' : 'WHERE created_at >= ?';
-  return getDb().prepare(`SELECT ${SUMS} FROM usage ${where}`).get(...(projectId ? [since, projectId] : [since])) as unknown as UsageTotals;
+  // node:sqlite da filas sin prototipo: copiarlas para poder pasarlas a Client Components.
+  return { ...getDb().prepare(`SELECT ${SUMS} FROM usage ${where}`).get(...(projectId ? [since, projectId] : [since])) } as unknown as UsageTotals;
 }
 export function usageBy(group: 'day' | 'stage' | 'model' | 'project', since = 0, projectId?: string) {
   const key = { day: "date(created_at/1000,'unixepoch','localtime')", stage: 'stage', model: 'model', project: 'project_id' }[group];
   const where = projectId ? 'WHERE created_at >= ? AND project_id = ?' : 'WHERE created_at >= ?';
-  return getDb().prepare(`SELECT ${key} key, ${SUMS} FROM usage ${where} GROUP BY key ORDER BY key`).all(...(projectId ? [since, projectId] : [since])) as unknown as (UsageTotals & { key: string })[];
+  return getDb().prepare(`SELECT ${key} key, ${SUMS} FROM usage ${where} GROUP BY key ORDER BY key`).all(...(projectId ? [since, projectId] : [since])).map((r) => ({ ...r })) as unknown as (UsageTotals & { key: string })[];
 }
 
 /** Ajustes de la app (clave → JSON). */

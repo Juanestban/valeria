@@ -62,3 +62,8 @@ test('isBusy solo con jobs en cola o corriendo', () => {
   getDb().prepare("UPDATE jobs SET status='done' WHERE project_id='busy1'").run();
   assert.equal(isBusy('busy1'), false);
 });
+
+test('usageTotals y usageBy devuelven objetos planos (Server → Client Components)', () => {
+  assert.equal(Object.getPrototypeOf(usageTotals()), Object.prototype);
+  for (const r of usageBy('model')) assert.equal(Object.getPrototypeOf(r), Object.prototype);
+});
