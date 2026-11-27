@@ -73,7 +73,21 @@
     "ready": "Listos",
     "failed": "Con error",
     "latest": "Lo último: {title} quedó en {dur}.",
-    "seeResult": "Ver resultado"
+    "seeResult": "Ver resultado",
+    "options": "Opciones de {title}",
+    "open": "Abrir",
+    "delete": "Borrar proyecto…",
+    "busy": "Espera a que termine el proceso en curso",
+    "deleteTitle": "¿Borrar «{title}»?",
+    "deleteIntro": "Se borran de esta Mac:",
+    "deleteA": "el video original y el render final",
+    "deleteB": "la transcripción y el plan de edición",
+    "deleteC": "la conversación con Valeria",
+    "deleteKeep": "Las métricas de consumo se conservan. No se puede deshacer.",
+    "cancel": "Cancelar",
+    "confirmDelete": "Borrar",
+    "deleted": "Borré «{title}»",
+    "deleteError": "No pude borrar: {msg}"
   },
   "new": {
     "title": "Nuevo video",

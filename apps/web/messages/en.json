@@ -73,7 +73,21 @@
     "ready": "Ready",
     "failed": "Failed",
     "latest": "Latest: {title} came out at {dur}.",
-    "seeResult": "See result"
+    "seeResult": "See result",
+    "options": "Options for {title}",
+    "open": "Open",
+    "delete": "Delete project…",
+    "busy": "Wait for the current job to finish",
+    "deleteTitle": "Delete “{title}”?",
+    "deleteIntro": "This removes from this Mac:",
+    "deleteA": "the original video and the final render",
+    "deleteB": "the transcript and the edit plan",
+    "deleteC": "the conversation with Valeria",
+    "deleteKeep": "Usage metrics are kept. This can't be undone.",
+    "cancel": "Cancel",
+    "confirmDelete": "Delete",
+    "deleted": "Deleted “{title}”",
+    "deleteError": "Couldn't delete: {msg}"
   },
   "new": {
     "title": "New video",

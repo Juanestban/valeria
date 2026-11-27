@@ -1,15 +1,15 @@
 {
   "CLAUDE.md": {
-    "mtime": 1795722234.1956398,
-    "seen": 1795722416.136086,
-    "ast_hash": "face5506e6f7b46b0a210cf232b0fa00",
-    "semantic_hash": "face5506e6f7b46b0a210cf232b0fa00"
+    "mtime": 1795741015.4416869,
+    "seen": 1795741032.504289,
+    "ast_hash": "2f79faa8717f205584042a15661bd958",
+    "semantic_hash": ""
   },
   "docs/ROADMAP.md": {
-    "mtime": 1795730288.1219876,
-    "seen": 1795730475.909765,
-    "ast_hash": "4183485eccc7e3b49aa7e3f804f28543",
-    "semantic_hash": "4183485eccc7e3b49aa7e3f804f28543"
+    "mtime": 1795741025.0251958,
+    "seen": 1795741032.504292,
+    "ast_hash": "a6b90ba092951293604afd461982320e",
+    "semantic_hash": ""
   },
   "docs/adr/0001-local-agent-sdk-subscription.md": {
     "mtime": 1795722276.3082592,
@@ -18,10 +18,10 @@
     "semantic_hash": "bb9dc471faa81a1c993b4a49194650a1"
   },
   "docs/adr/0002-fable-editor-edl.md": {
-    "mtime": 1795722276.31017,
-    "seen": 1795722416.136093,
-    "ast_hash": "6c686f0a20e31076db82f790ae707612",
-    "semantic_hash": "6c686f0a20e31076db82f790ae707612"
+    "mtime": 1795741025.0250351,
+    "seen": 1795741032.5042932,
+    "ast_hash": "9f47bc10bd7c8130e887b60e4aafd7d7",
+    "semantic_hash": ""
   },
   "docs/adr/0003-transcribe-once-context-file.md": {
     "mtime": 1795722276.311967,
@@ -156,16 +156,16 @@
     "semantic_hash": "0683c11b816039560d166484ef6f1c8c"
   },
   "packages/core/src/db.test.ts": {
-    "mtime": 1795728338.077722,
-    "seen": 1795729460.5401468,
-    "ast_hash": "7c84763ac4baff4048e70b5aa85ca111",
-    "semantic_hash": "7c84763ac4baff4048e70b5aa85ca111"
+    "mtime": 1795741015.4377599,
+    "seen": 1795741032.5042791,
+    "ast_hash": "a635f6da6475a1f8acb57b9a6892e59b",
+    "semantic_hash": ""
   },
   "packages/core/src/db.ts": {
-    "mtime": 1795728328.312453,
-    "seen": 1795729460.5401468,
-    "ast_hash": "f029a502bf7d2886b2ebf6533d4be21d",
-    "semantic_hash": "f029a502bf7d2886b2ebf6533d4be21d"
+    "mtime": 1795741015.4356322,
+    "seen": 1795741032.50428,
+    "ast_hash": "b7d2c10e081d2c3a1e7ceb16fc83852f",
+    "semantic_hash": ""
   },
   "packages/core/src/edl.test.ts": {
     "mtime": 1795730230.077497,
@@ -420,10 +420,10 @@
     "semantic_hash": "de1489a47c087da69e2823a3fde4f5a5"
   },
   "apps/web/src/app/settings/SettingsForm.tsx": {
-    "mtime": 1795726585.6538045,
-    "seen": 1795726866.725868,
-    "ast_hash": "610d48995cc266e1f3affcb1525dd620",
-    "semantic_hash": "610d48995cc266e1f3affcb1525dd620"
+    "mtime": 1795741015.4397967,
+    "seen": 1795741032.504255,
+    "ast_hash": "ece7537013d5039add94acb8a94bfd0a",
+    "semantic_hash": ""
   },
   "apps/web/src/app/settings/page.tsx": {
     "mtime": 1795726585.6557915,
@@ -492,10 +492,10 @@
     "semantic_hash": "789c0a87e31562378f098b5139ed05c6"
   },
   "README.md": {
-    "mtime": 1795729035.9502335,
-    "seen": 1795729460.540156,
-    "ast_hash": "7932d246fe36c00ec5e60269e2039a7e",
-    "semantic_hash": "7932d246fe36c00ec5e60269e2039a7e"
+    "mtime": 1795741025.0247598,
+    "seen": 1795741032.50429,
+    "ast_hash": "3cc3b746cbee80a09e2fd48041787ff1",
+    "semantic_hash": ""
   },
   "docs/adr/0014-transitions-as-entry-effects.md": {
     "mtime": 1795728582.946737,
@@ -568,5 +568,11 @@
     "seen": 1795730475.909746,
     "ast_hash": "5b8a62212e6290eeb9eb8cd6e3995bf7",
     "semantic_hash": "5b8a62212e6290eeb9eb8cd6e3995bf7"
+  },
+  "docs/adr/0017-opus-default-editor.md": {
+    "mtime": 1795741025.0248752,
+    "seen": 1795741032.5043042,
+    "ast_hash": "be663215905a123322f77cd78fa0e38f",
+    "semantic_hash": ""
   }
 }

@@ -112,6 +112,10 @@ export function deleteProject(id: string) {
   rmSync(projectDir(id), { recursive: true, force: true });
 }
 
+/** Hay un job en cola o corriendo: el worker puede estar escribiendo en la carpeta del proyecto. */
+export const isBusy = (id: string) =>
+  !!getDb().prepare("SELECT 1 FROM jobs WHERE project_id = ? AND status IN ('queued','running') LIMIT 1").get(id);
+
 export const getProject = (id: string) => getDb().prepare('SELECT * FROM projects WHERE id = ?').get(id) as ProjectRow | undefined;
 export const listProjects = () => getDb().prepare('SELECT * FROM projects ORDER BY updated_at DESC').all() as unknown as ProjectRow[];
 export const getStages = (id: string) =>

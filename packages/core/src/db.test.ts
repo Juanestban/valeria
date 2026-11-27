@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { claimJob, createProject, enqueue, finishJob, getDb, getStages, recordUsage, requeueStale, resetStages, setStage, usageBy, usageTotals, getSettings, setSetting, deleteProject, getProject } from './db.ts';
+import { claimJob, createProject, enqueue, finishJob, getDb, getStages, recordUsage, requeueStale, resetStages, setStage, usageBy, usageTotals, getSettings, setSetting, deleteProject, getProject, isBusy } from './db.ts';
 
 getDb(':memory:');
 
@@ -52,4 +52,13 @@ test('deleteProject borra en cascada pero conserva el uso', () => {
   assert.equal(getProject('del1'), undefined);
   assert.equal(getStages('del1').length, 0);
   assert.equal((getDb().prepare("SELECT count(*) n FROM usage WHERE project_id='del1'").get() as { n: number }).n, 1);
+});
+
+test('isBusy solo con jobs en cola o corriendo', () => {
+  createProject({ id: 'busy1', title: 'x', platform: 'shorts', prompt: '', options: {}, sourceFile: 'a.mp4' });
+  assert.equal(isBusy('busy1'), false);
+  enqueue('busy1', 'render');
+  assert.equal(isBusy('busy1'), true);
+  getDb().prepare("UPDATE jobs SET status='done' WHERE project_id='busy1'").run();
+  assert.equal(isBusy('busy1'), false);
 });

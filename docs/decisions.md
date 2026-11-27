@@ -111,3 +111,15 @@ Registro de las sesiones de diseño para retomar el contexto. Lo más reciente v
 3. Cambio de idioma en vivo: o se acepta que el layout sea dinámico (cookie dentro de Suspense) o se usa una ruta `/en`.
 4. Fase 3 (mflux, rembg, Real-ESRGAN): son varios GB de modelos; confirmar antes de descargar.
 5. (Resuelto en la misma sesión: el seguimiento de cara ahora es por corte.)
+
+## 2026-11-26 (noche) — decisiones del usuario y trabajo hasta las 12 a. m.
+
+Respuestas del usuario a los pendientes:
+1. **Editora:** Opus 5.5 por defecto (ADR 0017). Fable 5.2 queda elegible en Ajustes.
+2. **Borrar proyectos:** menú ⋯ en la tarjeta con diálogo de confirmación. Diseño aprobado en el artifact «Borrar proyecto» (https://claude.ai/artifact/Q4JY4g3fS8TU1E2GUucZH5).
+3. **Idioma en vivo:** cookie; las URLs no cambian.
+4. **Fase 3:** todavía no; no descargar modelos.
+
+Hecho:
+- Opus como default; se verificó una subida completa sin override (plan con `claude-opus-5-5`).
+- Borrado: `DELETE /api/projects/[id]` responde 409 si hay un job en cola o corriendo (`isBusy`); menú ⋯ (visible al pasar el mouse, con foco o en pantallas táctiles), `<dialog>` nativo con el foco en Cancelar y un aviso «Borré …». La tarjeta usa un enlace extendido para no anidar el botón dentro del `<a>`.
