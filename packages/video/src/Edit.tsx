@@ -157,6 +157,25 @@ function Graphics({ edl, src }: { edl: Edl; src: string }) {
   );
 }
 
+/** Tomas de apoyo (Muapi) a pantalla completa; van dentro de la gradación para que compartan el look. */
+function Broll({ edl, src }: { edl: Edl; src: string }) {
+  const { fps } = useVideoConfig();
+  return (
+    <>
+      {(edl.broll ?? []).map((b) => {
+        const at = toOutputMs(edl.keep, b.atMs);
+        if (at === null) return null;
+        const file = src.replace(/[^/]*$/, `broll-${b.name}.mp4`);
+        return (
+          <Sequence key={b.name} name={`B-roll ${b.name}`} from={msToFrames(at, fps)} durationInFrames={Math.max(1, msToFrames(b.durationMs, fps))} premountFor={fps}>
+            <Video src={/^(https?:|\/)/.test(file) ? file : staticFile(file)} muted objectFit="cover" style={{ width: '100%', height: '100%' }} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+}
+
 const LOOK_FX: Record<Look, { filter: string; veils: { bg: string; blend: React.CSSProperties['mixBlendMode']; opacity: number }[] }> = {
   none: { filter: '', veils: [] },
   film: { filter: 'contrast(1.06) saturate(0.88) sepia(0.12)', veils: [{ bg: '#1B2A33', blend: 'lighten', opacity: 0.18 }] },
@@ -177,6 +196,7 @@ export const Edit: React.FC<EditProps> = ({ edl, words, src }) => {
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <AbsoluteFill style={{ filter }}>
         <Zoomed edl={edl}><Clips edl={edl} src={src} /></Zoomed>
+        <Broll edl={edl} src={src} />
         {g.warmth !== 0 && (
           <AbsoluteFill style={{ background: g.warmth > 0 ? '#FF9A3C' : '#3C8CFF', mixBlendMode: 'soft-light', opacity: Math.min(1, Math.abs(g.warmth)) * 0.35 }} />
         )}

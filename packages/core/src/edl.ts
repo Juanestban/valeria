@@ -31,6 +31,8 @@ export interface Edl {
   grade: { brightness: number; contrast: number; saturate: number; warmth: number; look?: Look; vignette?: number };
   /** Motion graphics de HyperFrames ya renderizados (WebM con alpha) en gfx-<name>.webm; fuente en gfx/<name>/index.html. */
   graphics?: { atMs: number; name: string; durationMs?: number }[];
+  /** Tomas de apoyo generadas con IA (Muapi, ADR 0023) en broll-<name>.mp4; tapan el video a pantalla completa, el audio sigue. */
+  broll?: { atMs: number; durationMs: number; name: string; prompt: string }[];
   /** Encuadre al recortar un video horizontal a 9:16: 0 = borde izquierdo, 0.5 = centro, 1 = borde derecho. */
   reframe?: { x: number; track?: { atMs: number; x: number }[] }; // track: encuadre por tiempo del original (cara detectada)
   /** Zona segura elegida por el usuario para este video; sin ella vale la de la plataforma. */
@@ -48,6 +50,8 @@ export const PLATFORMS: Record<Platform, { label: string; maxMs: number; safe: S
 };
 
 export const SAFE_MAX = 0.4;
+/** Cada toma generada cuesta créditos de Muapi: tope por video. */
+export const BROLL_MAX = 3;
 export const isSafe = (v: Safe) => (['top', 'bottom', 'side'] as const).every((k) => typeof v[k] === 'number' && v[k] >= 0 && v[k] <= SAFE_MAX);
 export const safeOf = (e: Pick<Edl, 'platform' | 'safe'>): Safe => e.safe ?? PLATFORMS[e.platform].safe;
 
@@ -148,6 +152,10 @@ export function parseEdl(json: unknown): Edl {
   if (e.reframe && !(e.reframe.x >= 0 && e.reframe.x <= 1)) fail('reframe.x');
   for (const p of e.reframe?.track ?? []) if (!(p.x >= 0 && p.x <= 1 && Number.isFinite(p.atMs))) fail('reframe.track');
   for (const g of e.graphics ?? []) if (!(Number.isFinite(g.atMs) && /^[a-z0-9-]{1,40}$/.test(g.name))) fail(`graphics ${JSON.stringify(g)}`);
+  for (const b of e.broll ?? []) {
+    if (!(Number.isFinite(b.atMs) && /^[a-z0-9-]{1,40}$/.test(b.name) && b.durationMs >= 1000 && b.durationMs <= 5000 && typeof b.prompt === 'string' && b.prompt.trim() && b.prompt.length <= 600)) fail(`broll ${b.name}`);
+  }
+  if ((e.broll?.length ?? 0) > BROLL_MAX) fail(`máximo ${BROLL_MAX} tomas de apoyo`);
   if (e.safe && !isSafe(e.safe)) fail('safe');
   return e;
 }
@@ -161,7 +169,7 @@ export function diffEdl(a: Edl, b: Edl): { sign: '+' | '-'; text: string }[] {
     }
   }
   const key = (r: object) => JSON.stringify(r);
-  for (const list of ['keep', 'zooms', 'titles', 'transitions', 'graphics'] as const) {
+  for (const list of ['keep', 'zooms', 'titles', 'transitions', 'graphics', 'broll'] as const) {
     const la = (a[list] ?? []) as object[], lb = (b[list] ?? []) as object[];
     const before = new Set(la.map(key)), after = new Set(lb.map(key));
     for (const r of la) if (!after.has(key(r))) out.push({ sign: '-', text: `${list}: ${key(r)}` });

@@ -12,6 +12,8 @@ function findRoot(from: string): string {
 }
 
 export const ROOT = process.env.VALERIA_ROOT ?? findRoot(process.cwd());
+// Secretos (MUAPI_API_KEY…) en <raíz>/.env.local, ignorado por git: lo cargan igual la web y el worker.
+try { process.loadEnvFile(path.join(ROOT, '.env.local')); } catch { /* no existe: sin integraciones opcionales */ }
 export const STORAGE_DIR = path.join(ROOT, 'storage');
 export const DB_PATH = path.join(STORAGE_DIR, 'valeria.sqlite');
 export const WHISPER_DIR = path.join(ROOT, 'tools', 'whisper');

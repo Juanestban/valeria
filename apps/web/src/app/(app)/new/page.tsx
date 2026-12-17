@@ -8,7 +8,7 @@ import { NewForm } from './NewForm';
 async function Form() {
   await connection();
   const s = getSettings();
-  return <NewForm defaults={{ platform: s.platform as Platform, caption: s.captionPreset as 'pop' }} />;
+  return <NewForm defaults={{ platform: s.platform as Platform, caption: s.captionPreset as 'pop' }} muapi={!!process.env.MUAPI_API_KEY} />;
 }
 
 export default async function Page() {

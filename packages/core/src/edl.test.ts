@@ -92,3 +92,12 @@ test('zona segura: la del video o la de la plataforma, y validada', () => {
   assert.equal(parseEdl({ ...ok, safe: { top: 0.05, bottom: 0.12, side: 0.04 } }).safe?.side, 0.04);
   assert.throws(() => parseEdl({ ...ok, safe: { top: 0.9, bottom: 0.1, side: 0 } }));
 });
+
+test('parseEdl valida broll y su tope', () => {
+  const base = defaultEdl({ file: 'a.mp4', durationMs: 10_000, width: 1080, height: 1920, fps: 30 }, 'shorts', [{ startMs: 0, endMs: 10_000 }]);
+  const b = (name: string, durationMs = 3000) => ({ atMs: 1000, durationMs, name, prompt: 'city at night, slow dolly' });
+  assert.equal(parseEdl({ ...base, broll: [b('ok')] }).broll?.length, 1);
+  assert.throws(() => parseEdl({ ...base, broll: [b('Mal Nombre')] }), /broll/);
+  assert.throws(() => parseEdl({ ...base, broll: [b('largo', 9000)] }), /broll/);
+  assert.throws(() => parseEdl({ ...base, broll: [b('a'), b('b'), b('c'), b('d')] }), /máximo/);
+});

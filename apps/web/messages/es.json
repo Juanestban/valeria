@@ -131,7 +131,10 @@
       "silences": "Cortar silencios",
       "silencesD": "umbral −35 dB · mínimo 400 ms",
       "fillers": "Quitar muletillas",
-      "fillersD": "“eh”, “este”, “o sea”, repeticiones"
+      "fillersD": "“eh”, “este”, “o sea”, repeticiones",
+      "cinematic": "Look cinematográfico",
+      "cinematicAi": "Gradación de cine y hasta 3 tomas de apoyo generadas con IA (Muapi, consume créditos).",
+      "cinematicLocal": "Gradación de cine. Añade MUAPI_API_KEY en .env.local para tomas generadas con IA."
     },
     "safe": "Zona segura · {platform}",
     "safeHint": "Lo rayado lo tapa la interfaz de {platform}. Los captions y los textos nunca caen ahí; en el editor puedes ajustarla.",
@@ -423,5 +426,64 @@
     "body": "La página que buscas no existe o el proyecto se borró.",
     "projects": "Ir a mis proyectos",
     "home": "Volver al inicio"
+  },
+  "highlights": {
+    "sub": "Sube un live o cualquier video largo. Valeria lo transcribe una vez, encuentra los mejores momentos y los deja como shorts en 9:16 con captions, listos para revisar y publicar.",
+    "yours": "Tus videos largos",
+    "drop": "Arrastra aquí tu video largo o elige un archivo",
+    "dropHint": "MP4, MOV, MKV o WebM. Puede durar horas.",
+    "titleLabel": "Título",
+    "analyze": "Buscar los mejores momentos",
+    "uploading": "Subiendo {pct} %",
+    "needVideo": "Elige un video primero.",
+    "uploadError": "No pude subir el video: {msg}",
+    "network": "sin conexión con Valeria",
+    "state": {
+      "failed": "Con error",
+      "transcribe": "Transcribiendo",
+      "context": "Preparando",
+      "idea": "Buscando momentos",
+      "plan": "Recortando shorts",
+      "upload": "Subiendo",
+      "preview": "Generando tomas",
+      "render": "Renderizando",
+      "found": "{count} momentos · {cut} shorts",
+      "queued": "En cola"
+    },
+    "status": "Estado del análisis",
+    "source": "Video original",
+    "step": {
+      "transcribe": "Transcripción",
+      "context": "Silencios y contexto",
+      "idea": "Momentos"
+    },
+    "stepStatus": {
+      "done": "listo",
+      "running": "en curso",
+      "pending": "en espera",
+      "waiting": "en espera",
+      "error": "error"
+    },
+    "retry": "Reintentar",
+    "analyzing": "Valeria está escuchando el video. En un live de horas la transcripción tarda varios minutos; puedes cerrar esta página y volver.",
+    "where": "Dónde están los momentos",
+    "whereHint": "Altura = energía de la voz · azul = momento propuesto",
+    "options": "Opciones de salida",
+    "forAll": "Para todos los shorts:",
+    "captionStyle": "Estilo de captions",
+    "crop": "Encuadre 9:16 que sigue la cara",
+    "cinematic": "Look cinematográfico",
+    "cinematicAi": "(gradación + tomas de apoyo con IA, consume créditos de Muapi)",
+    "cinematicLocal": "(gradación de color; añade MUAPI_API_KEY para tomas con IA)",
+    "preview": "Vista previa: {hook}",
+    "score": "Puntaje {n} de 100",
+    "openShort": "Abrir short",
+    "included": "Incluido",
+    "include": "Incluir",
+    "scoreHint": "Puntaje 0–100 según Claude: gancho en los primeros 3 s, que se entienda solo y que tenga cierre. La energía de la voz se usa como pista.",
+    "selected": "{n} de {total} seleccionados · ~{min} min de shorts",
+    "prepare": "{n, plural, =0 {Elige momentos} one {Preparar # short} other {Preparar # shorts}}",
+    "preparing": "Recortando…",
+    "prepareError": "No pude preparar los shorts: {msg}"
   }
 }

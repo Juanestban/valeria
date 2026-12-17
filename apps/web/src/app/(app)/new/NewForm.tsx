@@ -12,7 +12,7 @@ const PALETTES = { warm: ['#E8A04A', '#C2452D', '#F3E3C3'], cold: ['#4C8DD6', '#
 export const CAPTIONS = { pop: { tt: 'uppercase', hl: '#D4FF3F', bg: 'transparent' }, frase: { tt: 'none', hl: '#FFFFFF', bg: 'transparent' }, clasico: { tt: 'none', hl: '#FFFFFF', bg: 'transparent' }, karaoke: { tt: 'uppercase', hl: '#0D0E10', bg: '#D4FF3F' } } as const;
 const pct = (n: number) => `${n * 100}%`;
 
-export function NewForm({ defaults }: { defaults: { platform: Platform; caption: keyof typeof CAPTIONS } }) {
+export function NewForm({ defaults, muapi }: { defaults: { platform: Platform; caption: keyof typeof CAPTIONS }; muapi: boolean }) {
   const t = useTranslations('new');
   const tp = useTranslations('platform');
   const tc = useTranslations('captions');
@@ -28,6 +28,7 @@ export function NewForm({ defaults }: { defaults: { platform: Platform; caption:
   const [caption, setCaption] = useState<keyof typeof CAPTIONS>(defaults.caption);
   const [cutSilences, setCutSilences] = useState(true);
   const [removeFillers, setRemoveFillers] = useState(true);
+  const [cinematic, setCinematic] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState('');
 
@@ -45,7 +46,7 @@ export function NewForm({ defaults }: { defaults: { platform: Platform; caption:
     if (!file) { setError(t('needVideo')); return; }
     const meta = {
       name: file.name, title, prompt, platform,
-      options: { emotions: emotions.map((e) => t(`emotions.${e}`)), palette: palette === 'auto' ? '' : t(`palettes.${palette}`), captionPreset: caption, cutSilences, removeFillers },
+      options: { emotions: emotions.map((e) => t(`emotions.${e}`)), palette: palette === 'auto' ? '' : t(`palettes.${palette}`), captionPreset: caption, cutSilences, removeFillers, cinematic },
     };
     // XHR y no fetch: necesitamos el progreso de subida.
     const xhr = new XMLHttpRequest();
@@ -66,6 +67,7 @@ export function NewForm({ defaults }: { defaults: { platform: Platform; caption:
   const toggles = [
     { name: t('cut.silences'), detail: t('cut.silencesD'), on: cutSilences, set: setCutSilences },
     { name: t('cut.fillers'), detail: t('cut.fillersD'), on: removeFillers, set: setRemoveFillers },
+    { name: t('cut.cinematic'), detail: t(muapi ? 'cut.cinematicAi' : 'cut.cinematicLocal'), on: cinematic, set: setCinematic },
   ];
 
   return (

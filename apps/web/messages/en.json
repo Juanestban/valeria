@@ -131,7 +131,10 @@
       "silences": "Cut silences",
       "silencesD": "−35 dB threshold · 400 ms minimum",
       "fillers": "Remove filler words",
-      "fillersD": "“uh”, “like”, “you know”, repetitions"
+      "fillersD": "“uh”, “like”, “you know”, repetitions",
+      "cinematic": "Cinematic look",
+      "cinematicAi": "Film grading and up to 3 AI-generated B-roll shots (Muapi, uses credits).",
+      "cinematicLocal": "Film grading. Add MUAPI_API_KEY to .env.local for AI-generated shots."
     },
     "safe": "Safe zone · {platform}",
     "safeHint": "The striped area is covered by {platform}'s interface. Captions and text never land there; you can adjust it in the editor.",
@@ -423,5 +426,64 @@
     "body": "The page you are looking for does not exist or the project was deleted.",
     "projects": "Go to my projects",
     "home": "Back to home"
+  },
+  "highlights": {
+    "sub": "Upload a live stream or any long video. Valeria transcribes it once, finds the best moments and turns them into 9:16 shorts with captions, ready to review and post.",
+    "yours": "Your long videos",
+    "drop": "Drop your long video here or choose a file",
+    "dropHint": "MP4, MOV, MKV or WebM. It can be hours long.",
+    "titleLabel": "Title",
+    "analyze": "Find the best moments",
+    "uploading": "Uploading {pct}%",
+    "needVideo": "Choose a video first.",
+    "uploadError": "I couldn't upload the video: {msg}",
+    "network": "no connection to Valeria",
+    "state": {
+      "failed": "Failed",
+      "transcribe": "Transcribing",
+      "context": "Preparing",
+      "idea": "Finding moments",
+      "plan": "Cutting shorts",
+      "upload": "Uploading",
+      "preview": "Generating shots",
+      "render": "Rendering",
+      "found": "{count} moments · {cut} shorts",
+      "queued": "Queued"
+    },
+    "status": "Analysis status",
+    "source": "Original video",
+    "step": {
+      "transcribe": "Transcript",
+      "context": "Silences and context",
+      "idea": "Moments"
+    },
+    "stepStatus": {
+      "done": "done",
+      "running": "running",
+      "pending": "waiting",
+      "waiting": "waiting",
+      "error": "error"
+    },
+    "retry": "Retry",
+    "analyzing": "Valeria is listening to the video. For an hours-long live the transcript takes several minutes; you can close this page and come back.",
+    "where": "Where the moments are",
+    "whereHint": "Height = voice energy · blue = proposed moment",
+    "options": "Output options",
+    "forAll": "For every short:",
+    "captionStyle": "Caption style",
+    "crop": "9:16 framing that follows the face",
+    "cinematic": "Cinematic look",
+    "cinematicAi": "(grading + AI B-roll, uses Muapi credits)",
+    "cinematicLocal": "(color grading; add MUAPI_API_KEY for AI shots)",
+    "preview": "Preview: {hook}",
+    "score": "Score {n} out of 100",
+    "openShort": "Open short",
+    "included": "Included",
+    "include": "Include",
+    "scoreHint": "Score 0–100 from Claude: a hook in the first 3 s, makes sense on its own and has an ending. Voice energy is used as a hint.",
+    "selected": "{n} of {total} selected · ~{min} min of shorts",
+    "prepare": "{n, plural, =0 {Pick moments} one {Prepare # short} other {Prepare # shorts}}",
+    "preparing": "Cutting…",
+    "prepareError": "I couldn't prepare the shorts: {msg}"
   }
 }
