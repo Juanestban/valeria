@@ -164,3 +164,11 @@ Pendiente del usuario (fase 6):
 2. Claves de prueba de Stripe.
 3. ¿Enterprise $100 es un pago único por 12 meses o se renueva solo?
 4. `MUAPI_API_KEY`, para probar una toma real.
+
+Respuestas del usuario (2026-12-17, tarde):
+1. **Enterprise:** $100 en un solo pago por 12 meses, sin renovación automática.
+2. **Stripe:** las variables van en `.env.example` para rellenarlas después y probar.
+3. **Claude:** se cobra por licencia, como lo permite Anthropic. Cada cliente corre Valeria con su propia cuenta de Claude (el usuario lo comparó con «Avatar Hype»; no encontré información pública de ese producto).
+4. **Open Generative AI:** el usuario creía que era gratis. El software es gratis (MIT), pero el video lo genera la nube de pago de Muapi; en un Mac solo genera imágenes en local.
+
+Hecho: ADR 0025. Cuentas, proxy, Stripe sin SDK, licencias, `/access` y Ajustes. Probado en vivo menos Stripe real.

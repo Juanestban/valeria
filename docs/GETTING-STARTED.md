@@ -45,6 +45,11 @@ Abre **Ajustes** en la barra lateral. Ahí puedes elegir:
 
 Todo se guarda en SQLite, en `storage/`. Si no tocas nada, los valores por defecto funcionan.
 
+## 4b. Cuenta y licencia
+- La primera persona que crea una cuenta en `/access` es la dueña de la instalación y usa Valeria sin pagar.
+- Para cobrar a otros, copia `.env.example` como `.env.local`, pon `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET` y reinicia `pnpm dev`. En local, el webhook se reenvía con `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
+- La clave de licencia y el botón de facturación están en Ajustes → Cuenta y licencia.
+
 ## 5. Subir un video
 
 1. Entra a **Nuevo video**.

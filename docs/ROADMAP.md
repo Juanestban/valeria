@@ -58,8 +58,13 @@ Plan para cambiar el fondo: rembg/BiRefNet recorta a la persona por cuadro → m
 - [ ] Probar una toma real de Muapi (falta `MUAPI_API_KEY`)
 - [ ] Borrar videos largos desde su lista
 
-## Fase 6 — Cuentas y cobro (pendiente de decisiones del usuario)
-- [ ] Login y registro con SQLite: contraseñas con scrypt, sesiones con token aleatorio en cookie httpOnly
-- [ ] Stripe: mensual $20 con el primer mes a $1 (cupón de $19 una vez) y Enterprise $100 por 12 meses
-- [ ] Decidir: Valeria instalada por cada cliente con su cuenta de Claude, o alojada con API key (las condiciones de Anthropic no permiten usar una suscripción para servir a terceros)
-- [ ] Decidir: ¿Enterprise es un pago único o se renueva cada año?
+## Fase 6 — Licencias, cuentas y cobro (2026-12-17, ADR 0025)
+- [x] Modelo de negocio: licencia por instalación; cada cliente usa su propia cuenta de Claude
+- [x] Registro y login con SQLite: scrypt, sesiones con hash, cookie httpOnly, bloqueo por intentos, CSRF por Origin
+- [x] Proxy: la app y la API exigen sesión y plan; el primer usuario es el dueño y no paga
+- [x] Stripe: mensual $20 con primer mes a $1 (cupón una vez) y Enterprise $100 de pago único por 12 meses; webhook firmado e idempotente; portal de facturación
+- [x] Clave de licencia y `POST /api/license/verify`
+- [x] `/access` (diseño aprobado) y bloque «Cuenta y licencia» en Ajustes; `.env.example`
+- [ ] Probar con claves de prueba de Stripe (`stripe listen`)
+- [ ] Recuperar contraseña (necesita servicio de correo)
+- [ ] Activación remota: la instalación del cliente valida su licencia contra el servidor alojado
