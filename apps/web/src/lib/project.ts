@@ -1,9 +1,9 @@
 import 'server-only';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseEdl, type Edl, type Word } from '@valeria/core/edl';
-import { getProject, projectDir } from '@valeria/core';
+import { getClips, getProject, projectDir } from '@valeria/core';
 
 const ID = /^[a-z0-9-]{4,64}$/;
 export const validId = (id: string) => ID.test(id);
@@ -46,3 +46,10 @@ export function summarize(stages: { name: string; status: string; progress: numb
 
 /** node:sqlite devuelve filas con prototipo nulo; React no las acepta como props de cliente. */
 export const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
+
+/** Video largo de Highlight Shorts: momentos propuestos y barras de energía (energy.json, si ya existe). */
+export function sourceState(id: string) {
+  let bars: number[] = [];
+  try { bars = (JSON.parse(readFileSync(path.join(projectDir(id), 'energy.json'), 'utf8')) as { bars: number[] }).bars; } catch { /* aún no medido */ }
+  return { clips: getClips(id), bars };
+}

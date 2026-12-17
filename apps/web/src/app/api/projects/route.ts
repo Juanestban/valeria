@@ -14,7 +14,7 @@ const EXT = new Set(['.mp4', '.mov', '.webm', '.m4v', '.mkv']);
  * Nada pasa entero por memoria, así que sirve para videos de varios GB.
  */
 export async function POST(req: Request) {
-  let meta: { name?: string; title?: string; prompt?: string; platform?: string; options?: object };
+  let meta: { name?: string; title?: string; prompt?: string; platform?: string; options?: object; kind?: string };
   try { meta = JSON.parse(decodeURIComponent(req.headers.get('x-valeria-meta') ?? '')); } catch { return Response.json({ error: 'bad-meta' }, { status: 400 }); }
   const ext = path.extname(meta.name ?? '').toLowerCase();
   if (!EXT.has(ext)) return Response.json({ error: 'bad-ext' }, { status: 400 });
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
   const { size } = await stat(dest);
   if (size === 0) { await rm(dir, { recursive: true, force: true }); return Response.json({ error: 'no-file' }, { status: 400 }); }
   const title = String(meta.title ?? '').trim() || String(meta.name).replace(/\.[^.]+$/, '');
-  createProject({ id, title, platform, prompt: String(meta.prompt ?? ''), options, sourceFile });
+  createProject({ id, title, platform, prompt: String(meta.prompt ?? ''), options, sourceFile, kind: meta.kind === 'source' ? 'source' : 'short' });
   setStage(id, 'upload', 'done', `${(size / 1e6).toFixed(0)} MB`, 1);
   log(id, `subido ${meta.name}`, 'ok');
   enqueue(id, 'prepare');

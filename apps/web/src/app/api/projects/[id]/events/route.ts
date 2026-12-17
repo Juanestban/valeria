@@ -1,5 +1,5 @@
 import { getLogs, getMessages, getProject, getStages, usageBy } from '@valeria/core';
-import { requireProject } from '@/lib/project';
+import { requireProject, sourceState } from '@/lib/project';
 
 /** SSE: empuja etapas, logs nuevos, chat y consumo del proyecto mientras el worker avanza. */
 export async function GET(req: Request, ctx: RouteContext<'/api/projects/[id]/events'>) {
@@ -13,7 +13,8 @@ export async function GET(req: Request, ctx: RouteContext<'/api/projects/[id]/ev
       const tick = () => {
         const logs = getLogs(id, lastLog);
         if (logs.length) lastLog = logs[logs.length - 1].id;
-        const state = { project: getProject(id), stages: getStages(id), messages: getMessages(id), usage: usageBy('model', 0, id) };
+        const project = getProject(id);
+        const state = { project, stages: getStages(id), messages: getMessages(id), usage: usageBy('model', 0, id), ...(project?.kind === 'source' ? sourceState(id) : {}) };
         const sig = JSON.stringify(state);
         if (sig === lastSig && !logs.length) return;
         lastSig = sig;
@@ -27,3 +28,4 @@ export async function GET(req: Request, ctx: RouteContext<'/api/projects/[id]/ev
   });
   return new Response(stream, { headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive' } });
 }
+

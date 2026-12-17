@@ -13,6 +13,10 @@ export interface ProjectOptions {
   emotions?: string[]; palette?: string; captionPreset?: string;
   cutSilences?: boolean; removeFillers?: boolean; crop916?: boolean;
   silenceDb?: number; silenceMinMs?: number;
+  /** Short creado por Highlight Shorts: el momento ya está elegido, se salta la etapa Idea. */
+  autoPlan?: boolean;
+  /** Look cinematográfico: gradación y tomas de apoyo generadas (Muapi), si hay clave. */
+  cinematic?: boolean;
 }
 
 /** Transcribe UNA vez y deja transcript.json + context.md listos para el agente. */
@@ -58,7 +62,8 @@ export async function prepare(projectId: string) {
   if (!existsSync(wav)) await extractAudio(src, wav);
   const silences = await detectSilences(wav, meta.durationMs, opts.silenceDb ?? settings.silenceDb, opts.silenceMinMs ?? settings.silenceMinMs);
   await writeFile(path.join(dir, 'silences.json'), JSON.stringify(silences));
-  if (meta.width > meta.height && opts.crop916 !== false) {
+  // El video largo no se reencuadra: lo hace cada short con su propio tramo.
+  if (p.kind !== 'source' && meta.width > meta.height && opts.crop916 !== false) {
     // Video horizontal: buscar la cara para encuadrar el recorte 9:16 (Vision de macOS, local).
     try {
       const face = await faceCenter(src, meta.durationMs);
@@ -73,5 +78,10 @@ export async function prepare(projectId: string) {
   setStage(projectId, 'context', 'done', `${silences.length} silencios · context.md`, 1);
   log(projectId, `context.md escrito · ${silences.length} silencios`, 'ok');
 
+  if (p.kind === 'source') return enqueue(projectId, 'highlights');
+  if (opts.autoPlan) {
+    setStage(projectId, 'idea', 'done', 'momento elegido en Highlight Shorts', 1);
+    return enqueue(projectId, 'plan');
+  }
   enqueue(projectId, 'suggest');
 }

@@ -25,11 +25,11 @@ Gancho (0–2 s):, Ritmo:, Captions:, Zooms y movimiento:, Transiciones:, Títul
 Cita tiempos y frases reales de la transcripción (mm:ss). Respeta lo que pidió el usuario y su emoción y paleta. Máximo 1800 caracteres.`;
 
 /** Etapa Idea: propone un prompt mejor a partir del video y la idea del usuario; espera su visto bueno en la web. */
-export async function suggest(projectId: string, model?: string): Promise<void> {
+export async function suggest(projectId: string): Promise<void> {
   const p = getProject(projectId)!;
   const dir = projectDir(projectId);
   const opts = JSON.parse(p.options) as ProjectOptions;
-  const m = model ?? process.env.VALERIA_EDITOR_MODEL ?? getSettings().editorModel;
+  const m = process.env.VALERIA_EDITOR_MODEL ?? getSettings().editorModel;
   setStage(projectId, 'idea', 'running', `${m} · mejorando tu idea`);
   const context = await readFile(path.join(dir, 'context.md'), 'utf8');
   const prompt = [
@@ -38,14 +38,27 @@ export async function suggest(projectId: string, model?: string): Promise<void> 
     `Emociones: ${opts.emotions?.join(', ') || 'decide tú'}. Paleta: ${opts.palette || 'decide tú'}.`,
     '', 'context.md:', context,
   ].join('\n');
+  const { text: out, model: used } = await askOnce(projectId, 'idea', SYSTEM, prompt, m);
+  if (!out) throw new Error('no pude proponer una idea');
+  await writeFile(path.join(dir, 'idea.json'), JSON.stringify({ original: p.prompt, suggestion: out, model: used }, null, 2));
+  setStage(projectId, 'idea', 'waiting', 'Esperando tu visto bueno', 1);
+  log(projectId, `idea.json · ${used}`, 'ok');
+}
+
+/**
+ * Una sola llamada a Claude sin herramientas, medida en `usage`.
+ * Mismo respaldo que el editor (ADR 0019): si el modelo pide créditos de uso, repite con Opus.
+ */
+export async function askOnce(projectId: string, stage: string, systemPrompt: string, prompt: string, model: string): Promise<{ text: string; model: string }> {
+  const dir = projectDir(projectId);
   const t0 = Date.now();
   let out = '';
   try {
-    for await (const msg of query({ prompt, options: { model: m, systemPrompt: SYSTEM, tools: [], settingSources: [], maxTurns: 1, cwd: dir } })) {
+    for await (const msg of query({ prompt, options: { model, systemPrompt, tools: [], settingSources: [], maxTurns: 1, cwd: dir } })) {
       if (msg.type !== 'result') continue;
       for (const [k, u] of Object.entries(msg.modelUsage)) {
         recordUsage({
-          projectId, stage: 'idea', model: k, inputTokens: u.inputTokens, outputTokens: u.outputTokens,
+          projectId, stage, model: k, inputTokens: u.inputTokens, outputTokens: u.outputTokens,
           cacheReadTokens: u.cacheReadInputTokens, cacheWriteTokens: u.cacheCreationInputTokens, costUsd: u.costUSD, durationMs: Date.now() - t0,
         });
       }
@@ -53,15 +66,11 @@ export async function suggest(projectId: string, model?: string): Promise<void> 
       else if (msg.subtype === 'success') throw new Error(msg.result);
     }
   } catch (e) {
-    // Mismo respaldo que el editor (ADR 0019): sin créditos para Fable, propone Opus.
-    if (/usage credits/i.test((e as Error).message) && m !== FALLBACK_MODEL) {
-      log(projectId, `${m} pide créditos de uso; sigo con ${FALLBACK_MODEL}`, 'warn');
-      return suggest(projectId, FALLBACK_MODEL);
+    if (/usage credits/i.test((e as Error).message) && model !== FALLBACK_MODEL) {
+      log(projectId, `${model} pide créditos de uso; sigo con ${FALLBACK_MODEL}`, 'warn');
+      return askOnce(projectId, stage, systemPrompt, prompt, FALLBACK_MODEL);
     }
     throw e;
   }
-  if (!out) throw new Error('no pude proponer una idea');
-  await writeFile(path.join(dir, 'idea.json'), JSON.stringify({ original: p.prompt, suggestion: out, model: m }, null, 2));
-  setStage(projectId, 'idea', 'waiting', 'Esperando tu visto bueno', 1);
-  log(projectId, `idea.json · ${m}`, 'ok');
+  return { text: out, model };
 }

@@ -1,11 +1,13 @@
 'use client';
 import { useEffect, useState } from 'react';
-import type { ProjectRow, StageRow, UsageTotals } from '@valeria/core';
+import type { Clip, ProjectRow, StageRow, UsageTotals } from '@valeria/core';
 
 export interface LogRow { id: number; level: string; message: string; created_at: number }
 export interface Snapshot {
   project: ProjectRow; stages: StageRow[]; messages: { id: number; role: string; content: string; created_at: number }[];
   usage: (UsageTotals & { key: string })[];
+  /** Solo en videos largos (Highlight Shorts). */
+  clips?: Clip[]; bars?: number[];
 }
 
 /** Suscripción SSE al proyecto: último estado + logs acumulados. */

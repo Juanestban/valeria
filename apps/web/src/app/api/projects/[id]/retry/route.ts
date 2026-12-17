@@ -6,10 +6,14 @@ const JOB: Partial<Record<StageName, JobKind>> = { upload: 'prepare', transcribe
 /** Reintenta desde la etapa que falló. */
 export async function POST(_req: Request, ctx: RouteContext<'/api/projects/[id]/retry'>) {
   const { id } = await ctx.params;
-  if (!requireProject(id)) return new Response(null, { status: 404 });
+  const p = requireProject(id);
+  if (!p) return new Response(null, { status: 404 });
   const failed = getStages(id).find((s) => s.status === 'error');
   if (!failed) return Response.json({ error: 'nothing-failed' }, { status: 400 });
   resetStages(id, failed.name);
-  enqueue(id, JOB[failed.name]!);
+  // Video largo: "idea" es buscar momentos; "plan" (recortar) se vuelve a pedir con el botón Preparar.
+  const kind = p.kind === 'source' ? ({ idea: 'highlights', plan: null } as Partial<Record<StageName, JobKind | null>>)[failed.name] : undefined;
+  if (kind === null) return Response.json({ ok: true });
+  enqueue(id, kind ?? JOB[failed.name]!);
   return Response.json({ ok: true });
 }

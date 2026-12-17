@@ -6,7 +6,9 @@ import { DB_PATH, projectDir } from './paths.ts';
 export const STAGES = ['upload', 'transcribe', 'context', 'idea', 'plan', 'preview', 'render'] as const;
 export type StageName = (typeof STAGES)[number];
 export type StageStatus = 'pending' | 'running' | 'waiting' | 'done' | 'error'; // waiting: espera una decisión del usuario
-export type JobKind = 'prepare' | 'suggest' | 'plan' | 'revise' | 'render';
+export type JobKind = 'prepare' | 'suggest' | 'plan' | 'revise' | 'render' | 'highlights' | 'cut';
+/** short: video que se edita. source: video largo del que Highlight Shorts saca momentos (no sale en Proyectos). */
+export type ProjectKind = 'short' | 'source';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS projects (
@@ -76,7 +78,26 @@ CREATE TABLE IF NOT EXISTS usage (
 );
 CREATE INDEX IF NOT EXISTS usage_time ON usage (created_at);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS clips (
+  source_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  idx INTEGER NOT NULL,
+  start_ms INTEGER NOT NULL,
+  end_ms INTEGER NOT NULL,
+  score INTEGER NOT NULL,
+  hook TEXT NOT NULL,
+  why TEXT NOT NULL DEFAULT '',
+  caption TEXT NOT NULL DEFAULT '',
+  short_id TEXT,
+  PRIMARY KEY (source_id, idx)
+);
 `;
+
+/** Columnas añadidas después de la primera versión: ALTER solo si faltan (SQLite no tiene ADD COLUMN IF NOT EXISTS). */
+function migrate(d: DatabaseSync) {
+  const cols = new Set((d.prepare('PRAGMA table_info(projects)').all() as { name: string }[]).map((c) => c.name));
+  if (!cols.has('kind')) d.exec("ALTER TABLE projects ADD COLUMN kind TEXT NOT NULL DEFAULT 'short'");
+  if (!cols.has('parent_id')) d.exec('ALTER TABLE projects ADD COLUMN parent_id TEXT');
+}
 
 let db: DatabaseSync | undefined;
 
@@ -87,21 +108,22 @@ export function getDb(file = DB_PATH): DatabaseSync {
   db = new DatabaseSync(file);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
   db.exec(SCHEMA);
+  migrate(db);
   return db;
 }
 
 export interface ProjectRow {
   id: string; title: string; platform: string; prompt: string; options: string; source_file: string;
   duration_ms: number | null; width: number | null; height: number | null; fps: number | null;
-  output_ms: number | null; created_at: number; updated_at: number;
+  output_ms: number | null; created_at: number; updated_at: number; kind: ProjectKind; parent_id: string | null;
 }
 export interface StageRow { project_id: string; name: StageName; status: StageStatus; detail: string; progress: number; started_at: number | null; ended_at: number | null }
 
-export function createProject(p: { id: string; title: string; platform: string; prompt: string; options: object; sourceFile: string }) {
+export function createProject(p: { id: string; title: string; platform: string; prompt: string; options: object; sourceFile: string; kind?: ProjectKind; parentId?: string }) {
   const d = getDb();
   const now = Date.now();
-  d.prepare('INSERT INTO projects (id,title,platform,prompt,options,source_file,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)')
-    .run(p.id, p.title, p.platform, p.prompt, JSON.stringify(p.options), p.sourceFile, now, now);
+  d.prepare('INSERT INTO projects (id,title,platform,prompt,options,source_file,created_at,updated_at,kind,parent_id) VALUES (?,?,?,?,?,?,?,?,?,?)')
+    .run(p.id, p.title, p.platform, p.prompt, JSON.stringify(p.options), p.sourceFile, now, now, p.kind ?? 'short', p.parentId ?? null);
   const ins = d.prepare('INSERT INTO stages (project_id,name) VALUES (?,?)');
   for (const s of STAGES) ins.run(p.id, s);
 }
@@ -117,7 +139,7 @@ export const isBusy = (id: string) =>
   !!getDb().prepare("SELECT 1 FROM jobs WHERE project_id = ? AND status IN ('queued','running') LIMIT 1").get(id);
 
 export const getProject = (id: string) => getDb().prepare('SELECT * FROM projects WHERE id = ?').get(id) as ProjectRow | undefined;
-export const listProjects = () => getDb().prepare('SELECT * FROM projects ORDER BY updated_at DESC').all() as unknown as ProjectRow[];
+export const listProjects = (kind: ProjectKind = 'short') => getDb().prepare('SELECT * FROM projects WHERE kind = ? ORDER BY updated_at DESC').all(kind) as unknown as ProjectRow[];
 export const getStages = (id: string) =>
   getDb().prepare(`SELECT * FROM stages WHERE project_id = ? ORDER BY CASE name ${STAGES.map((s, i) => `WHEN '${s}' THEN ${i}`).join(' ')} END`).all(id) as unknown as StageRow[];
 
@@ -214,3 +236,17 @@ export function setSetting<K extends keyof Settings>(key: K, value: Settings[K])
   if (!(key in SETTING_DEFAULTS) || typeof value !== typeof SETTING_DEFAULTS[key]) throw new Error(`Ajuste inválido: ${String(key)}`);
   getDb().prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(key, JSON.stringify(value));
 }
+
+/** Momento propuesto por Highlight Shorts (tiempos en ms del video largo). */
+export interface Clip { idx: number; startMs: number; endMs: number; score: number; hook: string; why: string; caption: string; shortId: string | null }
+
+export function setClips(sourceId: string, clips: Omit<Clip, 'idx' | 'shortId'>[]) {
+  const d = getDb();
+  d.prepare('DELETE FROM clips WHERE source_id = ?').run(sourceId);
+  const ins = d.prepare('INSERT INTO clips (source_id,idx,start_ms,end_ms,score,hook,why,caption) VALUES (?,?,?,?,?,?,?,?)');
+  clips.forEach((c, i) => ins.run(sourceId, i, c.startMs, c.endMs, c.score, c.hook, c.why, c.caption));
+}
+export const getClips = (sourceId: string) =>
+  (getDb().prepare('SELECT idx, start_ms startMs, end_ms endMs, score, hook, why, caption, short_id shortId FROM clips WHERE source_id = ? ORDER BY idx').all(sourceId) as unknown as Clip[]).map((c) => ({ ...c }));
+export const linkClip = (sourceId: string, idx: number, shortId: string) =>
+  getDb().prepare('UPDATE clips SET short_id = ? WHERE source_id = ? AND idx = ?').run(shortId, sourceId, idx);
