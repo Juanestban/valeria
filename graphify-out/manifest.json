@@ -646,5 +646,11 @@
     "seen": 1795818648.774495,
     "ast_hash": "a47e96dbb5a8d57d84a6a2c919c808e4",
     "semantic_hash": ""
+  },
+  ".unslop-anything/visits/2026-12-17-1421-home.md": {
+    "mtime": 1797535498.5672903,
+    "seen": 1797535503.5434859,
+    "ast_hash": "17aa0ddcd8693734e37658e898dd71a9",
+    "semantic_hash": ""
   }
 }
