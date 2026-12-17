@@ -48,3 +48,18 @@ Plan para cambiar el fondo: rembg/BiRefNet recorta a la persona por cuadro → m
   - B) MusicGen local (unos 2-3 GB): Claude escribe la descripción y el modelo genera la pista.
   - C) Carpeta propia del usuario.
 - [ ] Pista en el EDL (`music: { file, startMs, volume }`) como `<Audio>` de Remotion. Cortes en beat con `npx hyperframes beats` y normalización con `npx hyperframes normalize-audio`.
+
+## Fase 5 — Rediseño y Highlight Shorts (2026-12-17)
+- [x] Review con `unslop-anything` (15/24) → `.unslop-anything/visits/`
+- [x] Rediseño estilo midu.live aprobado ([canvas](https://claude.ai/artifact/LJjnvg5iiv2tsCejmpuGgo)): tokens, Geist Pixel, barra superior, retículas finas (ADR 0022)
+- [x] Landing pública en `/`, Proyectos en `/projects`, página 404
+- [x] Highlight Shorts: subir un video largo → momentos con puntaje → shorts recortados con captions y encuadre 9:16 (ADR 0023)
+- [x] Look cinematográfico + tomas de apoyo con IA vía Muapi / Open Generative AI (ADR 0024)
+- [ ] Probar una toma real de Muapi (falta `MUAPI_API_KEY`)
+- [ ] Borrar videos largos desde su lista
+
+## Fase 6 — Cuentas y cobro (pendiente de decisiones del usuario)
+- [ ] Login y registro con SQLite: contraseñas con scrypt, sesiones con token aleatorio en cookie httpOnly
+- [ ] Stripe: mensual $20 con el primer mes a $1 (cupón de $19 una vez) y Enterprise $100 por 12 meses
+- [ ] Decidir: Valeria instalada por cada cliente con su cuenta de Claude, o alojada con API key (las condiciones de Anthropic no permiten usar una suscripción para servir a terceros)
+- [ ] Decidir: ¿Enterprise es un pago único o se renueva cada año?

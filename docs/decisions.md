@@ -143,3 +143,24 @@ Decisiones:
   - Etapa «Idea» entre Contexto y Plan: Valeria propone un prompt mejorado y espera el visto bueno del usuario.
 - Editora: Fable 5.2 por defecto con respaldo automático a Opus 5.5 (ADR 0019). El plan del usuario aún pide créditos para Fable (verificado hoy).
 - Música: ningún modelo de Claude genera audio. En los videos con HyperFrames, la música sale de un catálogo (HeyGen, `/media-use` bgm) o de un modelo local. Claude elige el feel y el tempo y sincroniza los cortes con `hyperframes beats`. Falta elegir la fuente.
+
+## 2026-12-17
+
+Pedidos del usuario:
+- Instalar `unslop-anything` y hacer un review del frontend. Rediseño al estilo de https://midu.live, con aprobación en un artifact.
+- Highlight Shorts: sacar de un video largo los mejores momentos como shorts, con captions y edición.
+- Stripe y cuentas (login y registro con SQLite, contraseñas cifradas). Precios: primer mes $1, luego $20/mes; Enterprise $100 por 12 meses.
+- Mejorar la edición con Open Generative AI.
+
+Decisiones:
+- Skill instalada globalmente: `erkamyaman/unslop-anything`. Se revisó antes de usarla: solo scripts locales, sin red.
+- Rediseño **aprobado** (canvas https://claude.ai/artifact/LJjnvg5iiv2tsCejmpuGgo) con acento azul y barra superior. Landing y 404 se diseñaron en el mismo canvas antes de construirse (ADR 0022).
+- Highlight Shorts como proyecto `source` que reutiliza todo el pipeline (ADR 0023). Probado de punta a punta.
+- Open Generative AI = interfaz sobre la API de pago de Muapi. Integrado como tomas de apoyo opcionales con la clave en `.env.local` (ADR 0024).
+- Se cerraron los Next.js locales que estaban corriendo (Orion en :3000) y Valeria corre en :3000.
+
+Pendiente del usuario (fase 6):
+1. ¿Valeria se instala por cliente con su propia cuenta de Claude, o se aloja con una API key? (condiciones de Anthropic)
+2. Claves de prueba de Stripe.
+3. ¿Enterprise $100 es un pago único por 12 meses o se renueva solo?
+4. `MUAPI_API_KEY`, para probar una toma real.
