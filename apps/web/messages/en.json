@@ -2,19 +2,22 @@
   "app": {
     "name": "Valeria",
     "tagline": "vertical video editor",
-    "title": "Valeria · vertical video editor"
+    "title": "Valeria · vertical video editor",
+    "description": "Valeria turns your long videos into captioned shorts, ready to post."
   },
   "nav": {
     "projects": "Projects",
     "new": "New video",
     "metrics": "Metrics",
     "settings": "Settings",
-    "main": "Main"
+    "main": "Main",
+    "highlights": "Highlight Shorts"
   },
   "usage": {
     "today": "Today's usage",
     "tokens": "tokens",
-    "cached": "{pct}% from cache"
+    "cached": "{pct}% from cache",
+    "short": "Today {tokens} tokens · {pct}% cached"
   },
   "theme": {
     "toLight": "Switch to light theme",
@@ -75,8 +78,6 @@
     "rendering": "Rendering",
     "ready": "Ready",
     "failed": "Failed",
-    "latest": "Latest: {title} came out at {dur}.",
-    "seeResult": "See result",
     "options": "Options for {title}",
     "open": "Open",
     "delete": "Delete project…",
@@ -90,7 +91,10 @@
     "cancel": "Cancel",
     "confirmDelete": "Delete",
     "deleted": "Deleted “{title}”",
-    "deleteError": "Couldn't delete: {msg}"
+    "deleteError": "Couldn't delete: {msg}",
+    "fromLong": "Get shorts from a long video",
+    "inProgress": "In progress",
+    "seeProgress": "See progress"
   },
   "new": {
     "title": "New video",
@@ -336,5 +340,88 @@
     "accept": "Edit with this proposal",
     "loading": "Loading the proposal…",
     "error": "I couldn't save your choice. Try again."
+  },
+  "landing": {
+    "nav": "Sections",
+    "navWhat": "What it does",
+    "navPlans": "Plans",
+    "navFaq": "FAQ",
+    "signIn": "Sign in",
+    "ctaShort": "Try for $1",
+    "title": "Your live stream, turned into shorts.",
+    "lead": "Valeria is an AI video editor. It finds the best moments in your long videos, cuts them to 9:16, adds captions and leaves them ready to post.",
+    "cta": "Start for $1",
+    "how": "See how it works",
+    "priceLine": "First month $1, then $20 a month. Or $100 for a year.",
+    "sampleCaption": "It all broke",
+    "whatTitle": "What Valeria does",
+    "f": {
+      "highlights": {
+        "t": "Highlight Shorts",
+        "d": "Upload an hours-long live. Valeria listens once and proposes the moments with the strongest hook, with the reason why."
+      },
+      "captions": {
+        "t": "Captions people read",
+        "d": "Word by word, in pop, karaoke or classic styles, always inside each app's safe zone."
+      },
+      "reframe": {
+        "t": "Automatic 9:16 framing",
+        "d": "If you filmed horizontally, the vertical crop follows your face."
+      },
+      "chat": {
+        "t": "Editing you ask for",
+        "d": "Write what you want: cuts, zooms, titles, color. Valeria proposes, you approve."
+      },
+      "cinematic": {
+        "t": "Cinematic look",
+        "d": "Color grading and AI-generated B-roll when the video calls for it."
+      },
+      "local": {
+        "t": "Runs on your machine",
+        "d": "Your videos are not uploaded to any server to be edited."
+      }
+    },
+    "plansTitle": "Plans",
+    "plans": {
+      "monthly": {
+        "name": "Monthly",
+        "price": "$1",
+        "detail": "the first month, then $20 USD a month."
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "$100",
+        "detail": "for 12 months of full access."
+      }
+    },
+    "plansAll": "Both plans include all of Valeria: editing with Claude, Highlight Shorts, captions, safe zone, local rendering and metrics.",
+    "faqTitle": "Questions",
+    "faq": {
+      "videos": {
+        "q": "Which videos does it accept?",
+        "a": "Any video with speech: live streams, podcasts, classes or tutorials. Horizontal or vertical."
+      },
+      "howMany": {
+        "q": "How many shorts does it get from a live?",
+        "a": "It depends on the content. Valeria shows each moment with its score and you choose which to prepare."
+      },
+      "where": {
+        "q": "Where are my videos stored?",
+        "a": "On your computer. Only the transcript text goes to Claude to decide the edit."
+      },
+      "claude": {
+        "q": "What does the AI do and not do?",
+        "a": "Claude decides the edit by reading the transcript. Transcribing, cutting silences and rendering are local, with no paid AI. AI-generated shots are optional and use your Muapi key."
+      }
+    },
+    "footer": "Valeria AI · vertical video editor",
+    "openApp": "Open Valeria"
+  },
+  "notFound": {
+    "signal": "No signal",
+    "title": "This cut is not on the timeline.",
+    "body": "The page you are looking for does not exist or the project was deleted.",
+    "projects": "Go to my projects",
+    "home": "Back to home"
   }
 }

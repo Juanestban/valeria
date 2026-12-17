@@ -24,27 +24,37 @@ async function Projects() {
     };
   });
   const running = cards.filter((c) => c.state === 'rendering' || (c.state === 'editing' && c.stageStatus === 'running')).length;
-  const latest = cards.find((c) => c.state === 'ready');
+  const live = cards.find((c) => c.state === 'rendering');
   return (
     <>
-      <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 20 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <h1 className="h1">{t('projects.title')}</h1>
           <p className="sub">{t('projects.count', { count: cards.length })}{running ? ` · ${t('projects.running', { count: running })}` : ''}</p>
         </div>
-        <Link className="btn pri" href="/new"><IconPlus />{t('nav.new')}</Link>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          <Link className="btn" href="/highlights">{t('projects.fromLong')}</Link>
+          <Link className="btn pri" href="/new"><IconPlus />{t('nav.new')}</Link>
+        </div>
       </header>
-      {latest && (
-        <section aria-label={t('app.name')} className="card" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}>
-          <div aria-hidden="true" style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--accent)', color: 'var(--on-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>V</div>
-          <p style={{ margin: 0, flex: '1 1 320px', fontSize: 15, lineHeight: 1.5, color: 'var(--text-2)' }}>{t('projects.latest', { title: latest.title, dur: latest.dur })}</p>
-          <Link className="btn" href={latest.href}>{t('projects.seeResult')}</Link>
+      {live && (
+        <section aria-label={t('projects.inProgress')} className="strip">
+          <span className="onair">{t('projects.rendering')}</span>
+          <span style={{ flex: '1 1 260px' }}>{live.title}</span>
+          <div style={{ flex: '1 1 220px', display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div className="bar" style={{ flex: 1 }}><i style={{ width: `${(live.renderProgress ?? 0) * 100}%`, background: 'var(--onair)' }} /></div>
+            <span className="mono" style={{ fontSize: 13 }}>{Math.round((live.renderProgress ?? 0) * 100)} %</span>
+          </div>
+          <Link href={live.href} style={{ color: 'var(--accent)', fontSize: 14 }}>{t('projects.seeProgress')}</Link>
         </section>
       )}
       {cards.length ? <ProjectGrid cards={cards} /> : (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 14 }}>
+        <div className="strip" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
           <p className="sub">{t('projects.empty')}</p>
-          <Link className="btn pri" href="/new"><IconPlus />{t('nav.new')}</Link>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <Link className="btn pri" href="/new"><IconPlus />{t('nav.new')}</Link>
+            <Link className="btn" href="/highlights">{t('projects.fromLong')}</Link>
+          </div>
         </div>
       )}
     </>

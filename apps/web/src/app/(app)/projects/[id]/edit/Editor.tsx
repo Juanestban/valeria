@@ -83,7 +83,7 @@ export function Editor({ id, initial, files: initialFiles }: { id: string; initi
     <>
       <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
-          <Link href="/" className="crumb">{t('progress.crumb')} /</Link>
+          <Link href="/projects" className="crumb">{t('progress.crumb')} /</Link>
           <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>{project.title}</h1>
           <span className="pill" style={{ background: 'var(--panel-2)', color: 'var(--text-2)' }}>{t(`platform.${platform}`)}</span>
           <span className={`pill s-${plan.status === 'done' ? 'pending' : plan.status}`}><span className="dot" />{busy ? t('editor.thinking') : t(`stage.status.${plan.status}`)}</span>

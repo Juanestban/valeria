@@ -8,7 +8,8 @@ import { fmtDur } from '@/lib/format';
 
 const EMOTIONS = ['energetic', 'calm', 'dramatic', 'fun', 'inspiring', 'intimate'] as const;
 const PALETTES = { warm: ['#E8A04A', '#C2452D', '#F3E3C3'], cold: ['#4C8DD6', '#1F3B5C', '#CFE3F5'], neon: ['#D4FF3F', '#FF4FD8', '#1A1A2E'], neutral: ['#D9D4CC', '#6B655D', '#1E1C1A'], auto: ['#3A3F47', '#5A606A', '#8A9099'] } as const;
-export const CAPTIONS = { pop: { tt: 'uppercase', hl: 'var(--accent)', bg: 'transparent' }, frase: { tt: 'none', hl: '#FFFFFF', bg: 'transparent' }, clasico: { tt: 'none', hl: '#FFFFFF', bg: 'transparent' }, karaoke: { tt: 'uppercase', hl: '#0D0E10', bg: 'var(--accent)' } } as const;
+// Colores reales del video (defaultEdl usa highlight #D4FF3F), no el acento de la interfaz.
+export const CAPTIONS = { pop: { tt: 'uppercase', hl: '#D4FF3F', bg: 'transparent' }, frase: { tt: 'none', hl: '#FFFFFF', bg: 'transparent' }, clasico: { tt: 'none', hl: '#FFFFFF', bg: 'transparent' }, karaoke: { tt: 'uppercase', hl: '#0D0E10', bg: '#D4FF3F' } } as const;
 const pct = (n: number) => `${n * 100}%`;
 
 export function NewForm({ defaults }: { defaults: { platform: Platform; caption: keyof typeof CAPTIONS } }) {
@@ -163,7 +164,7 @@ export function NewForm({ defaults }: { defaults: { platform: Platform; caption:
           <div style={{ position: 'relative', width: 200, aspectRatio: '9 / 16', borderRadius: 18, background: '#3A2A1E', overflow: 'hidden', border: '1px solid var(--line-2)' }}>
             <SafeZone sz={sz} />
             <div style={{ position: 'absolute', left: pct(sz.side), right: pct(sz.side), bottom: `calc(${pct(sz.bottom)} + 24px)`, textAlign: 'center', fontWeight: 700, fontSize: 15, textTransform: 'uppercase', color: '#FFFFFF', textShadow: '0 2px 8px rgba(0,0,0,.7)' }}>
-              esto es <span style={{ color: 'var(--accent)' }}>pasta</span>
+              {tc('sampleA')} <span style={{ color: CAPTIONS[caption].hl === '#FFFFFF' ? '#FFFFFF' : '#D4FF3F' }}>{tc('sampleB')}</span>
             </div>
           </div>
           <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--muted)', textAlign: 'center' }}>{t('safeHint', { platform: tp(platform) })}</p>

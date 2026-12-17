@@ -49,21 +49,21 @@ export function ProjectGrid({ cards }: { cards: Card[] }) {
             if (f === 'failed' && !n) return null;
             return (
               <button key={f} type="button" className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-                {t(`projects.${f === 'all' ? 'all' : f}`)} <span className="mono" style={{ fontSize: 12, opacity: 0.7 }}>{n}</span>
+                {t(`projects.${f === 'all' ? 'all' : f}`)} <span className="mono" style={{ fontSize: 12 }}>{n}</span>
               </button>
             );
           })}
         </div>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, padding: '0 14px', borderRadius: 10, border: '1px solid var(--line-2)', background: 'var(--panel)', color: 'var(--muted-2)', minWidth: 240 }}>
+        <label className="search">
           <IconSearch /><span className="sr">{t('projects.search')}</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('projects.searchPh')} style={{ flexGrow: 1, background: 'transparent', border: 0, outline: 'none', color: 'var(--text)', font: '14px var(--sans)' }} />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('projects.searchPh')} />
         </label>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: 20 }}>
+      <ul className="hgrid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
         {shown.map((c) => {
           const busy = c.state === 'rendering' || c.stageStatus === 'running';
           return (
-            <div key={c.id} className="pcard">
+            <li key={c.id} className="pcard">
               <div style={{ borderRadius: 10, overflow: 'hidden', background: '#000', aspectRatio: '9 / 16', position: 'relative' }}>
                 <video className="thumb" src={c.thumb} preload="metadata" muted playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 <div style={{ position: 'absolute', inset: 12, bottom: 'auto', display: 'flex', justifyContent: 'space-between' }}>
@@ -78,7 +78,7 @@ export function ProjectGrid({ cards }: { cards: Card[] }) {
               <Link href={c.href} className="plink">{c.title}</Link>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '0 4px 4px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                  <span className={`pill ${PILL[c.state]}`}><span className="dot" />{c.state === 'ready' ? t('stage.status.done') : `${t(`stage.${c.stageName}`)}${c.renderProgress != null ? ` ${Math.round(c.renderProgress * 100)} %` : ''}`}</span>
+                  <span className={`pill ${PILL[c.state]}`}>{c.state === 'ready' ? t('stage.status.done') : `${t(`stage.${c.stageName}`)}${c.renderProgress != null ? ` ${Math.round(c.renderProgress * 100)} %` : ''}`}</span>
                   <span style={{ fontSize: 12, color: 'var(--muted-2)' }}>{c.when}</span>
                 </div>
                 {c.renderProgress != null && <div className="bar" style={{ height: 4 }}><i style={{ width: `${c.renderProgress * 100}%`, background: 'var(--warn)' }} /></div>}
@@ -92,10 +92,10 @@ export function ProjectGrid({ cards }: { cards: Card[] }) {
                   </button>
                 </div>
               )}
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
       <dialog ref={dlg} className="dlg" aria-labelledby="del-t" onClose={() => setDel(null)}>
         {del && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

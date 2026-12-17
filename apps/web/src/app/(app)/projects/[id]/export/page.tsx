@@ -24,7 +24,7 @@ async function Load({ params }: { params: Promise<{ id: string }> }) {
   const header = (
     <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <Link href="/" className="crumb">{t('progress.crumb')} / {p.title}</Link>
+        <Link href="/projects" className="crumb">{t('progress.crumb')} / {p.title}</Link>
         <h1 className="h1">{t('export.title')}</h1>
       </div>
       <Link className="btn" href={`/projects/${id}/edit`}>{t('export.edit')}</Link>

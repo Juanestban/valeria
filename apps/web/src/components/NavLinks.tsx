@@ -3,20 +3,20 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Suspense } from 'react';
 import { useTranslations } from 'next-intl';
-import { IconChart, IconGrid, IconPlus, IconSliders } from '@/lib/icons';
 
 const LINKS = [
-  { href: '/', key: 'projects', Icon: IconGrid },
-  { href: '/new', key: 'new', Icon: IconPlus },
-  { href: '/metrics', key: 'metrics', Icon: IconChart },
-  { href: '/settings', key: 'settings', Icon: IconSliders },
+  { href: '/projects', key: 'projects' },
+  { href: '/highlights', key: 'highlights' },
+  { href: '/metrics', key: 'metrics' },
+  { href: '/settings', key: 'settings' },
 ] as const;
 
 function Links({ path }: { path: string | null }) {
   const t = useTranslations('nav');
-  return LINKS.map(({ href, key, Icon }) => {
-    const on = path === null ? false : href === '/' ? path === '/' || path.startsWith('/projects') : path.startsWith(href);
-    return <Link key={href} href={href} className="nav" aria-current={on ? 'page' : undefined}><Icon />{t(key)}</Link>;
+  return LINKS.map(({ href, key }) => {
+    // Nuevo video vive bajo Proyectos.
+    const on = path !== null && (path.startsWith(href) || (href === '/projects' && path.startsWith('/new')));
+    return <Link key={href} href={href} className="nav" aria-current={on ? 'page' : undefined}>{t(key)}</Link>;
   });
 }
 

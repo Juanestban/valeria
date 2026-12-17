@@ -16,7 +16,7 @@ export function LangSwitch() {
     start(() => router.refresh());
   };
   return (
-    <div role="group" aria-label={t('label')} aria-busy={pending} className="btn" style={{ flexGrow: 1, gap: 4, padding: '0 6px', cursor: 'default' }}>
+    <div role="group" aria-label={t('label')} aria-busy={pending} className="lang">
       {(['es', 'en'] as const).map((l) => (
         <button key={l} type="button" lang={l} aria-pressed={locale === l} aria-label={t(l)} onClick={() => pick(l)} className="langbtn">{l.toUpperCase()}</button>
       ))}

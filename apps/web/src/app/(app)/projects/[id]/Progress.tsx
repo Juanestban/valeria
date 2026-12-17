@@ -33,7 +33,7 @@ export function Progress({ id, initial }: { id: string; initial: Snapshot }) {
     <>
       <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <Link href="/" className="crumb">{t('progress.crumb')} / {project.title}</Link>
+          <Link href="/projects" className="crumb">{t('progress.crumb')} / {project.title}</Link>
           <h1 className="h1" aria-live="polite">{headline}</h1>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
