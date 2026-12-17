@@ -78,6 +78,25 @@ CREATE TABLE IF NOT EXISTS usage (
 );
 CREATE INDEX IF NOT EXISTS usage_time ON usage (created_at);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  pw_hash TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'customer',   -- owner: quien instaló Valeria, no paga
+  plan TEXT,                               -- monthly | enterprise
+  access_until INTEGER NOT NULL DEFAULT 0, -- ms; el acceso vence aquí
+  license_key TEXT UNIQUE,
+  stripe_customer TEXT,
+  stripe_subscription TEXT,
+  created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,             -- sha256 del token: la cookie sola no sirve si roban la DB
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS stripe_events (id TEXT PRIMARY KEY, at INTEGER NOT NULL); -- idempotencia del webhook
 CREATE TABLE IF NOT EXISTS clips (
   source_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
   idx INTEGER NOT NULL,

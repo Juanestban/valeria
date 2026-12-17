@@ -4,7 +4,7 @@ import { Brand } from '@/components/TopNav';
 import { LangSwitch } from '@/components/LangSwitch';
 
 const FEATURES = ['highlights', 'captions', 'reframe', 'chat', 'cinematic', 'local'] as const;
-const FAQ = ['videos', 'howMany', 'where', 'claude'] as const;
+const FAQ = ['videos', 'howMany', 'where', 'claude', 'license'] as const;
 // Picos de la barra de energía del dibujo del hero (decorativo).
 const HEAT = Array.from({ length: 48 }, (_, i) => ({ peak: [6, 17, 30, 41].includes(i), h: 20 + ((i * 37) % 40) }));
 
@@ -22,8 +22,8 @@ export default async function Landing() {
           </div>
           <div className="top-tools">
             <LangSwitch />
-            <Link className="nav" href="/projects">{t('signIn')}</Link>
-            <Link className="btn pri" href="/projects">{t('ctaShort')}</Link>
+            <Link className="nav" href="/access?tab=login">{t('signIn')}</Link>
+            <Link className="btn pri" href="/access">{t('ctaShort')}</Link>
           </div>
         </nav>
       </header>
@@ -36,7 +36,7 @@ export default async function Landing() {
             <h1 className="l-h1">{t('title')}</h1>
             <p className="l-lead">{t('lead')}</p>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <Link className="btn pri" href="/projects" style={{ minHeight: 52, padding: '0 22px' }}>{t('cta')}</Link>
+              <Link className="btn pri" href="/access" style={{ minHeight: 52, padding: '0 22px' }}>{t('cta')}</Link>
               <a className="btn" href="#que-hace" style={{ minHeight: 52 }}>{t('how')}</a>
             </div>
             <p style={{ margin: 0, fontSize: 14, color: 'var(--muted)' }}>{t('priceLine')}</p>
@@ -79,6 +79,7 @@ export default async function Landing() {
                   <span className="pixel" style={{ fontSize: 14, color: p === 'monthly' ? 'var(--accent)' : 'var(--text)' }}>{t(`plans.${p}.name`)}</span>
                   <b className="pixel" style={{ fontSize: 56, lineHeight: 1 }}>{t(`plans.${p}.price`)}</b>
                   <span style={{ color: 'var(--muted)' }}>{t(`plans.${p}.detail`)}</span>
+                  <Link className="btn" href={`/access?plan=${p}`} style={{ alignSelf: 'flex-start', marginTop: 8 }}>{t(`plans.${p}.cta`)}</Link>
                 </li>
               ))}
             </ul>

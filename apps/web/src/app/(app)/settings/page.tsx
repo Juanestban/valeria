@@ -6,6 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import { getSettings, STORAGE_DIR } from '@valeria/core';
 import { plain } from '@/lib/project';
 import { SettingsForm } from './SettingsForm';
+import { Account } from './Account';
 
 async function Load() {
   await connection();
@@ -21,6 +22,7 @@ export default async function Page() {
         <h1 className="h1">{t('title')}</h1>
         <p className="sub">{t('sub')}</p>
       </header>
+      <Suspense fallback={null}><Account /></Suspense>
       <Suspense fallback={null}><Load /></Suspense>
     </>
   );

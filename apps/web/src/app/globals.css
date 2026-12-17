@@ -155,3 +155,29 @@ a { color: inherit; }
 .l-faq summary { cursor: pointer; font-size: 17px; line-height: 1.3; }
 .l-faq p { margin: 10px 0 0; color: var(--muted); line-height: 1.55; }
 footer a { color: var(--muted); }
+
+/* Acceso y planes (diseño aprobado en el canvas, artboard «Planes») */
+.access { max-width: var(--wrap); margin: 0 auto; padding: 56px var(--gutter) 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 48px; align-items: start; }
+.access-col { display: flex; flex-direction: column; gap: 22px; max-width: 440px; }
+.access-col.wide { max-width: none; gap: 18px; }
+.access-tabs { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 11px; }
+.access-tabs button { flex: 1; min-height: 42px; border: 0; border-radius: 8px; cursor: pointer; font: 14px var(--sans); background: transparent; color: var(--muted); }
+.access-tabs button[aria-selected="true"] { background: var(--panel-2); color: var(--text); }
+.access-form { display: flex; flex-direction: column; gap: 16px; }
+.access-form label { color: var(--text); font-size: 14px; }
+.input.lg { min-height: 48px; font-size: 16px; }
+.btn.lg { min-height: 52px; font-size: 18px; }
+.hint { margin: 0; font-size: 13px; color: var(--muted); }
+.access-err { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--err-bg); color: var(--err); font-size: 14px; }
+.linkbtn { align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: 14px var(--sans); text-decoration: underline; cursor: pointer; }
+.linkbtn:hover { color: var(--text); }
+.access-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.access-plans button { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; border: 0; text-align: left; cursor: pointer; background: var(--bg); color: var(--muted); font: 14px/1.45 var(--sans); }
+.access-plans button[aria-checked="true"] { background: var(--panel); box-shadow: inset 0 0 0 2px var(--accent); }
+.access-plans .tag { font-size: 14px; }
+.access-plans [aria-checked="true"] .tag { color: var(--accent); }
+.access-plans .price { display: flex; align-items: baseline; gap: 6px; color: var(--text); font-size: 15px; }
+.access-plans .price b { font-size: 52px; line-height: 1; font-weight: 500; }
+.access-all { display: flex; flex-direction: column; gap: 6px; padding: 4px 2px; font-size: 14px; color: var(--muted); }
+.access-all span:first-child { color: var(--text); font-weight: 500; font-size: 15px; }
+.access-stripe { display: flex; align-items: center; gap: 10px; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; color: var(--muted); }

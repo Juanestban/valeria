@@ -389,12 +389,14 @@
       "monthly": {
         "name": "Mensual",
         "price": "$1",
-        "detail": "el primer mes, luego $20 USD al mes."
+        "detail": "el primer mes, luego $20 USD al mes.",
+        "cta": "Empezar por $1"
       },
       "enterprise": {
         "name": "Enterprise",
         "price": "$100",
-        "detail": "por 12 meses de acceso completo."
+        "detail": "por 12 meses de acceso completo.",
+        "cta": "Pagar $100 por un año"
       }
     },
     "plansAll": "Los dos planes incluyen todo Valeria: edición con Claude, Highlight Shorts, captions, zona segura, render local y métricas.",
@@ -415,6 +417,10 @@
       "claude": {
         "q": "¿Qué hace la IA y qué no?",
         "a": "Claude decide la edición leyendo la transcripción. Transcribir, cortar silencios y renderizar es local, sin IA de pago. Las tomas generadas con IA son opcionales y usan tu clave de Muapi."
+      },
+      "license": {
+        "q": "¿Necesito una cuenta de Claude?",
+        "a": "Sí. Valeria corre en tu computadora y edita con tu propia cuenta de Claude. La licencia de Valeria paga el programa; el uso de Claude va por tu cuenta y tu plan."
       }
     },
     "footer": "Valeria AI · editora de video vertical",
@@ -485,5 +491,78 @@
     "prepare": "{n, plural, =0 {Elige momentos} one {Preparar # short} other {Preparar # shorts}}",
     "preparing": "Recortando…",
     "prepareError": "No pude preparar los shorts: {msg}"
+  },
+  "access": {
+    "register": "Crea tu cuenta",
+    "welcomeBack": "Hola de nuevo",
+    "hello": "Hola, {name}",
+    "lead": "Tu editora de video vertical. Corre en tu máquina; la cuenta solo controla tu licencia.",
+    "choosePlan": "Elige un plan para activar tu licencia.",
+    "expired": "Tu licencia venció. Renueva para seguir editando.",
+    "confirming": "Pago recibido. Estoy activando tu licencia; esto tarda unos segundos.",
+    "tabs": "Acceso",
+    "tab": {
+      "register": "Crear cuenta",
+      "login": "Entrar"
+    },
+    "name": "Nombre",
+    "email": "Correo",
+    "emailPh": "tu@correo.com",
+    "password": "Contraseña",
+    "passwordHint": "Mínimo 12 caracteres. Se guarda cifrada con scrypt; nadie puede leerla, ni Valeria.",
+    "signedAs": "Sesión iniciada como {email}.",
+    "signIn": "Entrar",
+    "payMonthly": "Empezar por $1",
+    "payEnterprise": "Pagar $100 por un año",
+    "wait": "Un momento…",
+    "logout": "Cerrar sesión",
+    "stripeMissing": "Los pagos todavía no están configurados en este servidor (faltan las claves de Stripe).",
+    "plansTitle": "Elige cómo pagar",
+    "plan": {
+      "monthly": {
+        "name": "Mensual",
+        "price": "$1",
+        "per": "el primer mes",
+        "detail": "Luego $20 USD al mes. Se renueva cada mes y lo cancelas cuando quieras."
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "$100",
+        "per": "por 12 meses",
+        "detail": "Un solo pago por un año completo, sin renovación automática. Sale a $8.33 al mes."
+      }
+    },
+    "allTitle": "Los dos planes incluyen todo Valeria",
+    "allBody": "Edición con Claude, Highlight Shorts, captions, zona segura, render local y métricas de consumo.",
+    "stripeNote": "El pago lo procesa Stripe. Valeria nunca ve ni guarda los datos de tu tarjeta.",
+    "err": {
+      "credentials": "El correo o la contraseña no coinciden.",
+      "locked": "Demasiados intentos. Espera 15 minutos y vuelve a probar.",
+      "taken": "Ya existe una cuenta con ese correo. Entra con tu contraseña.",
+      "name": "Escribe tu nombre.",
+      "email": "Ese correo no parece válido.",
+      "password": "La contraseña necesita al menos 12 caracteres.",
+      "stripe-missing": "Los pagos todavía no están configurados en este servidor.",
+      "stripe": "Stripe no respondió. Prueba de nuevo en un momento.",
+      "active": "Ya tienes una suscripción activa.",
+      "unauthorized": "Tu sesión venció. Vuelve a entrar.",
+      "plan": "Elige un plan."
+    }
+  },
+  "account": {
+    "title": "Cuenta y licencia",
+    "who": "Cuenta",
+    "planLabel": "Plan",
+    "until": "Activa hasta",
+    "license": "Licencia",
+    "owner": "Dueño de esta instalación (sin pago)",
+    "none": "Sin plan",
+    "plan": {
+      "monthly": "Mensual · $20 al mes",
+      "enterprise": "Enterprise · 12 meses"
+    },
+    "billing": "Facturación y cancelación",
+    "logout": "Cerrar sesión",
+    "portalError": "No pude abrir la facturación de Stripe. Prueba de nuevo."
   }
 }
