@@ -3,57 +3,58 @@
 ## Corpus Check
 - 144 files · ~50,342 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 7 file(s) not represented in the graph (top: (none) 3, .example 1, .ico 1)
 
 ## Summary
-- 864 nodes · 1997 edges · 45 communities (43 shown, 2 thin omitted)
+- 864 nodes · 1994 edges · 45 communities (43 shown, 2 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 62 edges (avg confidence: 0.87)
 - Token cost: 75,363 input · 0 output
 
 ## Community Hubs (Navigation)
-- DB, agent & storage
-- EDL, editor & render
-- Core auth & Stripe
-- Highlights & graphics worker
-- Licensing & project docs
-- Web package deps
-- Project loading & pages
-- Video package deps
-- Worker package deps
-- Web tsconfig
-- Nav, landing & i18n UI
-- Projects list
-- Root package
-- Progress & live events
-- Settings & theme
-- Editor model ADRs
-- Metrics & usage
-- Export & formatting
-- Toolchain & SQLite ADR
-- Account settings
-- Project rules & design
-- Worker queue & monorepo ADRs
-- Transitions & HyperFrames ADRs
-- Base tsconfig
-- Getting started guide
-- Core package exports
-- Remotion & generative ADRs
-- New video form
-- Face reframing
-- i18n ADRs
-- Agent SDK & presets ADRs
-- Root layout
-- Render & chat ADR
-- Video tsconfig
-- Locale config
-- Fable fallback ADR
-- Safe zone ADR
-- Redesign ADR
-- Muapi B-roll ADR
-- Licenses ADR
-- Worker tsconfig
-- Idea stage ADR
-- Core tsconfig
-- Music deferred
+- db.ts / getDb()
+- edl.ts / Editor.tsx
+- core/src/index.ts / auth.ts
+- worker/src/highlights.ts / findHighlights()
+- ADR 0025 - Licenses, SQLite accounts and Stripe billing / Ge
+- web/package.json / dependencies
+- project.ts / requireProject()
+- video/package.json / dependencies
+- next / next-intl
+- worker/package.json / dependencies
+- compilerOptions / web/tsconfig.json
+- SettingsForm.tsx / ThemeToggle.tsx
+- package.json / scripts
+- Progress.tsx / HighlightView.tsx
+- TopNav.tsx / (site)/page.tsx
+- metrics/page.tsx / UsageTotals
+- ref_react / export/page.tsx
+- Valeria CLAUDE.md / ADR 0002 — Fable 5.2 como editora; EDL J
+- ADR 0012 — SQLite nativo de Node y toolchain fijada / Versio
+- projects/page.tsx / ProjectGrid.tsx
+- faces.swift / ADR 0007 vertical platform presets
+- ADR 0015 - HyperFrames como capas WebM con alpha sobre Remot
+- compilerOptions / tsconfig.base.json
+- Empezar a usar Valeria / 1. Requisitos (una sola vez)
+- core/package.json / exports
+- ADR 0005 worker sqlite queue / ADR 0001 local agent sdk subs
+- NewForm.tsx / new/page.tsx
+- Remotion (composition, render, Player) / ADR 0008 free local
+- ADR 0009 — i18n: espanol por defecto, ingles preparado / ADR
+- ADR 0003 transcribe once context file / ADR 0004 remotion hy
+- ADR 0011 design process / Regla: diseno aprobado en artifact
+- ADR 0013 - Navegador de render, ajustes en SQLite y propuest
+- Valeria README / ADR 0017 — Opus 5.5 como editora por defect
+- video/tsconfig.json / compilerOptions
+- AccessView.tsx / AccessView()
+- 0019 — Fable 5.2 por defecto con respaldo automático a Opus 
+- 0021 — Zona segura centrada y editable por video / 0021-safe
+- 0022 — Rediseño estilo midu.live, barra superior, landing y 
+- 0024 — Open Generative AI vía Muapi: tomas de apoyo cinemato
+- 0025 — Licencias, cuentas con SQLite y cobro con Stripe / 00
+- worker/tsconfig.json / extends
+- 0020 — Etapa Idea: prompt sugerido antes del plan / 0020-ide
+- core/tsconfig.json / extends
+- ADR 0010 music deferred / Generated music (deferred, optiona
 
 ## God Nodes (most connected - your core abstractions)
 1. `getDb()` - 42 edges
@@ -89,181 +90,181 @@
 - **Cambio de modelo editor Fable -> Opus** — docs_adr_0002_fable_editor_edl_adr, docs_adr_0017_opus_default_editor_fable_credits_blocker, docs_adr_0017_opus_default_editor_adr, readme_editor_model_env [INFERRED 0.85]
 - **EDL schema extensions validated by parseEdl** — docs_adr_0014_transitions_as_entry_effects_parseedl, docs_adr_0014_transitions_as_entry_effects_reframe_field, docs_adr_0015_hyperframes_overlays_graphics_field, docs_adr_0014_transitions_as_entry_effects_entry_effect_transitions, docs_adr_0014_transitions_as_entry_effects_grade_looks [INFERRED 0.85]
 - **Pipeline i18n e idioma en vivo** — claude_rule_i18n, docs_adr_0009_i18n_adr, docs_adr_0018_locale_cookie_adr, docs_adr_0018_locale_cookie_langswitch [INFERRED 0.85]
-- **License, accounts and Stripe billing flow** — docs_adr_0025_license_accounts_stripe_sqlite_accounts, docs_adr_0025_license_accounts_stripe_proxy_ts, docs_adr_0025_license_accounts_stripe_stripe_webhook, docs_adr_0025_license_accounts_stripe_license_key, docs_adr_0025_license_accounts_stripe_access_page [EXTRACTED 1.00]
 - **Roadmap phases 0-6** — docs_roadmap_phase_0_foundations, docs_roadmap_phase_1_mvp, docs_roadmap_phase_2_motion_color, docs_roadmap_phase_3_local_generative, docs_roadmap_phase_4_music, docs_roadmap_phase_5_redesign_highlights, docs_roadmap_phase_6_licenses_billing [EXTRACTED 1.00]
+- **License, accounts and Stripe billing flow** — docs_adr_0025_license_accounts_stripe_sqlite_accounts, docs_adr_0025_license_accounts_stripe_proxy_ts, docs_adr_0025_license_accounts_stripe_stripe_webhook, docs_adr_0025_license_accounts_stripe_license_key, docs_adr_0025_license_accounts_stripe_access_page [EXTRACTED 1.00]
 - **Editor model selection (Fable default, Opus fallback, settings override)** — docs_decisions_fable_credits_finding, docs_decisions_fable_default_opus_fallback, docs_getting_started_settings, docs_getting_started_env_overrides [INFERRED 0.85]
 
 ## Communities (45 total, 2 thin omitted)
 
-### Community 0 - "DB, agent & storage"
+### Community 0 - "db.ts / getDb()"
 Cohesion: 0.07
-Nodes (76): CAPTIONS, POST(), GET(), POST(), readIdea(), GET(), TYPES, EXT (+68 more)
+Nodes (74): CAPTIONS, POST(), GET(), POST(), readIdea(), EXT, POST(), POST() (+66 more)
 
-### Community 1 - "EDL, editor & render"
+### Community 1 - "edl.ts / Editor.tsx"
 Cohesion: 0.07
 Nodes (56): Editor(), Files, pct(), SUGGEST, Timeline(), clamp(), Edge, pct() (+48 more)
 
-### Community 2 - "Core auth & Stripe"
+### Community 2 - "core/src/index.ts / auth.ts"
 Cohesion: 0.08
-Nodes (54): fails, POST(), POST(), POST(), POST(), POST(), POST(), POST() (+46 more)
+Nodes (50): fails, POST(), POST(), POST(), POST(), POST(), POST(), POST() (+42 more)
 
-### Community 3 - "Highlights & graphics worker"
+### Community 3 - "worker/src/highlights.ts / findHighlights()"
 Cohesion: 0.07
 Nodes (41): BIN, ensureBin(), faceCenter(), run, SRC, TOOL, CLI, mtime() (+33 more)
 
-### Community 4 - "Licensing & project docs"
+### Community 4 - "ADR 0025 - Licenses, SQLite accounts and Stripe billing / Ge"
 Cohesion: 0.05
 Nodes (51): /access page and Account and License block in Settings, ADR 0025 - Licenses, SQLite accounts and Stripe billing, Stripe Customer Portal for card change and cancellation, Enterprise plan $100 one-time for 365 days, .env.local secrets with versioned .env.example template, License key VAL-XXXX-XXXX-XXXX-XXXX and POST /api/license/verify, Login lockout (5 failures per email, 15 min, in-memory counter), Monthly plan $20 with valeria-first-month coupon (first month $1) (+43 more)
 
-### Community 5 - "Web package deps"
+### Community 5 - "web/package.json / dependencies"
 Cohesion: 0.05
 Nodes (43): eslintConfig, dependencies, next, next-intl, react, react-dom, remotion, @remotion/media (+35 more)
 
-### Community 6 - "Project loading & pages"
-Cohesion: 0.14
-Nodes (28): POST(), GET(), POST(), saveSafe(), GET(), POST(), JOB, POST() (+20 more)
+### Community 6 - "project.ts / requireProject()"
+Cohesion: 0.12
+Nodes (30): POST(), GET(), POST(), saveSafe(), GET(), GET(), TYPES, POST() (+22 more)
 
-### Community 7 - "Video package deps"
+### Community 7 - "video/package.json / dependencies"
 Cohesion: 0.06
 Nodes (33): dependencies, hyperframes, react, react-dom, remotion, @remotion/captions, @remotion/cli, @remotion/media (+25 more)
 
-### Community 8 - "Worker package deps"
+### Community 8 - "next / next-intl"
+Cohesion: 0.11
+Nodes (16): nextConfig, Account(), AccountActions(), Load(), Page(), Row(), SettingsForm(), mono (+8 more)
+
+### Community 9 - "worker/package.json / dependencies"
 Cohesion: 0.08
 Nodes (24): dependencies, @anthropic-ai/claude-agent-sdk, @remotion/bundler, @remotion/install-whisper-cpp, @remotion/renderer, @valeria/core, @valeria/video, devDependencies (+16 more)
 
-### Community 9 - "Web tsconfig"
+### Community 10 - "compilerOptions / web/tsconfig.json"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowImportingTsExtensions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib (+11 more)
 
-### Community 10 - "Nav, landing & i18n UI"
-Cohesion: 0.21
-Nodes (12): AppLayout(), FAQ, FEATURES, HEAT, LangSwitch(), Active(), LINKS, NavLinks() (+4 more)
+### Community 11 - "SettingsForm.tsx / ThemeToggle.tsx"
+Cohesion: 0.18
+Nodes (12): Opt, listeners, read(), setTheme(), subscribe(), Theme, ThemeToggle(), useTheme() (+4 more)
 
-### Community 11 - "Projects list"
-Cohesion: 0.19
-Nodes (12): Page(), Projects(), Card, FILTERS, PILL, ProjectGrid(), IconPlus(), IconSearch() (+4 more)
-
-### Community 12 - "Root package"
+### Community 12 - "package.json / scripts"
 Cohesion: 0.11
 Nodes (17): devDependencies, @types/node, typescript, engines, node, @types/node, typescript, name (+9 more)
 
-### Community 13 - "Progress & live events"
+### Community 13 - "Progress.tsx / HighlightView.tsx"
 Cohesion: 0.21
 Nodes (14): CAPTIONS, STEPS, IdeaCard(), LEVEL, Progress(), secs(), shortModel(), fmtClock() (+6 more)
 
-### Community 14 - "Settings & theme"
-Cohesion: 0.23
-Nodes (13): Opt, Row(), SettingsForm(), listeners, read(), setTheme(), subscribe(), Theme (+5 more)
+### Community 14 - "TopNav.tsx / (site)/page.tsx"
+Cohesion: 0.21
+Nodes (11): AppLayout(), FAQ, FEATURES, HEAT, LangSwitch(), Active(), LINKS, NavLinks() (+3 more)
 
-### Community 15 - "Editor model ADRs"
-Cohesion: 0.17
-Nodes (15): Politica de modelos (creativo vs Haiku vs sin LLM), ADR 0002 — Fable 5.2 como editora; EDL JSON y render determinista, Ahorro calidad/precio, Colores y emociones -> gradacion, captions, ritmo, Flujo plan -> preview Remotion Player -> chat (diff EDL) -> render, ADR 0003 transcribe once context file, context.md (Claude-readable context file), transcript.json (word timestamps in ms) (+7 more)
-
-### Community 16 - "Metrics & usage"
+### Community 15 - "metrics/page.tsx / UsageTotals"
 Cohesion: 0.23
 Nodes (12): GET(), Metrics(), Page(), Range, RANGES, secs(), total(), usd() (+4 more)
 
-### Community 17 - "Export & formatting"
+### Community 16 - "ref_react / export/page.tsx"
 Cohesion: 0.30
 Nodes (9): Page(), Sources(), Upload(), SourceUpload(), CopyButton(), Load(), norm(), Page() (+1 more)
 
-### Community 18 - "Toolchain & SQLite ADR"
+### Community 17 - "Valeria CLAUDE.md / ADR 0002 — Fable 5.2 como editora; EDL J"
+Cohesion: 0.15
+Nodes (15): Valeria CLAUDE.md, Politica de modelos (creativo vs Haiku vs sin LLM), Stack monorepo pnpm (apps/web, apps/worker, packages/video, packages/core), Regla: commit Conventional + graphify update por tarea, Regla: documentar todo en docs/ (ADR, ROADMAP, decisions), Valeria (agente de edicion de video vertical), ADR 0002 — Fable 5.2 como editora; EDL JSON y render determinista, Ahorro calidad/precio (+7 more)
+
+### Community 18 - "ADR 0012 — SQLite nativo de Node y toolchain fijada / Versio"
 Cohesion: 0.16
 Nodes (10): apps/web AGENTS.md (Next.js agent rules), next generate-agent-files.js (re-adds block on next dev), ADR 0012 — SQLite nativo de Node y toolchain fijada, CLIs globales @remotion/cli y hyperframes, Versiones fijadas (Next 16.4.6, React 19.3, Remotion 4.0.547, HyperFrames 0.9.100, Agent SDK 0.3.332, next-intl 4.16.2), Skills de Remotion/HyperFrames en el proyecto, whisper.cpp 1.7.6 + large-v3-turbo en tools/whisper, allowBuilds (sharp/unrs-resolver off; esbuild, @parcel/watcher, @swc/core on) (+2 more)
 
-### Community 19 - "Account settings"
-Cohesion: 0.24
-Nodes (6): nextConfig, Account(), AccountActions(), Load(), Page(), next-intl
+### Community 19 - "projects/page.tsx / ProjectGrid.tsx"
+Cohesion: 0.27
+Nodes (11): Page(), Projects(), Card, FILTERS, PILL, ProjectGrid(), IconPlus(), IconSearch() (+3 more)
 
-### Community 20 - "Project rules & design"
+### Community 20 - "faces.swift / ADR 0007 vertical platform presets"
 Cohesion: 0.17
-Nodes (12): Valeria CLAUDE.md, Regla: commit Conventional + graphify update por tarea, Regla: diseno aprobado en artifact antes de construir vistas, Regla: documentar todo en docs/ (ADR, ROADMAP, decisions), Regla: transcribir una sola vez (context.md + transcript.json), Valeria (agente de edicion de video vertical), ADR 0011 design process, Circular theme reveal (View Transitions API) (+4 more)
+Nodes (11): ADR 0007 vertical platform presets, Vertical platform presets (Shorts, Reels, TikTok; 1080x1920 30fps), Per-platform safe zone for captions/overlays, ADR 0016 — Encuadre 9:16 con Vision de macOS, faces.json (centro mediano y track {atMs, x}), EDL reframe.x / reframe.track, reframeAt, reframeFor(fx, w, h) (+3 more)
 
-### Community 21 - "Worker queue & monorepo ADRs"
-Cohesion: 0.17
-Nodes (13): Stack monorepo pnpm (apps/web, apps/worker, packages/video, packages/core), Regla: medir cada llamada a Claude en SQLite, EDL en JSON, ADR 0005 worker sqlite queue, SQLite job queue, Stage progress via SSE, Node worker (apps/worker), ADR 0006 pnpm monorepo (+5 more)
-
-### Community 22 - "Transitions & HyperFrames ADRs"
+### Community 21 - "ADR 0015 - HyperFrames como capas WebM con alpha sobre Remot"
 Cohesion: 0.22
 Nodes (10): ADR 0014 - Transiciones como efectos de entrada, Mapeo emocion/paleta -> transicion, captions y grade en el system prompt, parseEdl, Campo EDL reframe {x} -> objectPosition, toOutputMs(keep, ...), ADR 0015 - HyperFrames como capas WebM con alpha sobre Remotion, canUseTool guard (solo edl.json y gfx/<name>/index.html), gfx/<name>/index.html (composicion HyperFrames 1080x1920 transparente) (+2 more)
 
-### Community 23 - "Base tsconfig"
+### Community 22 - "compilerOptions / tsconfig.base.json"
 Cohesion: 0.17
 Nodes (11): compilerOptions, allowImportingTsExtensions, jsx, module, moduleResolution, noEmit, skipLibCheck, strict (+3 more)
 
-### Community 24 - "Getting started guide"
+### Community 23 - "Empezar a usar Valeria / 1. Requisitos (una sola vez)"
 Cohesion: 0.18
 Nodes (11): 1. Requisitos (una sola vez), 2. Instalar, 3. Arrancar, 4. Configurar (Ajustes), 4b. Cuenta y licencia, 5. Subir un video, 6. Editar con Claude, 7. ¿Hace falta configurar algo extra para usar Claude? (+3 more)
 
-### Community 25 - "Core package exports"
+### Community 24 - "core/package.json / exports"
 Cohesion: 0.18
 Nodes (10): exports, ./context, ./edl, name, private, scripts, test, typecheck (+2 more)
 
-### Community 26 - "Remotion & generative ADRs"
-Cohesion: 0.27
-Nodes (9): ADR 0004 remotion hyperframes, HyperFrames (HTML -> MP4 motion graphics), Remotion (composition, render, Player), packages/video (Remotion + HyperFrames compositions), ADR 0008 free local generative, Gemini (Nano Banana) free-tier fallback, mflux (Flux Schnell / Kontext on MLX), rembg / BiRefNet cutouts (+1 more)
+### Community 25 - "ADR 0005 worker sqlite queue / ADR 0001 local agent sdk subs"
+Cohesion: 0.24
+Nodes (9): Regla: medir cada llamada a Claude en SQLite, ADR 0001 local agent sdk subscription, Claude Agent SDK (user subscription), ADR 0005 worker sqlite queue, Claude usage metrics (tokens, cache, USD equivalent), SQLite job queue, Stage progress via SSE, Node worker (apps/worker) (+1 more)
 
-### Community 27 - "New video form"
+### Community 26 - "NewForm.tsx / new/page.tsx"
 Cohesion: 0.33
 Nodes (7): CAPTIONS, EMOTIONS, NewForm(), PALETTES, pct(), Form(), Page()
 
-### Community 28 - "Face reframing"
-Cohesion: 0.22
-Nodes (7): faces.json (centro mediano y track {atMs, x}), EDL reframe.x / reframe.track, reframeAt, reframeFor(fx, w, h), VNDetectFaceRectanglesRequest (Apple Vision), Foundation, Vision
+### Community 27 - "Remotion (composition, render, Player) / ADR 0008 free local"
+Cohesion: 0.28
+Nodes (8): HyperFrames (HTML -> MP4 motion graphics), Remotion (composition, render, Player), packages/video (Remotion + HyperFrames compositions), ADR 0008 free local generative, Gemini (Nano Banana) free-tier fallback, mflux (Flux Schnell / Kontext on MLX), rembg / BiRefNet cutouts, Upscayl / Real-ESRGAN upscale
 
-### Community 29 - "i18n ADRs"
+### Community 28 - "ADR 0009 — i18n: espanol por defecto, ingles preparado / ADR"
 Cohesion: 0.32
 Nodes (8): Regla: ningun texto de UI hardcodeado (i18n), ADR 0009 — i18n: espanol por defecto, ingles preparado, Deteccion de idioma + traduccion de captions con Haiku, next-intl mensajes (es default, en preparado), ADR 0018 — Idioma de la interfaz por cookie, Selector ES/EN (barra lateral y Ajustes) con router.refresh(), Cookie locale (es|en) leida en src/i18n/request.ts, Layout dentro de <Suspense> por cacheComponents
 
-### Community 30 - "Agent SDK & presets ADRs"
-Cohesion: 0.32
-Nodes (7): ADR 0001 local agent sdk subscription, Claude Agent SDK (user subscription), Claude usage metrics (tokens, cache, USD equivalent), ADR 0007 vertical platform presets, Vertical platform presets (Shorts, Reels, TikTok; 1080x1920 30fps), Per-platform safe zone for captions/overlays, ADR 0016 — Encuadre 9:16 con Vision de macOS
-
-### Community 31 - "Root layout"
+### Community 29 - "ADR 0003 transcribe once context file / ADR 0004 remotion hy"
 Cohesion: 0.29
-Nodes (3): mono, pixel, sans
+Nodes (8): Regla: transcribir una sola vez (context.md + transcript.json), ADR 0003 transcribe once context file, context.md (Claude-readable context file), transcript.json (word timestamps in ms), whisper.cpp in tools/whisper (large-v3-turbo), ADR 0004 remotion hyperframes, pnpm setup:whisper (whisper.cpp 1.7.6 + large-v3-turbo), Layout storage/projects/<id>/
 
-### Community 32 - "Render & chat ADR"
+### Community 30 - "ADR 0011 design process / Regla: diseno aprobado en artifact"
+Cohesion: 0.33
+Nodes (6): Regla: diseno aprobado en artifact antes de construir vistas, ADR 0011 design process, Circular theme reveal (View Transitions API), Dark pro studio aesthetic, Project design skills (taste-skill + designer-skills), Seven views (Projects, New, Editor, Progress, Export, Metrics, Settings)
+
+### Community 31 - "ADR 0013 - Navegador de render, ajustes en SQLite y propuest"
 Cohesion: 0.33
 Nodes (5): ADR 0013 - Navegador de render, ajustes en SQLite y propuestas del chat, diffEdl (core), Capturas con Chrome --headless=new y --virtual-time-budget, Tabla settings (clave -> JSON) en SQLite con SETTING_DEFAULTS y setSetting, Prueba de humo sin LLM (worker smoke)
 
-### Community 33 - "Video tsconfig"
+### Community 32 - "Valeria README / ADR 0017 — Opus 5.5 como editora por defect"
+Cohesion: 0.38
+Nodes (6): ADR 0017 — Opus 5.5 como editora por defecto, SETTING_DEFAULTS.editorModel = claude-opus-5-5, Bloqueo: Fable 5.2 requires usage credits, Valeria README, VALERIA_EDITOR_MODEL override, Jobs del worker: prepare, plan/revise, render
+
+### Community 33 - "video/tsconfig.json / compilerOptions"
 Cohesion: 0.29
 Nodes (6): compilerOptions, lib, types, extends, include, ../../tsconfig.base.json
 
-### Community 34 - "Locale config"
-Cohesion: 0.40
-Nodes (4): Locale, LOCALE_COOKIE, LOCALES, ADR-0018
+### Community 34 - "AccessView.tsx / AccessView()"
+Cohesion: 0.50
+Nodes (4): AccessView(), Me, Plan, post()
 
-### Community 35 - "Fable fallback ADR"
+### Community 35 - "0019 — Fable 5.2 por defecto con respaldo automático a Opus "
 Cohesion: 0.40
 Nodes (4): 0019 — Fable 5.2 por defecto con respaldo automático a Opus 5.5, Consecuencias, Contexto, Decisión
 
-### Community 36 - "Safe zone ADR"
+### Community 36 - "0021 — Zona segura centrada y editable por video / 0021-safe"
 Cohesion: 0.40
 Nodes (4): 0021 — Zona segura centrada y editable por video, Consecuencias, Contexto, Decisión
 
-### Community 37 - "Redesign ADR"
+### Community 37 - "0022 — Rediseño estilo midu.live, barra superior, landing y "
 Cohesion: 0.40
 Nodes (4): 0022 — Rediseño estilo midu.live, barra superior, landing y 404, Consecuencias, Contexto, Decisión
 
-### Community 38 - "Muapi B-roll ADR"
+### Community 38 - "0024 — Open Generative AI vía Muapi: tomas de apoyo cinemato"
 Cohesion: 0.40
 Nodes (4): 0024 — Open Generative AI vía Muapi: tomas de apoyo cinematográficas, Consecuencias, Contexto, Decisión
 
-### Community 39 - "Licenses ADR"
+### Community 39 - "0025 — Licencias, cuentas con SQLite y cobro con Stripe / 00"
 Cohesion: 0.40
 Nodes (4): 0025 — Licencias, cuentas con SQLite y cobro con Stripe, Consecuencias, Contexto, Decisión
 
-### Community 40 - "Worker tsconfig"
+### Community 40 - "worker/tsconfig.json / extends"
 Cohesion: 0.50
 Nodes (3): extends, include, ../../tsconfig.base.json
 
-### Community 41 - "Idea stage ADR"
+### Community 41 - "0020 — Etapa Idea: prompt sugerido antes del plan / 0020-ide"
 Cohesion: 0.50
 Nodes (3): 0020 — Etapa Idea: prompt sugerido antes del plan, Consecuencias, Contexto
 
-### Community 42 - "Core tsconfig"
+### Community 42 - "core/tsconfig.json / extends"
 Cohesion: 0.50
 Nodes (3): extends, include, ../../tsconfig.base.json
 
@@ -279,17 +280,17 @@ Nodes (3): extends, include, ../../tsconfig.base.json
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `Nav, landing & i18n UI` to `EDL, editor & render`, `Core auth & Stripe`, `Locale config`, `Web package deps`, `Project loading & pages`, `Projects list`, `Progress & live events`, `Metrics & usage`, `Export & formatting`, `Account settings`, `New video form`, `Root layout`?**
+- **Why does `next` connect `next / next-intl` to `edl.ts / Editor.tsx`, `core/src/index.ts / auth.ts`, `AccessView.tsx / AccessView()`, `web/package.json / dependencies`, `project.ts / requireProject()`, `Progress.tsx / HighlightView.tsx`, `TopNav.tsx / (site)/page.tsx`, `metrics/page.tsx / UsageTotals`, `ref_react / export/page.tsx`, `projects/page.tsx / ProjectGrid.tsx`, `NewForm.tsx / new/page.tsx`?**
   _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **What connects `ADR-0002`, `ADR-0003`, `ADR-0012` to the rest of the system?**
   _83 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `DB, agent & storage` be split into smaller, more focused modules?**
-  _Cohesion score 0.06732673267326733 - nodes in this community are weakly interconnected._
-- **Why does `next-intl` connect `Account settings` to `EDL, editor & render`, `Core auth & Stripe`, `Locale config`, `Web package deps`, `Nav, landing & i18n UI`, `Projects list`, `Progress & live events`, `Settings & theme`, `Metrics & usage`, `Export & formatting`, `New video form`, `Root layout`?**
+- **Should `db.ts / getDb()` be split into smaller, more focused modules?**
+  _Cohesion score 0.07130584192439862 - nodes in this community are weakly interconnected._
+- **Why does `next-intl` connect `next / next-intl` to `edl.ts / Editor.tsx`, `AccessView.tsx / AccessView()`, `web/package.json / dependencies`, `SettingsForm.tsx / ThemeToggle.tsx`, `Progress.tsx / HighlightView.tsx`, `TopNav.tsx / (site)/page.tsx`, `metrics/page.tsx / UsageTotals`, `ref_react / export/page.tsx`, `projects/page.tsx / ProjectGrid.tsx`, `NewForm.tsx / new/page.tsx`?**
   _High betweenness centrality (0.038) - this node is a cross-community bridge._
-- **Should `EDL, editor & render` be split into smaller, more focused modules?**
+- **Should `edl.ts / Editor.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06627175120325805 - nodes in this community are weakly interconnected._
-- **Why does `@anthropic-ai/claude-agent-sdk` connect `DB, agent & storage` to `Worker package deps`?**
+- **Why does `@anthropic-ai/claude-agent-sdk` connect `db.ts / getDb()` to `worker/package.json / dependencies`?**
   _High betweenness centrality (0.020) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
